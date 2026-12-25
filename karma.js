@@ -114,7 +114,7 @@ const CSS = `
 .ks-sol{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line-soft);font-size:14px}
 .ks-sol b{width:28px;height:28px;border-radius:50%;border:1px solid var(--gold2);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ks-sol span{color:var(--gold);min-width:84px}.ks-sol em{font-style:normal;color:var(--text)}
-.ks-en{width:100%;height:auto}.ks-sols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media(max-width:760px){.ks-sols{grid-template-columns:1fr}}.ks-ax{fill:#9fb0c8;font:11px Arial;text-anchor:middle}
+.ks-solx{border-bottom:1px solid var(--line-soft);padding:4px 0 8px}.ks-solx .ks-sol{border-bottom:none;padding-bottom:2px}.ks-solx p{margin:0 0 0 38px;line-height:1.55;font-size:14px;color:var(--text)}.ks-en{width:100%;height:auto}.ks-sols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media(max-width:760px){.ks-sols{grid-template-columns:1fr}}.ks-ax{fill:#9fb0c8;font:11px Arial;text-anchor:middle}
 .ks-now{filter:drop-shadow(0 0 8px #f6dc96);animation:ksPulse 2.6s ease-in-out infinite}
 /* форма по центру */
 .ks-formc{max-width:460px;margin:0 auto 24px;padding:24px}
@@ -213,7 +213,7 @@ function energySvg(f, L){
     if (n <= 32 || i % 2 === 0 || now) s += `<text x="${X(i)}" y="${y0+18}" class="ks-ax" style="${now?"fill:#f3d58e;font-weight:bold":""}">${p[0]}</text>`; });
   return s + `<text x="${x1}" y="${H-4}" class="ks-ax" style="text-anchor:end">${L.ageL}</text></svg>`;
 }
-function forecastHtml(f, L, acc, tx){
+function forecastHtml(f, L, acc, tx, trial){
   const circ = (n, t, h, cls) => `<div class="ks-fc ${cls||""}"><b>${n}</b><span>${t}</span>${h ? `<small>${h}</small>` : ""}</div>`;
   const cal = Array(f.firstDow).fill(`<i></i>`).concat(f.days.map((n,i)=>`<i class="${i+1===f.fd?"on":""}"><em>${i+1}</em>${n}</i>`)).join("");
   return `<h2 class="ks-h">✦ ${L.fc} ${String(f.fd).padStart(2,"0")}.${String(f.fm).padStart(2,"0")}.${f.fy}</h2>
@@ -221,13 +221,13 @@ function forecastHtml(f, L, acc, tx){
     <div class="ks-fgrid"><div class="card"><h3>${L.monthsT} ${f.fy}</h3><div class="ks-months">${f.months.map((n,i)=>`<i class="${i+1===f.fm?"on":""}"><em>${L.months[i]}</em>${n}</i>`).join("")}</div></div>
       <div class="card"><h3>${L.daysT}: ${L.months[f.fm-1]}</h3><div class="ks-cal">${L.dows.map(x=>`<u>${x}</u>`).join("")}${cal}</div></div></div>
     <div class="card ks-fcard" style="margin-bottom:16px"><h3>${L.energy}</h3><p class="muted" style="margin:-4px 0 6px;font-size:13px">${L.code}: <b style="color:var(--gold);letter-spacing:2px">${f.code}</b></p>${energySvg(f, L)}</div>
-    <div class="card ks-fcard" style="margin-bottom:16px"><h3>${L.solar}</h3><p class="muted" style="margin:-4px 0 10px;font-size:13px">${L.solarH}</p><div class="ks-sols">${f.solar.map((dt,i)=>`<div class="ks-sol"><b>${i+1}</b><span>${dd(dt)}</span><em>${L.spheres[i]}</em></div>`).join("")}</div></div>
+    <div class="card ks-fcard" style="margin-bottom:16px"><h3>${L.solar}</h3><p class="muted" style="margin:-4px 0 10px;font-size:13px">${L.solarH}</p>${trial ? `<div class="ks-sols">${f.solar.map((dt,i)=>`<div class="ks-sol"><b>${i+1}</b><span>${dd(dt)}</span><em>${L.spheres[i]}</em></div>`).join("")}</div>` : `<div class="ks-solt">${f.solar.map((dt,i)=>`<div class="ks-solx"><div class="ks-sol"><b>${i+1}</b><span>${dd(dt)}</span><em>${L.spheres[i]}</em></div><p>${tx("solar", i+1) || ""}</p></div>`).join("")}</div>`}</div>
     <div class="ks-acc">
       ${acc(L.yearAcc, f.cur, tx("year", f.cur))}
       ${acc(L.genAcc, f.gen, tx("year", f.gen))}
       ${acc(L.monAcc, f.mon, tx("month", f.mon))}
       ${acc(L.dayAcc, f.day, tx("day", f.day))}
-      ${acc(L.solar, "☀", f.solar.map((dt,i)=>`<p><b>${i+1} · ${dd(dt)} — ${L.spheres[i]}</b><br>${tx("solar", i+1)}</p>`).join(""))}
+      ${trial ? acc(L.solar, "☀", "") : ""}
       ${acc(L.energy, "〰", tx("energy", "all"))}
     </div>`;
 }
@@ -251,7 +251,7 @@ function mountInner(el, c, lang, T, tx, acc, opts, sphKeys){
           return `<div class="ks-agemean"><p class="ks-agehdr"><b>${lbl} ${T.years}</b>${other.length ? ` <span>(${T.ageSame} ${other.join(", ")} ${T.years})</span>` : ""}</p>${tx("age", n) || `<p class="ks-an">${n}</p>`}</div>`; }).join("");
       })())}
     </div>
-    ${opts.f ? forecastHtml(forecast(opts.f.d, opts.f.m, opts.f.y, opts.f.fy, opts.f.fm, opts.f.fd), FL[lang] || FL.ru, acc, tx) : ""}`;
+    ${opts.f ? forecastHtml(forecast(opts.f.d, opts.f.m, opts.f.y, opts.f.fy, opts.f.fm, opts.f.fd), FL[lang] || FL.ru, acc, tx, !!opts.trial) : ""}`;
 }
 function mount(el, c, lang, texts, opts){
   opts = opts || {};
