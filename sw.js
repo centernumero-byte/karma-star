@@ -1,6 +1,6 @@
 // Karma Star — сервис-воркер для установки на телефон и компьютер.
 // Всегда сначала берёт свежую версию из интернета (в обход кэша браузера); сохранённая копия — только если нет сети.
-const CACHE = "karma-v14";
+const CACHE = "karma-v15";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });

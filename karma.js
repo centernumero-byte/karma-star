@@ -114,7 +114,7 @@ const CSS = `
 .ks-sol{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line-soft);font-size:14px}
 .ks-sol b{width:28px;height:28px;border-radius:50%;border:1px solid var(--gold2);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ks-sol span{color:var(--gold);min-width:84px}.ks-sol em{font-style:normal;color:var(--text)}
-.ks-solx{border-bottom:1px solid var(--line-soft);padding:4px 0 8px}.ks-solx .ks-sol{border-bottom:none;padding-bottom:2px}.ks-solx p{margin:0 0 0 38px;line-height:1.55;font-size:14px;color:var(--text)}.ks-en{width:100%;height:auto}.ks-sols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media(max-width:760px){.ks-sols{grid-template-columns:1fr}}.ks-ax{fill:#9fb0c8;font:11px Arial;text-anchor:middle}
+.ks-solx{border-bottom:1px solid var(--line-soft);padding:4px 0 8px}.ks-solx .ks-sol{border-bottom:none;padding-bottom:2px}.ks-solx .ks-sol span{font-weight:bold}.ks-solx .ks-sol em{color:var(--gold);font-weight:bold;font-size:15.5px}.ks-chintro{background:rgba(214,174,92,.08);border:1px solid rgba(214,174,92,.3);border-radius:12px;padding:10px 14px;margin:0 0 16px;line-height:1.6}.ks-charc{border-top:1px dashed var(--line-soft);margin-top:8px;padding-top:6px}.ks-solx p{margin:0 0 0 38px;line-height:1.55;font-size:14px;color:var(--text)}.ks-en{width:100%;height:auto}.ks-sols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media(max-width:760px){.ks-sols{grid-template-columns:1fr}}.ks-ax{fill:#9fb0c8;font:11px Arial;text-anchor:middle}
 .ks-now{filter:drop-shadow(0 0 8px #f6dc96);animation:ksPulse 2.6s ease-in-out infinite}
 /* форма по центру */
 .ks-formc{max-width:460px;margin:0 auto 24px;padding:24px}
@@ -239,7 +239,7 @@ function mountInner(el, c, lang, T, tx, acc, opts, sphKeys){
     <div class="ks-tris">${c.sph.map((t,i)=>`<div class="card ks-tcard"><h3>${T.sph[i]}</h3>${triSvg(t)}</div>`).join("")}</div>
     <div class="ks-acc">
       ${c.sph.map((t,i)=>acc(T.sph[i], t.v, tx(sphKeys[i], t.v))).join("")}
-      ${acc(T.chT, "✦", c.chakras.map((n,i)=>`<div style="border-left:3px solid ${CH_COL[i]};padding-left:14px;margin-bottom:18px"><p style="margin:0 0 6px"><b style="color:${CH_COL[i]}">●</b> ${T.ch[i]} · ${T.arcOn}: <b style="color:var(--gold)">${n}</b></p>${tx("chakraInfo", i+1)}</div>`).join(""))}
+      ${acc(T.chT, "✦", (tx("chakraIntro", "all") || "") + c.chakras.map((n,i)=>`<div style="border-left:3px solid ${CH_COL[i]};padding-left:14px;margin-bottom:18px"><p style="margin:0 0 6px"><b style="color:${CH_COL[i]}">●</b> ${T.ch[i]} · ${T.arcOn}: <b style="color:var(--gold)">${n}</b></p>${tx("chakraInfo", i+1)}<div class="ks-charc">${tx("chakraArc", n) || ""}</div></div>`).join(""))}
       ${acc(T.fatal, c.fatal, tx("fatal", c.fatal))}
       ${acc(T.soul, c.soul[0], tx("soul", c.soul[0]))}
       ${acc(T.age, "⌛", (() => {
