@@ -27,11 +27,11 @@ function compute(d, m, y){
 
 const LBL = {
   ru:{ sph:["Сфера личности","Сфера духовности","Сфера денег","Сфера отношений","Сфера здоровья"], ch:["Сахасрара","Аджна","Вишудха","Анахата","Манипура","Свадхистана","Муладхара"],
-       chT:"Чакры", fatal:"Роковая ошибка", soul:"Код души", age:"Возрастные периоды", years:"лет", top:"Вершина", corners:"Углы", sides:"Стороны", mid:"Основание", inner:"Внутренние", y:"Год" },
+       chT:"Чакры", arcOn:"аркан на чакре", fatal:"Роковая ошибка", soul:"Код души", age:"Возрастные периоды", years:"лет", top:"Вершина", corners:"Углы", sides:"Стороны", mid:"Основание", inner:"Внутренние", y:"Год" },
   kz:{ sph:["Тұлға саласы","Рухани сала","Ақша саласы","Қарым-қатынас саласы","Денсаулық саласы"], ch:["Сахасрара","Аджна","Вишудха","Анахата","Манипура","Свадхистана","Муладхара"],
-       chT:"Чакралар", fatal:"Тағдырлы қателік", soul:"Жан коды", age:"Жас кезеңдері", years:"жас", top:"Шың", corners:"Бұрыштар", sides:"Қабырғалар", mid:"Табан", inner:"Ішкі", y:"Жыл" },
+       chT:"Чакралар", arcOn:"чакрадағы аркан", fatal:"Тағдырлы қателік", soul:"Жан коды", age:"Жас кезеңдері", years:"жас", top:"Шың", corners:"Бұрыштар", sides:"Қабырғалар", mid:"Табан", inner:"Ішкі", y:"Жыл" },
   uz:{ sph:["Шахсият соҳаси","Маънавият соҳаси","Пул соҳаси","Муносабатлар соҳаси","Соғлиқ соҳаси"], ch:["Саҳасрара","Аджна","Вишудха","Анахата","Манипура","Свадхистана","Муладхара"],
-       chT:"Чакралар", fatal:"Тақдирий хато", soul:"Қалб коди", age:"Ёш даврлари", years:"ёш", top:"Чўққи", corners:"Бурчаклар", sides:"Томонлар", mid:"Асос", inner:"Ички", y:"Йил" } };
+       chT:"Чакралар", arcOn:"чакрадаги аркан", fatal:"Тақдирий хато", soul:"Қалб коди", age:"Ёш даврлари", years:"ёш", top:"Чўққи", corners:"Бурчаклар", sides:"Томонлар", mid:"Асос", inner:"Ички", y:"Йил" } };
 const CH_COL = ["#a35cff","#3f5bff","#3fb8ff","#3fd27a","#ffd23f","#ff9a3f","#ff4b4b"];
 
 // угол вершин: A 198°, B 270°, C 342°, D 54°, E 126°  (0° = вправо, по часовой)
@@ -239,7 +239,7 @@ function mountInner(el, c, lang, T, tx, acc, opts, sphKeys){
     <div class="ks-tris">${c.sph.map((t,i)=>`<div class="card ks-tcard"><h3>${T.sph[i]}</h3>${triSvg(t)}</div>`).join("")}</div>
     <div class="ks-acc">
       ${c.sph.map((t,i)=>acc(T.sph[i], t.v, tx(sphKeys[i], t.v))).join("")}
-      ${acc(T.chT, "✦", c.chakras.map((n,i)=>`<p><b style="color:${CH_COL[i]}">${T.ch[i]} — ${n}</b><br>${tx("chakra", n)}</p>`).join(""))}
+      ${acc(T.chT, "✦", c.chakras.map((n,i)=>`<div style="border-left:3px solid ${CH_COL[i]};padding-left:14px;margin-bottom:18px"><p style="margin:0 0 6px"><b style="color:${CH_COL[i]}">●</b> ${T.ch[i]} · ${T.arcOn}: <b style="color:var(--gold)">${n}</b></p>${tx("chakraInfo", i+1)}</div>`).join(""))}
       ${acc(T.fatal, c.fatal, tx("fatal", c.fatal))}
       ${acc(T.soul, c.soul[0], tx("soul", c.soul[0]))}
       ${acc(T.age, "⌛", `<table class="ks-years">${c.years.map(g=>g.list.map(([a,b,n])=>`<tr><td>${a}–${b} ${T.years}</td><td>${n}</td></tr>`).join("")).join("")}</table>`)}

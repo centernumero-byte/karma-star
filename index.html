@@ -13,8 +13,9 @@
 <title>Karma Star</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="karma.js?v=7"></script>
-<script src="karma-texts.js?v=1"></script>
+<script src="karma.js?v=8"></script>
+<script src="karma-texts.js?v=2"></script>
+<script src="manual.js?v=1"></script>
 <style>
 
 /* Тема Karma Star — синий с пепельно-серым переливом и золотом */
@@ -824,6 +825,7 @@ async function renderMaterial(m, id){
       ${x.source ? `<p class="muted" style="margin-top:22px">📚 ${t("srcLabel")}: ${esc(x.source)}</p>` : ""}
     </div>`;
   if (window.Blanks) Blanks.mountAll(m);
+  if (window.KsManual) KsManual.mountAll(m);
 }
 async function toggleFav(id){
   if (S.favs.has(id)) { await sb.from(P + "_favorites").delete().eq("user_id", S.user.id).eq("material_id", id); S.favs.delete(id); }
