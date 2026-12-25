@@ -27,11 +27,11 @@ function compute(d, m, y){
 
 const LBL = {
   ru:{ sph:["Сфера личности","Сфера духовности","Сфера денег","Сфера отношений","Сфера здоровья"], ch:["Сахасрара","Аджна","Вишудха","Анахата","Манипура","Свадхистана","Муладхара"],
-       chT:"Чакры", arcOn:"аркан на чакре", fatal:"Роковая ошибка", soul:"Код души", age:"Возрастные периоды", years:"лет", top:"Вершина", corners:"Углы", sides:"Стороны", mid:"Основание", inner:"Внутренние", y:"Год" },
+       chT:"Чакры", arcOn:"аркан на чакре", fatal:"Роковая ошибка", soul:"Код души", age:"Возрастные периоды", years:"лет", ageSame:"такой же период в", top:"Вершина", corners:"Углы", sides:"Стороны", mid:"Основание", inner:"Внутренние", y:"Год" },
   kz:{ sph:["Тұлға саласы","Рухани сала","Ақша саласы","Қарым-қатынас саласы","Денсаулық саласы"], ch:["Сахасрара","Аджна","Вишудха","Анахата","Манипура","Свадхистана","Муладхара"],
-       chT:"Чакралар", arcOn:"чакрадағы аркан", fatal:"Тағдырлы қателік", soul:"Жан коды", age:"Жас кезеңдері", years:"жас", top:"Шың", corners:"Бұрыштар", sides:"Қабырғалар", mid:"Табан", inner:"Ішкі", y:"Жыл" },
+       chT:"Чакралар", arcOn:"чакрадағы аркан", fatal:"Тағдырлы қателік", soul:"Жан коды", age:"Жас кезеңдері", years:"жас", ageSame:"осындай кезең:", top:"Шың", corners:"Бұрыштар", sides:"Қабырғалар", mid:"Табан", inner:"Ішкі", y:"Жыл" },
   uz:{ sph:["Шахсият соҳаси","Маънавият соҳаси","Пул соҳаси","Муносабатлар соҳаси","Соғлиқ соҳаси"], ch:["Саҳасрара","Аджна","Вишудха","Анахата","Манипура","Свадхистана","Муладхара"],
-       chT:"Чакралар", arcOn:"чакрадаги аркан", fatal:"Тақдирий хато", soul:"Қалб коди", age:"Ёш даврлари", years:"ёш", top:"Чўққи", corners:"Бурчаклар", sides:"Томонлар", mid:"Асос", inner:"Ички", y:"Йил" } };
+       chT:"Чакралар", arcOn:"чакрадаги аркан", fatal:"Тақдирий хато", soul:"Қалб коди", age:"Ёш даврлари", years:"ёш", ageSame:"худди шундай давр:", top:"Чўққи", corners:"Бурчаклар", sides:"Томонлар", mid:"Асос", inner:"Ички", y:"Йил" } };
 const CH_COL = ["#a35cff","#3f5bff","#3fb8ff","#3fd27a","#ffd23f","#ff9a3f","#ff4b4b"];
 
 // угол вершин: A 198°, B 270°, C 342°, D 54°, E 126°  (0° = вправо, по часовой)
@@ -161,7 +161,7 @@ const CSS = `
 .ks-acc .body{padding:0 18px 16px;line-height:1.65;color:var(--text)}
 .ks-lock{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:10px;border:1px dashed var(--line-soft);border-radius:14px;background:rgba(0,0,0,.18);color:var(--muted);font-family:"PT Serif",Georgia,serif;font-size:17px;cursor:pointer;text-align:left}
 .ks-lock .num{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;font-family:Arial;font-size:15px;flex-shrink:0}.ks-lock .lk{margin-left:auto}
-.ks-years{width:100%;border-collapse:collapse;font-size:14px}.ks-years td{padding:6px 8px;border-bottom:1px solid var(--line-soft)}.ks-years td:last-child{color:var(--gold);text-align:right;font-weight:bold}
+.ks-agett{color:var(--gold);font-family:"PT Serif",Georgia,serif;font-size:17px;font-weight:normal;margin:18px 0 8px}.ks-agemean{border-top:1px solid var(--line-soft);padding-top:10px;margin-top:10px}.ks-agemean:first-child{border-top:none;margin-top:0;padding-top:0}.ks-agehdr{margin:0 0 2px;font-size:15px}.ks-agehdr b{color:var(--gold)}.ks-agehdr span{color:var(--muted,#a9b7cb);font-size:13px}.ks-years{width:100%;border-collapse:collapse;font-size:14px}.ks-years td{padding:6px 8px;border-bottom:1px solid var(--line-soft)}.ks-years td:last-child{color:var(--gold);text-align:right;font-weight:bold}
 `;
 
 /* ===== Прогноз: личный год (3 энергии), месяц, день, 12 дней соляра, график жизненной энергии ===== */
@@ -242,7 +242,14 @@ function mountInner(el, c, lang, T, tx, acc, opts, sphKeys){
       ${acc(T.chT, "✦", c.chakras.map((n,i)=>`<div style="border-left:3px solid ${CH_COL[i]};padding-left:14px;margin-bottom:18px"><p style="margin:0 0 6px"><b style="color:${CH_COL[i]}">●</b> ${T.ch[i]} · ${T.arcOn}: <b style="color:var(--gold)">${n}</b></p>${tx("chakraInfo", i+1)}</div>`).join(""))}
       ${acc(T.fatal, c.fatal, tx("fatal", c.fatal))}
       ${acc(T.soul, c.soul[0], tx("soul", c.soul[0]))}
-      ${acc(T.age, "⌛", `<table class="ks-years">${c.years.map(g=>g.list.map(([a,b,n])=>`<tr><td>${a}–${b} ${T.years}</td><td>${n}</td></tr>`).join("")).join("")}</table>`)}
+      ${acc(T.age, "⌛", (() => {
+        // периоды по порядку: 5-летняя точка (возраст a) и годы внутри отрезка; у каждого — своя расшифровка, в скобках — в каком ещё возрасте такой же период
+        const items = [], by = {};
+        const add = (lbl, n) => { items.push([lbl, n]); (by[n] = by[n] || []).push(lbl); };
+        c.years.forEach(g => { add(String(g.from), c.pts[g.from]); g.list.forEach(([x,y,n]) => add(x + "–" + y, n)); });
+        return items.map(([lbl, n]) => { const other = by[n].filter(v => v !== lbl);
+          return `<div class="ks-agemean"><p class="ks-agehdr"><b>${lbl} ${T.years}</b>${other.length ? ` <span>(${T.ageSame} ${other.join(", ")} ${T.years})</span>` : ""}</p>${tx("age", n) || `<p class="ks-an">${n}</p>`}</div>`; }).join("");
+      })())}
     </div>
     ${opts.f ? forecastHtml(forecast(opts.f.d, opts.f.m, opts.f.y, opts.f.fy, opts.f.fm, opts.f.fd), FL[lang] || FL.ru, acc, tx) : ""}`;
 }

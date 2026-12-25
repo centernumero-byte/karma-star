@@ -13,8 +13,8 @@
 <title>Karma Star</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="karma.js?v=8"></script>
-<script src="karma-texts.js?v=2"></script>
+<script src="karma.js?v=10"></script>
+<script src="karma-texts.js?v=3"></script>
 <script src="manual.js?v=1"></script>
 <style>
 
@@ -616,7 +616,7 @@ async function savePdf(){
     await new Promise(r => setTimeout(r, 150));
     const top0 = box.getBoundingClientRect().top, H = Math.ceil(box.scrollHeight);
     const cuts = [], heads = [];
-    box.querySelectorAll(".pv-head, .ks-starcard, .ks-info, .ks-tcard, .ks-tris, .ks-docsec, .ks-docsec .body > *, .ks-docsec tr, .ks-fcrow, .ks-fgrid, .ks-fcard, .ks-sol, .ks-docsec svg")
+    box.querySelectorAll(".pv-head, .ks-starcard, .ks-info, .ks-tcard, .ks-tris, .ks-docsec, .ks-docsec .body > *, .ks-docsec tr, .ks-agemean p, .ks-fcrow, .ks-fgrid, .ks-fcard, .ks-sol, .ks-docsec svg")
       .forEach(el => { const r = el.getBoundingClientRect(); cuts.push(Math.round(r.bottom - top0) + 8); });
     box.querySelectorAll(".ks-docsec h3, .ks-info .card h3, .ks-tcard h3").forEach(el => { const r = el.getBoundingClientRect(); heads.push([Math.round(r.top - top0) - 4, Math.round(r.bottom - top0) + 40]); });
     cuts.sort((x, y) => x - y);
