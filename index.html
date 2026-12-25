@@ -109,6 +109,13 @@ footer.foot { text-align:center; padding:16px; font-size:14px; color:var(--muted
 footer.foot b { color:var(--gold); font-family:"PT Serif", Georgia, serif; font-weight:normal; font-size:16px; }
 
 /* ===== Разделы и материалы ===== */
+.topbar h1.ttl-c { flex:1; text-align:center; }
+.up-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.up-row input[type=file]{flex:1;min-width:200px}
+.adm-add{margin-top:16px}
+.kt-opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 16px;margin:0 0 10px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;font-size:15px;font-family:inherit}.kt-opt:hover{border-color:var(--gold2)}.kt-opt.sel{border-color:var(--gold);background:rgba(214,174,92,.16)}.kt-opt b{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold2);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kt-bar{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin:6px 0 18px;overflow:hidden}.kt-bar i{display:block;height:100%;background:var(--gold)}
+.kt-nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.kt-nums button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line-soft);background:rgba(0,0,0,.15);color:var(--text);cursor:pointer;font-family:inherit}.kt-nums button.done{background:rgba(214,174,92,.3)}.kt-nums button.cur{background:var(--gold);color:#111}
+.kt-rev{padding:14px;border-radius:12px;margin-bottom:12px;border:1px solid}.kt-rev.ok{border-color:rgba(120,200,120,.45)}.kt-rev.no{border-color:rgba(220,110,110,.45)}
 .backbtn { background:none; border:0; color:var(--gold2); cursor:pointer; padding:0; font-size:14px; margin:-6px 0 14px; font-family:inherit; }
 .crumbs { font-size:13px; color:var(--muted); margin:-8px 0 16px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
 .crumbs button { background:none; border:0; color:var(--gold2); cursor:pointer; padding:0; font-size:13px; }
@@ -249,7 +256,7 @@ const I18N = {
     dlShort:"Скачать",
     dlCalc:"Скачать расчёт", dlPdf:"Скачать PDF", dlBusy:"Готовим файл…", dlErr:"Не удалось создать PDF. Попробуйте ещё раз", dlOk:"Файл сохранён", dlBirth:"Дата рождения", dlFc:"Дата прогноза", dlReady:"Файл готов", dlSave:"Сохранить файл",
     fcDate:"Дата прогноза",
-    t_manuals:"Методические пособия", t_videos:"Видеоуроки", t_tests:"Тесты", t_library:"Библиотека",
+    addVideo:"Добавить видео", addFile:"Добавить файл", upLink:"Ссылка (YouTube, Google Диск, Instagram и др.)", upOr:"или загрузите файл с компьютера или телефона", upNow:"Сейчас загружен", upHintVid:"Длинные видео лучше загружать на YouTube (доступ по ссылке) и вставлять ссылку — так они быстрее открываются. Файл с устройства — до 50 МБ", upHintFile:"Можно вставить ссылку или загрузить PDF, Word, презентацию, картинку или аудио — до 50 МБ", descr:"Описание (необязательно)", uploading:"Загрузка…", upNeed:"Вставьте ссылку или выберите файл", openFile:"Открыть", dlFile:"Скачать", testName:"Тест по кармической звезде", testIntro:"Вопросов в тесте: {n}. В каждом вопросе один правильный вариант из четырёх. Можно возвращаться к предыдущим вопросам и менять ответ, пока тест не завершён", testStart:"Начать тест", testPrev:"Ваши прошлые попытки", testOf:"из", testQ:"Вопрос", testStop:"Прервать тест", testStopAsk:"Прервать тест? Ответы не сохранятся", testNext:"Далее", testFinish:"Завершить тест", testAnswered:"Отвечено", testMiss:"Вы не ответили на {n} вопрос(ов). Завершить тест всё равно?", testDone:"Тест завершён", testRight:"Правильно", testReview:"Посмотреть ответы", testAgain:"Пройти ещё раз", testYour:"Ваш ответ", testNone:"нет ответа", testCorrect:"Правильный ответ", t_manuals:"Методическое пособие", t_videos:"Видеоуроки", t_tests:"Тесты", t_library:"Библиотека",
     trialTitle:"Пробная версия", trialNote:"Это пробная версия. Все замки открываются после оплаты", lockT:"Раздел откроется после оплаты", lockX:"Полная расшифровка, методические пособия, видеоуроки, тесты, библиотека, чат-бот и «Мои расчёты» открываются после оплаты доступа", lockXc:"Полная расшифровка доступна по запросу. Напишите, чтобы заказать полный расчёт", loginReg:"Войти или зарегистрироваться", enterNav:"Вход", waBtn:"Написать в WhatsApp", tgBtn:"Написать в Telegram", waMsg:"Здравствуйте! Хочу получить доступ к Karma Star / полный расчёт", refTitle:"Моя ссылка для клиентов", refText:"Впишите свой WhatsApp или Telegram и нажмите «Сохранить» — появится ваша личная ссылка. Её можно вставить в шапку профиля. По ссылке человек попадает на главную страницу с пробной версией кармической звезды, а под замками видит кнопки, чтобы написать вам", waLabel:"WhatsApp — номер телефона", tgLabel:"Telegram — логин", refHint:"Достаточно заполнить одно поле. Номер WhatsApp — с кодом страны, Telegram — логин без пробелов", refNeed:"Впишите WhatsApp или Telegram", refErrWa:"Проверьте номер WhatsApp: нужен номер с кодом страны", refErrTg:"Проверьте логин Telegram: латинские буквы, цифры и _, от 5 символов", refLink:"Ваша ссылка", refNoLink:"Ссылка появится после того, как вы впишете WhatsApp или Telegram и нажмёте «Сохранить»", copy:"Копировать", copied:"Ссылка скопирована", 
     calc:"Калькулятор", bot:"Чат-бот", myCalcs:"Мои расчёты", fullName:"Имя", birth:"Дата рождения", calcBtn:"Рассчитать", badDate:"Введите дату в формате ДД.ММ.ГГГГ", noCalcs:"Здесь будут ваши сохранённые расчёты", open:"Открыть", botSoon:"Раздел чат-ботов скоро откроется. Здесь можно будет подключить своего Telegram-бота: он сам отправляет готовый расчёт по дате рождения, а у учителей — ещё и бот, который открывает доступ к платформе после оплаты", 
     loginTitle:"Вход в платформу", email:"Email", password:"Пароль", password2:"Повторите пароль", enter:"Войти", forgot:"Забыли пароль?", or:"или",
@@ -281,7 +288,7 @@ const I18N = {
     dlShort:"Жүктеу",
     dlCalc:"Есептеуді жүктеу", dlPdf:"PDF жүктеу", dlBusy:"Файл дайындалуда…", dlErr:"PDF жасау мүмкін болмады. Қайталап көріңіз", dlOk:"Файл сақталды", dlBirth:"Туған күні", dlFc:"Болжам күні", dlReady:"Файл дайын", dlSave:"Файлды сақтау",
     fcDate:"Болжам күні",
-    t_manuals:"Әдістемелік құралдар", t_videos:"Бейнесабақтар", t_tests:"Тесттер", t_library:"Кітапхана",
+    addVideo:"Видео қосу", addFile:"Файл қосу", upLink:"Сілтеме (YouTube, Google Диск, Instagram және т. б.)", upOr:"немесе компьютерден не телефоннан файл жүктеңіз", upNow:"Қазір жүктелген", upHintVid:"Ұзын видеоларды YouTube-қа (сілтеме арқылы қолжетімді) жүктеп, сілтемесін қойған дұрыс — олар тезірек ашылады. Құрылғыдан файл — 50 МБ-қа дейін", upHintFile:"Сілтеме қоюға немесе PDF, Word, презентация, сурет не аудио жүктеуге болады — 50 МБ-қа дейін", descr:"Сипаттама (міндетті емес)", uploading:"Жүктелуде…", upNeed:"Сілтеме қойыңыз немесе файл таңдаңыз", openFile:"Ашу", dlFile:"Жүктеп алу", testName:"Кармалық жұлдыз бойынша тест", testIntro:"Тесттегі сұрақтар саны: {n}. Әр сұрақта төрт нұсқаның біреуі дұрыс. Тест аяқталғанша алдыңғы сұрақтарға оралып, жауапты өзгертуге болады", testStart:"Тестті бастау", testPrev:"Алдыңғы талпыныстарыңыз", testOf:"/", testQ:"Сұрақ", testStop:"Тестті тоқтату", testStopAsk:"Тестті тоқтатасыз ба? Жауаптар сақталмайды", testNext:"Келесі", testFinish:"Тестті аяқтау", testAnswered:"Жауап берілді", testMiss:"{n} сұраққа жауап бермедіңіз. Тестті бәрібір аяқтайсыз ба?", testDone:"Тест аяқталды", testRight:"Дұрыс", testReview:"Жауаптарды қарау", testAgain:"Қайта өту", testYour:"Сіздің жауабыңыз", testNone:"жауап жоқ", testCorrect:"Дұрыс жауап", t_manuals:"Әдістемелік құрал", t_videos:"Бейнесабақтар", t_tests:"Тесттер", t_library:"Кітапхана",
     trialTitle:"Сынақ нұсқасы", trialNote:"Бұл сынақ нұсқасы. Барлық құлыптар төлемнен кейін ашылады", lockT:"Бөлім төлемнен кейін ашылады", lockX:"Толық түсіндірме, әдістемелік құралдар, бейнесабақтар, тесттер, кітапхана, чат-бот және «Менің есептеулерім» қолжетімділік төленгеннен кейін ашылады", lockXc:"Толық түсіндірме сұраныс бойынша беріледі. Толық есептеуге тапсырыс беру үшін жазыңыз", loginReg:"Кіру немесе тіркелу", enterNav:"Кіру", waBtn:"WhatsApp-қа жазу", tgBtn:"Telegram-ға жазу", waMsg:"Сәлеметсіз бе! Karma Star-ға қолжетімділік / толық есептеу алғым келеді", refTitle:"Клиенттерге арналған сілтемем", refText:"WhatsApp немесе Telegram-ыңызды жазып, «Сақтау» батырмасын басыңыз — жеке сілтемеңіз пайда болады. Оны профиль тақырыбына қоюға болады. Сілтеме арқылы адам кармалық жұлдыздың сынақ нұсқасы бар басты бетке түседі, ал құлыптардың астынан сізге жазу батырмаларын көреді", waLabel:"WhatsApp — телефон нөмірі", tgLabel:"Telegram — логин", refHint:"Бір өрісті толтыру жеткілікті. WhatsApp нөмірі — ел кодымен, Telegram — бос орынсыз логин", refNeed:"WhatsApp немесе Telegram жазыңыз", refErrWa:"WhatsApp нөмірін тексеріңіз: ел коды бар нөмір керек", refErrTg:"Telegram логинін тексеріңіз: латын әріптері, сандар және _, кемінде 5 таңба", refLink:"Сіздің сілтемеңіз", refNoLink:"WhatsApp немесе Telegram жазып, «Сақтау» батырмасын басқаннан кейін сілтеме пайда болады", copy:"Көшіру", copied:"Сілтеме көшірілді", 
     calc:"Калькулятор", bot:"Чат-бот", myCalcs:"Менің есептеулерім", fullName:"Аты", birth:"Туған күні", calcBtn:"Есептеу", badDate:"Күнді КК.АА.ЖЖЖЖ форматында енгізіңіз", noCalcs:"Сақталған есептеулеріңіз осында болады", open:"Ашу", botSoon:"Чат-боттар бөлімі жақында ашылады. Мұнда өз Telegram-ботыңызды қосуға болады: ол туған күн бойынша дайын есептеуді өзі жібереді, ал ұстаздарда — төлемнен кейін платформаға қолжетімділік ашатын бот та болады", 
     loginTitle:"Платформаға кіру", email:"Email", password:"Құпиясөз", password2:"Құпиясөзді қайталаңыз", enter:"Кіру", forgot:"Құпиясөзді ұмыттыңыз ба?", or:"немесе",
@@ -313,7 +320,7 @@ const I18N = {
     dlShort:"Юклаб олиш",
     dlCalc:"Ҳисобни юклаб олиш", dlPdf:"PDF юклаб олиш", dlBusy:"Файл тайёрланмоқда…", dlErr:"PDF яратиб бўлмади. Қайта уриниб кўринг", dlOk:"Файл сақланди", dlBirth:"Туғилган сана", dlFc:"Прогноз санаси", dlReady:"Файл тайёр", dlSave:"Файлни сақлаш",
     fcDate:"Прогноз санаси",
-    t_manuals:"Услубий қўлланмалар", t_videos:"Видеодарслар", t_tests:"Тестлар", t_library:"Кутубхона",
+    addVideo:"Видео қўшиш", addFile:"Файл қўшиш", upLink:"Ҳавола (YouTube, Google Диск, Instagram ва ҳ. к.)", upOr:"ёки компьютер ёки телефондан файл юкланг", upNow:"Ҳозир юкланган", upHintVid:"Узун видеоларни YouTube’га (ҳавола орқали) юклаб, ҳаволасини қўйган маъқул — улар тезроқ очилади. Қурилмадан файл — 50 МБ гача", upHintFile:"Ҳавола қўйиш ёки PDF, Word, тақдимот, расм ёки аудио юклаш мумкин — 50 МБ гача", descr:"Тавсиф (мажбурий эмас)", uploading:"Юкланмоқда…", upNeed:"Ҳавола қўйинг ёки файл танланг", openFile:"Очиш", dlFile:"Юклаб олиш", testName:"Кармик юлдуз бўйича тест", testIntro:"Тестдаги саволлар сони: {n}. Ҳар бир саволда тўрт вариантдан биттаси тўғри. Тест тугагунча олдинги саволларга қайтиб, жавобни ўзгартириш мумкин", testStart:"Тестни бошлаш", testPrev:"Олдинги уринишларингиз", testOf:"/", testQ:"Савол", testStop:"Тестни тўхтатиш", testStopAsk:"Тестни тўхтатасизми? Жавоблар сақланмайди", testNext:"Кейинги", testFinish:"Тестни якунлаш", testAnswered:"Жавоб берилди", testMiss:"{n} та саволга жавоб бермадингиз. Тестни барибир якунлайсизми?", testDone:"Тест якунланди", testRight:"Тўғри", testReview:"Жавобларни кўриш", testAgain:"Қайта ўтиш", testYour:"Сизнинг жавобингиз", testNone:"жавоб йўқ", testCorrect:"Тўғри жавоб", t_manuals:"Услубий қўлланма", t_videos:"Видеодарслар", t_tests:"Тестлар", t_library:"Кутубхона",
     trialTitle:"Синов версияси", trialNote:"Бу синов версияси. Барча қулфлар тўловдан кейин очилади", lockT:"Бўлим тўловдан кейин очилади", lockX:"Тўлиқ талқин, услубий қўлланмалар, видеодарслар, тестлар, кутубхона, чат-бот ва «Ҳисобларим» рухсат тўлангандан кейин очилади", lockXc:"Тўлиқ талқин сўров бўйича берилади. Тўлиқ ҳисоб буюртма қилиш учун ёзинг", loginReg:"Кириш ёки рўйхатдан ўтиш", enterNav:"Кириш", waBtn:"WhatsApp’га ёзиш", tgBtn:"Telegram’га ёзиш", waMsg:"Ассалому алайкум! Karma Star’га рухсат / тўлиқ ҳисоб олмоқчиман", refTitle:"Мижозлар учун ҳаволам", refText:"WhatsApp ёки Telegram’ингизни ёзиб, «Сақлаш» тугмасини босинг — шахсий ҳаволангиз пайдо бўлади. Уни профиль сарлавҳасига қўйиш мумкин. Ҳавола орқали одам кармик юлдузнинг синов версияси бор бош саҳифага тушади, қулфлар остида эса сизга ёзиш тугмаларини кўради", waLabel:"WhatsApp — телефон рақами", tgLabel:"Telegram — логин", refHint:"Битта майдонни тўлдириш кифоя. WhatsApp рақами — мамлакат коди билан, Telegram — бўш жойсиз логин", refNeed:"WhatsApp ёки Telegram ёзинг", refErrWa:"WhatsApp рақамини текширинг: мамлакат коди билан рақам керак", refErrTg:"Telegram логинини текширинг: лотин ҳарфлари, рақамлар ва _, камида 5 белги", refLink:"Сизнинг ҳаволангиз", refNoLink:"WhatsApp ёки Telegram ёзиб, «Сақлаш» тугмасини босгандан кейин ҳавола пайдо бўлади", copy:"Нусха олиш", copied:"Ҳавола нусхаланди", 
     calc:"Калькулятор", bot:"Чат-бот", myCalcs:"Ҳисобларим", fullName:"Исм", birth:"Туғилган сана", calcBtn:"Ҳисоблаш", badDate:"Санани КК.ОО.ЙЙЙЙ шаклида киритинг", noCalcs:"Сақланган ҳисобларингиз шу ерда бўлади", open:"Очиш", botSoon:"Чат-ботлар бўлими тез орада очилади. Бу ерда ўз Telegram-ботингизни улаш мумкин бўлади: у туғилган сана бўйича тайёр ҳисобни ўзи юборади, устозларда эса тўловдан кейин платформага рухсат очадиган бот ҳам бўлади", 
     loginTitle:"Платформага кириш", email:"Email", password:"Парол", password2:"Паролни такрорланг", enter:"Кириш", forgot:"Паролни унутдингизми?", or:"ёки",
@@ -506,7 +513,7 @@ function renderApp(){
       <div id="main"><div class="empty">${t("loading")}</div></div>${footerHtml()}</section></div>`;
   renderMain();
 }
-function setTitle(x){ const h = $("pageTitle"); if (h) h.textContent = x; }
+function setTitle(x, center){ const h = $("pageTitle"); if (h) { h.textContent = x; h.classList.toggle("ttl-c", !!center); } }
 function noAccessHtml(){ return `<div class="card empty"><div style="font-size:46px">🔒</div><h2>${t("noAccessTitle")}</h2><p>${t("noAccessText")}</p></div>`; }
 function renderMain(){
   const m = $("main"); if (!m) return;
@@ -547,7 +554,7 @@ function newCalc(){ S.lastCalc = null; if (S.view.calc) return go(""); $("kRes")
 function trialBack(){ $("kRes").innerHTML = ""; const f = $("kForm"); if (f) f.style.display = ""; window.scrollTo(0, 0); }
 function trialNew(){ trialLast = null; trialBack(); $("kName").value = ""; $("kDate").value = ""; $("kFc").value = todayStr(); }
 function renderCalc(m){
-  setTitle(t("calc"));
+  setTitle(t("calc"), true);
   const pre = S.view.calc ? { name:decodeURIComponent(S.view.calc[1] || ""), date:S.view.calc[0] || "", fc:todayStr() } : (S.lastCalc || { name:"", date:"", fc:todayStr() });
   m.innerHTML = `<div class="ks-wrap"><div id="kForm">${calcFormHtml(pre.name, pre.date, pre.fc, "doCalc(true)")}</div><div id="kRes"></div></div>`;
   if (pre.date) doCalc(false);
@@ -717,7 +724,7 @@ async function renderTrial(){
       <div class="nav"><button class="nav-item active"><span class="nav-icon">✦</span> ${t("calc")}</button>
         ${lock("📘","t_manuals")}${lock("🎬","t_videos")}${lock("📝","t_tests")}${lock("📚","t_library")}${lock("💬","bot")}${lock("🗂","myCalcs")}
         <div class="nav-sep"></div><button class="nav-item" onclick="authView='login';renderAuth()"><span class="nav-icon">🚪</span> ${t("enterNav")}</button></div></aside>
-    <section class="main"><div class="topbar"><h1>${t("trialTitle")}</h1><div class="account">${langDrop()}</div></div>
+    <section class="main"><div class="topbar"><h1 class="ttl-c">${t("trialTitle")}</h1><div class="account">${langDrop()}</div></div>
       <div id="main"><div class="trial-note">🔒 ${t("trialNote")}</div>
         <div class="ks-wrap"><div id="kForm">${calcFormHtml(trialLast ? trialLast.name : "", trialLast ? trialLast.date : "", trialLast ? trialLast.fc : "", "trialCalc()")}</div><div id="kRes"></div>
           ${refContact ? `<div class="card" style="text-align:center;margin-top:18px">${contactBtns(refContact)}</div>` : ""}</div></div>${footerHtml()}</section></div>`;
@@ -802,11 +809,13 @@ async function renderSection(m, id){
     ${L(s,"intro") ? `<div class="intro">${esc(L(s,"intro"))}</div>` : ""}
     ${sub.length ? tilesHtml(sub) : ""}
     <div id="matBox"><div class="empty">${t("loading")}</div></div>`;
-  const { data } = await sb.from(P + "_materials").select("id,title_ru,title_kz,title_uz,image_url,video_url,is_published,sort_order").eq("section_id", id).order("sort_order").order("created_at");
+  if (s.slug === "tests") return renderTestIntro($("matBox"));
+  const { data } = await sb.from(P + "_materials").select("id,title_ru,title_kz,title_uz,image_url,video_url,file_url,is_published,sort_order").eq("section_id", id).order("sort_order").order("created_at");
   const box = $("matBox"); if (!box) return;
   const list = data || [];
-  box.innerHTML = list.length ? matList(list, s.icon)
-    : (sub.length ? "" : `<div class="card empty">${t("emptySec")}</div>`);
+  box.innerHTML = (list.length ? matList(list, s.icon)
+    : (sub.length ? "" : `<div class="card empty">${t("emptySec")}</div>`))
+    + (S.isAdmin && (s.slug === "videos" || s.slug === "library") ? `<div class="adm-add"><button class="btn" onclick="upForm(null,'${id}')">＋ ${t(s.slug === "videos" ? "addVideo" : "addFile")}</button></div>` : "");
 }
 function matList(list, icon){
   return `<div class="mats">${list.map(x => `<div class="mat" onclick="go('m/${x.id}')">${x.image_url ? `<img src="${esc(x.image_url)}" alt="" loading="lazy">` : `<span class="mi">${x.video_url ? "🎬" : esc(icon || "📄")}</span>`}
@@ -860,12 +869,112 @@ async function renderMaterial(m, id){
     <div class="article">
       ${x.is_published ? "" : `<div class="row" style="margin-bottom:12px"><span class="draft">${t("draft")}</span></div>`}
       ${x.image_url ? `<img class="cover" src="${esc(x.image_url)}" alt="">` : ""}
-      ${videoEmbed(x.video_url)}
+      <div id="vidBox">${x.video_url && x.video_url.startsWith("kf:") ? "" : videoEmbed(x.video_url)}</div>
       ${textHtml(L(x,"body"))}
+      <div id="fileBox"></div>
+      ${S.isAdmin ? `<div class="row" style="margin-top:18px"><button class="btn ghost" onclick="upForm('${x.id}','${x.section_id}')">${t("edit")}</button><button class="btn ghost" onclick="delMat('${x.id}','${x.section_id}')">🗑 ${t("del")}</button></div>` : ""}
       ${x.source ? `<p class="muted" style="margin-top:22px">📚 ${t("srcLabel")}: ${esc(x.source)}</p>` : ""}
     </div>`;
   if (window.Blanks) Blanks.mountAll(m);
   if (window.KsManual) KsManual.mountAll(m);
+  if (x.video_url && x.video_url.startsWith("kf:")) { const u = await fileUrl(x.video_url); if (u && $("vidBox")) $("vidBox").innerHTML = `<div class="fig"><video src="${esc(u)}" controls playsinline preload="metadata" style="width:100%;border-radius:12px"></video></div>`; }
+  if (x.file_url) { const u = await fileUrl(x.file_url), dl = x.file_url.startsWith("kf:");
+    if (u && $("fileBox")) $("fileBox").innerHTML = `<div class="row" style="margin-top:14px"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">📖 ${t("openFile")}</a>${dl ? `<a class="btn ghost" href="${esc(u)}&download=${encodeURIComponent(x.file_url.split("/").pop())}">⬇️ ${t("dlFile")}</a>` : ""}</div>`; }
+}
+/* Файлы в хранилище: в базе путь вида kf:<папка>/<файл>, для просмотра — временная ссылка */
+async function fileUrl(v){
+  if (!v) return "";
+  if (!v.startsWith("kf:")) return v;
+  const { data } = await sb.storage.from("karma-files").createSignedUrl(v.slice(3), 60 * 60 * 6);
+  return data ? data.signedUrl : "";
+}
+/* Добавить видео или файл: ссылка или загрузка с компьютера/телефона (только администратор) */
+async function upForm(id, section){
+  const sec = S.byId[section] || {}, isVid = sec.slug === "videos";
+  let x = { section_id:section };
+  if (id) { const { data } = await sb.from(P + "_materials").select("*").eq("id", id).maybeSingle(); if (data) x = data; }
+  const cur = isVid ? x.video_url : x.file_url;
+  modal(`<h2>${t(isVid ? "addVideo" : "addFile")}</h2>
+    <div class="grid3"><div><label class="f">${t("titleRu")}</label><input id="uTr" value="${val(x,"title_ru")}"></div><div><label class="f">${t("titleKz")}</label><input id="uTk" value="${val(x,"title_kz")}"></div><div><label class="f">${t("titleUz")}</label><input id="uTu" value="${val(x,"title_uz")}"></div></div>
+    <label class="f">${t("upLink")}</label><input id="uLink" placeholder="https://" value="${cur && !cur.startsWith("kf:") ? esc(cur) : ""}">
+    <label class="f">${t("upOr")}</label><div class="up-row"><input id="uFile" type="file" accept="${isVid ? "video/*" : ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,image/*,audio/*"}"></div>
+    ${cur && cur.startsWith("kf:") ? `<p class="muted" style="font-size:13px">${t("upNow")}: ${esc(cur.split("/").pop())}</p>` : ""}
+    <p class="muted" style="font-size:13px">${t(isVid ? "upHintVid" : "upHintFile")}</p>
+    <label class="f">${t("descr")}</label><textarea id="uBody" style="min-height:90px">${val(x,"body_ru")}</textarea>
+    <div class="row" style="margin-top:18px"><button class="btn" id="uSave" onclick="saveUp(${id ? `'${id}'` : "null"},'${section}',${isVid})">${t("save")}</button><button class="btn ghost" onclick="closeModal()">${t("cancel")}</button></div>`);
+}
+async function saveUp(id, section, isVid){
+  const title_ru = $("uTr").value.trim(), title_kz = $("uTk").value.trim(), title_uz = $("uTu").value.trim();
+  if (!title_ru && !title_kz) return toast(t("needTitle"));
+  const f = $("uFile").files[0], link = $("uLink").value.trim();
+  let ref = null;
+  if (id) { const { data } = await sb.from(P + "_materials").select("video_url,file_url").eq("id", id).maybeSingle(); ref = data ? (isVid ? data.video_url : data.file_url) : null; }
+  const btn = $("uSave"); btn.disabled = true;
+  try {
+    if (f) {
+      btn.textContent = t("uploading");
+      const ext = (f.name.match(/\.[a-z0-9]+$/i) || [""])[0].toLowerCase();
+      const path = (isVid ? "video/" : "library/") + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ext;
+      const { error } = await sb.storage.from("karma-files").upload(path, f, { contentType:f.type || undefined, upsert:false });
+      if (error) throw error;
+      ref = "kf:" + path;
+    } else if (link) ref = link;
+    if (!ref) { btn.disabled = false; btn.textContent = t("save"); return toast(t("upNeed")); }
+    const body = $("uBody").value.trim() || null;
+    const row = { section_id:section, title_ru, title_kz, title_uz, body_ru:body, body_kz:body, body_uz:body, is_published:true, updated_at:new Date().toISOString() };
+    if (isVid) row.video_url = ref; else row.file_url = ref;
+    let rid = id;
+    if (id) { const { error } = await sb.from(P + "_materials").update(row).eq("id", id); if (error) throw error; }
+    else { const { data, error } = await sb.from(P + "_materials").insert({ ...row, created_by:S.user.id }).select("id").single(); if (error) throw error; rid = data.id; }
+    closeModal(); toast(t("saved")); go("m/" + rid);
+  } catch(e) { btn.disabled = false; btn.textContent = t("save"); toast(t("error") + ": " + (e.message || e)); }
+}
+
+/* ========= Тест: 30 вопросов, 4 варианта, один правильный ========= */
+const QK = (q, k) => q[k + "_" + S.lang] || q[k + "_ru"] || "";
+let KT = null;
+async function renderTestIntro(box){
+  if (!box) return;
+  const { count } = await sb.from(P + "_test_questions").select("id", { count:"exact", head:true });
+  const { data:att } = await sb.from(P + "_test_attempts").select("score,total,completed_at").eq("user_id", S.user.id).order("completed_at", { ascending:false }).limit(5);
+  if (!count) return box.innerHTML = `<div class="card empty">${t("emptySec")}</div>`;
+  box.innerHTML = `<div class="card" style="max-width:720px"><h2 style="margin-top:0">${t("testName")}</h2><p>${t("testIntro").replace("{n}", count)}</p>
+    <button class="btn" onclick="startTest()">${t("testStart")}</button>
+    ${att && att.length ? `<div style="margin-top:22px"><p class="muted">${t("testPrev")}</p>${att.map(a => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line-soft);padding:6px 0"><span>${new Date(a.completed_at).toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" })}</span><b style="color:var(--gold)">${a.score} ${t("testOf")} ${a.total}</b></div>`).join("")}</div>` : ""}</div>`;
+}
+async function startTest(){
+  const { data, error } = await sb.from(P + "_test_questions").select("*").order("q_order");
+  if (error || !data || !data.length) return toast(t("error"));
+  KT = { qs:data, i:0, ans:{} }; showQ();
+}
+function showQ(){
+  const m = $("matBox"); if (!m || !KT) return;
+  const { qs, i, ans } = KT, q = qs[i], n = qs.length, last = i === n - 1;
+  m.innerHTML = `<div class="card" style="max-width:720px">
+    <button class="backbtn" onclick="if(confirm(t('testStopAsk'))){KT=null;renderMain()}">← ${t("testStop")}</button>
+    <div class="muted" style="font-size:14px">${t("testQ")} ${i + 1} ${t("testOf")} ${n}</div><div class="kt-bar"><i style="width:${(i + 1) / n * 100}%"></i></div>
+    <h3 style="font-size:19px;margin:0 0 16px">${esc(QK(q, "question"))}</h3>
+    ${["a","b","c","d"].map(k => `<button class="kt-opt ${ans[q.id] === k ? "sel" : ""}" onclick="KT.ans['${q.id}']='${k}';showQ()"><b>${k.toUpperCase()}</b><span>${esc(QK(q, k))}</span></button>`).join("")}
+    <div class="row" style="margin-top:16px">${i ? `<button class="btn ghost" onclick="KT.i--;showQ()">← ${t("back")}</button>` : ""}${last ? `<button class="btn" onclick="finishTest()">${t("testFinish")}</button>` : `<button class="btn" onclick="KT.i++;showQ()">${t("testNext")} →</button>`}</div>
+    <div class="kt-nums">${qs.map((x, j) => `<button class="${j === i ? "cur" : ans[x.id] ? "done" : ""}" onclick="KT.i=${j};showQ()">${j + 1}</button>`).join("")}</div>
+    <div class="muted" style="font-size:13px;margin-top:8px">${t("testAnswered")}: ${Object.keys(ans).length} ${t("testOf")} ${n}</div></div>`;
+}
+async function finishTest(){
+  const { qs, ans } = KT, miss = qs.filter(q => !ans[q.id]).length;
+  if (miss && !confirm(t("testMiss").replace("{n}", miss))) return;
+  const score = qs.filter(q => ans[q.id] === q.correct).length;
+  try { await sb.from(P + "_test_attempts").insert({ score, total:qs.length, answers:ans }); } catch(e){}
+  const pc = Math.round(score / qs.length * 100);
+  $("matBox").innerHTML = `<div class="card" style="max-width:720px;text-align:center"><div style="font-size:46px">${pc >= 70 ? "🎉" : "📝"}</div><h2>${t("testDone")}</h2>
+    <p style="font-size:22px">${t("testRight")}: <b style="color:var(--gold)">${score} ${t("testOf")} ${qs.length}</b></p>
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" onclick="reviewTest()">${t("testReview")}</button><button class="btn" onclick="startTest()">${t("testAgain")}</button><button class="btn ghost" onclick="KT=null;renderMain()">${t("back")}</button></div></div>`;
+}
+function reviewTest(){
+  const { qs, ans } = KT;
+  $("matBox").innerHTML = `<div style="max-width:720px"><button class="backbtn" onclick="KT=null;renderMain()">← ${t("back")}</button>${qs.map((q, j) => { const u = ans[q.id], ok = u === q.correct;
+    return `<div class="kt-rev ${ok ? "ok" : "no"}"><div class="muted" style="font-size:13px">${t("testQ")} ${j + 1}</div><p style="margin:4px 0 8px">${esc(QK(q, "question"))}</p>
+      <div style="color:${ok ? "#8fd98f" : "#ff9d9d"};font-size:14px">${t("testYour")}: ${u ? u.toUpperCase() + ") " + esc(QK(q, u)) : t("testNone")}</div>
+      ${ok ? "" : `<div style="color:#8fd98f;font-size:14px;margin-top:4px">${t("testCorrect")}: ${q.correct.toUpperCase()}) ${esc(QK(q, q.correct))}</div>`}</div>`; }).join("")}</div>`;
 }
 async function toggleFav(id){
   if (S.favs.has(id)) { await sb.from(P + "_favorites").delete().eq("user_id", S.user.id).eq("material_id", id); S.favs.delete(id); }
