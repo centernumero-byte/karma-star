@@ -263,5 +263,5 @@ function mount(el, c, lang, texts, opts){
   const acc = (title, num, body) => (opts.trial && accN++ > 0) ? `<button type="button" class="ks-lock" onclick="window.ksLocked && ksLocked()"><span class="num">${num}</span>${title}<span class="lk">🔒</span></button>` : `<details><summary><span class="num">${num}</span>${title}</summary><div class="body">${body || '<span class="muted">…</span>'}</div></details>`;
   return mountInner(el, c, lang, T, tx, acc, opts, sphKeysAll);
 }
-window.KarmaStar = { compute, mount, forecast, R };
+window.KarmaStar = { compute, mount, forecast, R, LBL, FL };
 })();

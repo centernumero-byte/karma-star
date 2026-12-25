@@ -13,7 +13,7 @@
 <title>Karma Star</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="karma.js?v=12"></script>
+<script src="karma.js?v=13"></script>
 <script src="karma-texts.js?v=4"></script>
 <script src="manual.js?v=1"></script>
 <style>
@@ -116,6 +116,7 @@ footer.foot b { color:var(--gold); font-family:"PT Serif", Georgia, serif; font-
 .kt-bar{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin:6px 0 18px;overflow:hidden}.kt-bar i{display:block;height:100%;background:var(--gold)}
 .kt-nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.kt-nums button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line-soft);background:rgba(0,0,0,.15);color:var(--text);cursor:pointer;font-family:inherit}.kt-nums button.done{background:rgba(214,174,92,.3)}.kt-nums button.cur{background:var(--gold);color:#111}
 .kt-rev{padding:14px;border-radius:12px;margin-bottom:12px;border:1px solid}.kt-rev.ok{border-color:rgba(120,200,120,.45)}.kt-rev.no{border-color:rgba(220,110,110,.45)}
+.bf-step{padding:4px 0 16px;margin-bottom:14px;border-bottom:1px dashed var(--line-soft)}.bf-step h3{margin:0 0 6px;color:var(--gold)}
 .backbtn { background:none; border:0; color:var(--gold2); cursor:pointer; padding:0; font-size:14px; margin:-6px 0 14px; font-family:inherit; }
 .crumbs { font-size:13px; color:var(--muted); margin:-8px 0 16px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
 .crumbs button { background:none; border:0; color:var(--gold2); cursor:pointer; padding:0; font-size:13px; }
@@ -202,7 +203,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none
 .nav-item.locked { color:var(--muted); }
 .nav-item .lk { margin-left:auto; font-size:14px; }
 .trial-note { display:flex; align-items:center; gap:10px; padding:12px 16px; margin-bottom:18px; border:1px solid var(--gold2); border-radius:14px; background:rgba(214,174,92,.10); color:var(--gold); font-size:15px; }
-.ks-formc { max-width:460px; margin:0 auto 24px; padding:24px; }
+.ks-formc { max-width:460px; margin:0 0 24px; padding:24px; }
 .ks-formc label.f { margin-top:4px; }
 .ks-formc input { margin-bottom:12px; padding:13px; font-size:16px; }
 .ks-formc .btn { width:100%; padding:14px; font-size:16px; margin-top:4px; }
@@ -239,7 +240,7 @@ const CONFIG = {
   "prefix": "karma",
   "name": { "ru": "Karma Star", "kz": "Karma Star", "uz": "Karma Star" },
   "logoTitle": { "ru": "KARMA STAR", "kz": "KARMA STAR", "uz": "KARMA STAR" },
-  "logoSubtitle": { "ru": "кармическая звезда", "kz": "кармалық жұлдыз", "uz": "кармик юлдуз" },
+  "logoSubtitle": { "ru": "Кармическая Звезда", "kz": "кармалық жұлдыз", "uz": "кармик юлдуз" },
   "logoSymbol": "<svg viewBox=\"0 0 100 100\" width=\"70%\" height=\"70%\"><defs><linearGradient id=\"lgk\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3cf\"/><stop offset=\"1\" stop-color=\"#d6ae5c\"/></linearGradient></defs><polygon points=\"50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38\" fill=\"none\" stroke=\"url(#lgk)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"52\" r=\"7\" fill=\"#f3d58e\"/></svg>",
   "site": "",
   "supabaseUrl": "https://shoaqhkkbnpppunpfknt.supabase.co",
@@ -256,7 +257,7 @@ const I18N = {
     dlShort:"Скачать",
     dlCalc:"Скачать расчёт", dlPdf:"Скачать PDF", dlBusy:"Готовим файл…", dlErr:"Не удалось создать PDF. Попробуйте ещё раз", dlOk:"Файл сохранён", dlBirth:"Дата рождения", dlFc:"Дата прогноза", dlReady:"Файл готов", dlSave:"Сохранить файл",
     fcDate:"Дата прогноза",
-    addVideo:"Добавить видео", addFile:"Добавить файл", upLink:"Ссылка (YouTube, Google Диск, Instagram и др.)", upOr:"или загрузите файл с компьютера или телефона", upNow:"Сейчас загружен", upHintVid:"Длинные видео лучше загружать на YouTube (доступ по ссылке) и вставлять ссылку — так они быстрее открываются. Файл с устройства — до 50 МБ", upHintFile:"Можно вставить ссылку или загрузить PDF, Word, презентацию, картинку или аудио — до 50 МБ", descr:"Описание (необязательно)", uploading:"Загрузка…", upNeed:"Вставьте ссылку или выберите файл", openFile:"Открыть", dlFile:"Скачать", testName:"Тест по кармической звезде", testIntro:"Вопросов в тесте: {n}. В каждом вопросе один правильный вариант из четырёх. Можно возвращаться к предыдущим вопросам и менять ответ, пока тест не завершён", testStart:"Начать тест", testPrev:"Ваши прошлые попытки", testOf:"из", testQ:"Вопрос", testStop:"Прервать тест", testStopAsk:"Прервать тест? Ответы не сохранятся", testNext:"Далее", testFinish:"Завершить тест", testAnswered:"Отвечено", testMiss:"Вы не ответили на {n} вопрос(ов). Завершить тест всё равно?", testDone:"Тест завершён", testRight:"Правильно", testReview:"Посмотреть ответы", testAgain:"Пройти ещё раз", testYour:"Ваш ответ", testNone:"нет ответа", testCorrect:"Правильный ответ", t_manuals:"Методическое пособие", t_videos:"Видеоуроки", t_tests:"Тесты", t_library:"Библиотека",
+    upLangNote:"Материал добавляется только для языка", upTitle:"Название", addVideo:"Добавить видео", addFile:"Добавить файл", upLink:"Ссылка (YouTube, Google Диск, Instagram и др.)", upOr:"или загрузите файл с компьютера или телефона", upNow:"Сейчас загружен", upHintVid:"Длинные видео лучше загружать на YouTube (доступ по ссылке) и вставлять ссылку — так они быстрее открываются. Файл с устройства — до 50 МБ", upHintFile:"Можно вставить ссылку или загрузить PDF, Word, презентацию, картинку или аудио — до 50 МБ", descr:"Описание (необязательно)", uploading:"Загрузка…", upNeed:"Вставьте ссылку или выберите файл", openFile:"Открыть", dlFile:"Скачать", testName:"Тест по кармической звезде", testIntro:"Вопросов в тесте: {n}. В каждом вопросе один правильный вариант из четырёх. Можно возвращаться к предыдущим вопросам и менять ответ, пока тест не завершён", testStart:"Начать тест", testPrev:"Ваши прошлые попытки", testOf:"из", testQ:"Вопрос", testStop:"Прервать тест", testStopAsk:"Прервать тест? Ответы не сохранятся", testNext:"Далее", testFinish:"Завершить тест", testAnswered:"Отвечено", testMiss:"Вы не ответили на {n} вопрос(ов). Завершить тест всё равно?", testDone:"Тест завершён", testRight:"Правильно", testReview:"Посмотреть ответы", testAgain:"Пройти ещё раз", testYour:"Ваш ответ", testNone:"нет ответа", testCorrect:"Правильный ответ", t_manuals:"Методическое пособие", t_videos:"Видеоуроки", t_tests:"Тесты", t_library:"Библиотека",
     trialTitle:"Пробная версия", trialNote:"Это пробная версия. Все замки открываются после оплаты", lockT:"Раздел откроется после оплаты", lockX:"Полная расшифровка, методические пособия, видеоуроки, тесты, библиотека, чат-бот и «Мои расчёты» открываются после оплаты доступа", lockXc:"Полная расшифровка доступна по запросу. Напишите, чтобы заказать полный расчёт", loginReg:"Войти или зарегистрироваться", enterNav:"Вход", waBtn:"Написать в WhatsApp", tgBtn:"Написать в Telegram", waMsg:"Здравствуйте! Хочу получить доступ к Karma Star / полный расчёт", refTitle:"Моя ссылка для клиентов", refText:"Впишите свой WhatsApp или Telegram и нажмите «Сохранить» — появится ваша личная ссылка. Её можно вставить в шапку профиля. По ссылке человек попадает на главную страницу с пробной версией кармической звезды, а под замками видит кнопки, чтобы написать вам", waLabel:"WhatsApp — номер телефона", tgLabel:"Telegram — логин", refHint:"Достаточно заполнить одно поле. Номер WhatsApp — с кодом страны, Telegram — логин без пробелов", refNeed:"Впишите WhatsApp или Telegram", refErrWa:"Проверьте номер WhatsApp: нужен номер с кодом страны", refErrTg:"Проверьте логин Telegram: латинские буквы, цифры и _, от 5 символов", refLink:"Ваша ссылка", refNoLink:"Ссылка появится после того, как вы впишете WhatsApp или Telegram и нажмёте «Сохранить»", copy:"Копировать", copied:"Ссылка скопирована", 
     calc:"Калькулятор", bot:"Чат-бот", myCalcs:"Мои расчёты", fullName:"Имя", birth:"Дата рождения", calcBtn:"Рассчитать", badDate:"Введите дату в формате ДД.ММ.ГГГГ", noCalcs:"Здесь будут ваши сохранённые расчёты", open:"Открыть", botSoon:"Раздел чат-ботов скоро откроется. Здесь можно будет подключить своего Telegram-бота: он сам отправляет готовый расчёт по дате рождения, а у учителей — ещё и бот, который открывает доступ к платформе после оплаты", 
     loginTitle:"Вход в платформу", email:"Email", password:"Пароль", password2:"Повторите пароль", enter:"Войти", forgot:"Забыли пароль?", or:"или",
@@ -288,7 +289,7 @@ const I18N = {
     dlShort:"Жүктеу",
     dlCalc:"Есептеуді жүктеу", dlPdf:"PDF жүктеу", dlBusy:"Файл дайындалуда…", dlErr:"PDF жасау мүмкін болмады. Қайталап көріңіз", dlOk:"Файл сақталды", dlBirth:"Туған күні", dlFc:"Болжам күні", dlReady:"Файл дайын", dlSave:"Файлды сақтау",
     fcDate:"Болжам күні",
-    addVideo:"Видео қосу", addFile:"Файл қосу", upLink:"Сілтеме (YouTube, Google Диск, Instagram және т. б.)", upOr:"немесе компьютерден не телефоннан файл жүктеңіз", upNow:"Қазір жүктелген", upHintVid:"Ұзын видеоларды YouTube-қа (сілтеме арқылы қолжетімді) жүктеп, сілтемесін қойған дұрыс — олар тезірек ашылады. Құрылғыдан файл — 50 МБ-қа дейін", upHintFile:"Сілтеме қоюға немесе PDF, Word, презентация, сурет не аудио жүктеуге болады — 50 МБ-қа дейін", descr:"Сипаттама (міндетті емес)", uploading:"Жүктелуде…", upNeed:"Сілтеме қойыңыз немесе файл таңдаңыз", openFile:"Ашу", dlFile:"Жүктеп алу", testName:"Кармалық жұлдыз бойынша тест", testIntro:"Тесттегі сұрақтар саны: {n}. Әр сұрақта төрт нұсқаның біреуі дұрыс. Тест аяқталғанша алдыңғы сұрақтарға оралып, жауапты өзгертуге болады", testStart:"Тестті бастау", testPrev:"Алдыңғы талпыныстарыңыз", testOf:"/", testQ:"Сұрақ", testStop:"Тестті тоқтату", testStopAsk:"Тестті тоқтатасыз ба? Жауаптар сақталмайды", testNext:"Келесі", testFinish:"Тестті аяқтау", testAnswered:"Жауап берілді", testMiss:"{n} сұраққа жауап бермедіңіз. Тестті бәрібір аяқтайсыз ба?", testDone:"Тест аяқталды", testRight:"Дұрыс", testReview:"Жауаптарды қарау", testAgain:"Қайта өту", testYour:"Сіздің жауабыңыз", testNone:"жауап жоқ", testCorrect:"Дұрыс жауап", t_manuals:"Әдістемелік құрал", t_videos:"Бейнесабақтар", t_tests:"Тесттер", t_library:"Кітапхана",
+    upLangNote:"Материал тек мына тілге қосылады", upTitle:"Атауы", addVideo:"Видео қосу", addFile:"Файл қосу", upLink:"Сілтеме (YouTube, Google Диск, Instagram және т. б.)", upOr:"немесе компьютерден не телефоннан файл жүктеңіз", upNow:"Қазір жүктелген", upHintVid:"Ұзын видеоларды YouTube-қа (сілтеме арқылы қолжетімді) жүктеп, сілтемесін қойған дұрыс — олар тезірек ашылады. Құрылғыдан файл — 50 МБ-қа дейін", upHintFile:"Сілтеме қоюға немесе PDF, Word, презентация, сурет не аудио жүктеуге болады — 50 МБ-қа дейін", descr:"Сипаттама (міндетті емес)", uploading:"Жүктелуде…", upNeed:"Сілтеме қойыңыз немесе файл таңдаңыз", openFile:"Ашу", dlFile:"Жүктеп алу", testName:"Кармалық жұлдыз бойынша тест", testIntro:"Тесттегі сұрақтар саны: {n}. Әр сұрақта төрт нұсқаның біреуі дұрыс. Тест аяқталғанша алдыңғы сұрақтарға оралып, жауапты өзгертуге болады", testStart:"Тестті бастау", testPrev:"Алдыңғы талпыныстарыңыз", testOf:"/", testQ:"Сұрақ", testStop:"Тестті тоқтату", testStopAsk:"Тестті тоқтатасыз ба? Жауаптар сақталмайды", testNext:"Келесі", testFinish:"Тестті аяқтау", testAnswered:"Жауап берілді", testMiss:"{n} сұраққа жауап бермедіңіз. Тестті бәрібір аяқтайсыз ба?", testDone:"Тест аяқталды", testRight:"Дұрыс", testReview:"Жауаптарды қарау", testAgain:"Қайта өту", testYour:"Сіздің жауабыңыз", testNone:"жауап жоқ", testCorrect:"Дұрыс жауап", t_manuals:"Әдістемелік құрал", t_videos:"Бейнесабақтар", t_tests:"Тесттер", t_library:"Кітапхана",
     trialTitle:"Сынақ нұсқасы", trialNote:"Бұл сынақ нұсқасы. Барлық құлыптар төлемнен кейін ашылады", lockT:"Бөлім төлемнен кейін ашылады", lockX:"Толық түсіндірме, әдістемелік құралдар, бейнесабақтар, тесттер, кітапхана, чат-бот және «Менің есептеулерім» қолжетімділік төленгеннен кейін ашылады", lockXc:"Толық түсіндірме сұраныс бойынша беріледі. Толық есептеуге тапсырыс беру үшін жазыңыз", loginReg:"Кіру немесе тіркелу", enterNav:"Кіру", waBtn:"WhatsApp-қа жазу", tgBtn:"Telegram-ға жазу", waMsg:"Сәлеметсіз бе! Karma Star-ға қолжетімділік / толық есептеу алғым келеді", refTitle:"Клиенттерге арналған сілтемем", refText:"WhatsApp немесе Telegram-ыңызды жазып, «Сақтау» батырмасын басыңыз — жеке сілтемеңіз пайда болады. Оны профиль тақырыбына қоюға болады. Сілтеме арқылы адам кармалық жұлдыздың сынақ нұсқасы бар басты бетке түседі, ал құлыптардың астынан сізге жазу батырмаларын көреді", waLabel:"WhatsApp — телефон нөмірі", tgLabel:"Telegram — логин", refHint:"Бір өрісті толтыру жеткілікті. WhatsApp нөмірі — ел кодымен, Telegram — бос орынсыз логин", refNeed:"WhatsApp немесе Telegram жазыңыз", refErrWa:"WhatsApp нөмірін тексеріңіз: ел коды бар нөмір керек", refErrTg:"Telegram логинін тексеріңіз: латын әріптері, сандар және _, кемінде 5 таңба", refLink:"Сіздің сілтемеңіз", refNoLink:"WhatsApp немесе Telegram жазып, «Сақтау» батырмасын басқаннан кейін сілтеме пайда болады", copy:"Көшіру", copied:"Сілтеме көшірілді", 
     calc:"Калькулятор", bot:"Чат-бот", myCalcs:"Менің есептеулерім", fullName:"Аты", birth:"Туған күні", calcBtn:"Есептеу", badDate:"Күнді КК.АА.ЖЖЖЖ форматында енгізіңіз", noCalcs:"Сақталған есептеулеріңіз осында болады", open:"Ашу", botSoon:"Чат-боттар бөлімі жақында ашылады. Мұнда өз Telegram-ботыңызды қосуға болады: ол туған күн бойынша дайын есептеуді өзі жібереді, ал ұстаздарда — төлемнен кейін платформаға қолжетімділік ашатын бот та болады", 
     loginTitle:"Платформаға кіру", email:"Email", password:"Құпиясөз", password2:"Құпиясөзді қайталаңыз", enter:"Кіру", forgot:"Құпиясөзді ұмыттыңыз ба?", or:"немесе",
@@ -320,7 +321,7 @@ const I18N = {
     dlShort:"Юклаб олиш",
     dlCalc:"Ҳисобни юклаб олиш", dlPdf:"PDF юклаб олиш", dlBusy:"Файл тайёрланмоқда…", dlErr:"PDF яратиб бўлмади. Қайта уриниб кўринг", dlOk:"Файл сақланди", dlBirth:"Туғилган сана", dlFc:"Прогноз санаси", dlReady:"Файл тайёр", dlSave:"Файлни сақлаш",
     fcDate:"Прогноз санаси",
-    addVideo:"Видео қўшиш", addFile:"Файл қўшиш", upLink:"Ҳавола (YouTube, Google Диск, Instagram ва ҳ. к.)", upOr:"ёки компьютер ёки телефондан файл юкланг", upNow:"Ҳозир юкланган", upHintVid:"Узун видеоларни YouTube’га (ҳавола орқали) юклаб, ҳаволасини қўйган маъқул — улар тезроқ очилади. Қурилмадан файл — 50 МБ гача", upHintFile:"Ҳавола қўйиш ёки PDF, Word, тақдимот, расм ёки аудио юклаш мумкин — 50 МБ гача", descr:"Тавсиф (мажбурий эмас)", uploading:"Юкланмоқда…", upNeed:"Ҳавола қўйинг ёки файл танланг", openFile:"Очиш", dlFile:"Юклаб олиш", testName:"Кармик юлдуз бўйича тест", testIntro:"Тестдаги саволлар сони: {n}. Ҳар бир саволда тўрт вариантдан биттаси тўғри. Тест тугагунча олдинги саволларга қайтиб, жавобни ўзгартириш мумкин", testStart:"Тестни бошлаш", testPrev:"Олдинги уринишларингиз", testOf:"/", testQ:"Савол", testStop:"Тестни тўхтатиш", testStopAsk:"Тестни тўхтатасизми? Жавоблар сақланмайди", testNext:"Кейинги", testFinish:"Тестни якунлаш", testAnswered:"Жавоб берилди", testMiss:"{n} та саволга жавоб бермадингиз. Тестни барибир якунлайсизми?", testDone:"Тест якунланди", testRight:"Тўғри", testReview:"Жавобларни кўриш", testAgain:"Қайта ўтиш", testYour:"Сизнинг жавобингиз", testNone:"жавоб йўқ", testCorrect:"Тўғри жавоб", t_manuals:"Услубий қўлланма", t_videos:"Видеодарслар", t_tests:"Тестлар", t_library:"Кутубхона",
+    upLangNote:"Материал фақат шу тил учун қўшилади", upTitle:"Номи", addVideo:"Видео қўшиш", addFile:"Файл қўшиш", upLink:"Ҳавола (YouTube, Google Диск, Instagram ва ҳ. к.)", upOr:"ёки компьютер ёки телефондан файл юкланг", upNow:"Ҳозир юкланган", upHintVid:"Узун видеоларни YouTube’га (ҳавола орқали) юклаб, ҳаволасини қўйган маъқул — улар тезроқ очилади. Қурилмадан файл — 50 МБ гача", upHintFile:"Ҳавола қўйиш ёки PDF, Word, тақдимот, расм ёки аудио юклаш мумкин — 50 МБ гача", descr:"Тавсиф (мажбурий эмас)", uploading:"Юкланмоқда…", upNeed:"Ҳавола қўйинг ёки файл танланг", openFile:"Очиш", dlFile:"Юклаб олиш", testName:"Кармик юлдуз бўйича тест", testIntro:"Тестдаги саволлар сони: {n}. Ҳар бир саволда тўрт вариантдан биттаси тўғри. Тест тугагунча олдинги саволларга қайтиб, жавобни ўзгартириш мумкин", testStart:"Тестни бошлаш", testPrev:"Олдинги уринишларингиз", testOf:"/", testQ:"Савол", testStop:"Тестни тўхтатиш", testStopAsk:"Тестни тўхтатасизми? Жавоблар сақланмайди", testNext:"Кейинги", testFinish:"Тестни якунлаш", testAnswered:"Жавоб берилди", testMiss:"{n} та саволга жавоб бермадингиз. Тестни барибир якунлайсизми?", testDone:"Тест якунланди", testRight:"Тўғри", testReview:"Жавобларни кўриш", testAgain:"Қайта ўтиш", testYour:"Сизнинг жавобингиз", testNone:"жавоб йўқ", testCorrect:"Тўғри жавоб", t_manuals:"Услубий қўлланма", t_videos:"Видеодарслар", t_tests:"Тестлар", t_library:"Кутубхона",
     trialTitle:"Синов версияси", trialNote:"Бу синов версияси. Барча қулфлар тўловдан кейин очилади", lockT:"Бўлим тўловдан кейин очилади", lockX:"Тўлиқ талқин, услубий қўлланмалар, видеодарслар, тестлар, кутубхона, чат-бот ва «Ҳисобларим» рухсат тўлангандан кейин очилади", lockXc:"Тўлиқ талқин сўров бўйича берилади. Тўлиқ ҳисоб буюртма қилиш учун ёзинг", loginReg:"Кириш ёки рўйхатдан ўтиш", enterNav:"Кириш", waBtn:"WhatsApp’га ёзиш", tgBtn:"Telegram’га ёзиш", waMsg:"Ассалому алайкум! Karma Star’га рухсат / тўлиқ ҳисоб олмоқчиман", refTitle:"Мижозлар учун ҳаволам", refText:"WhatsApp ёки Telegram’ингизни ёзиб, «Сақлаш» тугмасини босинг — шахсий ҳаволангиз пайдо бўлади. Уни профиль сарлавҳасига қўйиш мумкин. Ҳавола орқали одам кармик юлдузнинг синов версияси бор бош саҳифага тушади, қулфлар остида эса сизга ёзиш тугмаларини кўради", waLabel:"WhatsApp — телефон рақами", tgLabel:"Telegram — логин", refHint:"Битта майдонни тўлдириш кифоя. WhatsApp рақами — мамлакат коди билан, Telegram — бўш жойсиз логин", refNeed:"WhatsApp ёки Telegram ёзинг", refErrWa:"WhatsApp рақамини текширинг: мамлакат коди билан рақам керак", refErrTg:"Telegram логинини текширинг: лотин ҳарфлари, рақамлар ва _, камида 5 белги", refLink:"Сизнинг ҳаволангиз", refNoLink:"WhatsApp ёки Telegram ёзиб, «Сақлаш» тугмасини босгандан кейин ҳавола пайдо бўлади", copy:"Нусха олиш", copied:"Ҳавола нусхаланди", 
     calc:"Калькулятор", bot:"Чат-бот", myCalcs:"Ҳисобларим", fullName:"Исм", birth:"Туғилган сана", calcBtn:"Ҳисоблаш", badDate:"Санани КК.ОО.ЙЙЙЙ шаклида киритинг", noCalcs:"Сақланган ҳисобларингиз шу ерда бўлади", open:"Очиш", botSoon:"Чат-ботлар бўлими тез орада очилади. Бу ерда ўз Telegram-ботингизни улаш мумкин бўлади: у туғилган сана бўйича тайёр ҳисобни ўзи юборади, устозларда эса тўловдан кейин платформага рухсат очадиган бот ҳам бўлади", 
     loginTitle:"Платформага кириш", email:"Email", password:"Парол", password2:"Паролни такрорланг", enter:"Кириш", forgot:"Паролни унутдингизми?", or:"ёки",
@@ -489,7 +490,7 @@ function route(){
   if (h[0] === "s" && S.byId[h[1]]) S.view = { t:"sec", id:h[1] };
   else if (h[0] === "m" && h[1]) S.view = { t:"mat", id:h[1] };
   else if (h[0] === "access") S.view = { t:"access" };
-  else if (h[0] === "bot") S.view = { t:"bot" };
+  else if (h[0] === "bot") S.view = { t:"bot", bot:h[1] || null };
   else if (h[0] === "my") S.view = { t:"my" };
   else S.view = { t:"calc", calc:h[0] === "c" ? h.slice(1) : null };
   renderApp(); window.scrollTo(0, 0);
@@ -519,7 +520,7 @@ function renderMain(){
   const m = $("main"); if (!m) return;
   const v = S.view;
   if (v.t === "access") { setTitle(t("access")); return renderAccess(m); }
-  if (v.t === "bot") { setTitle(t("bot")); return m.innerHTML = `<div class="card" style="max-width:760px"><div style="font-size:42px">💬</div><p class="intro" style="margin:8px 0 0">${t("botSoon")}</p></div>`; }
+  if (v.t === "bot") { if (!S.hasAccess && !S.isAdmin && S.member?.role !== "teacher") { setTitle(t("bot")); return m.innerHTML = noAccessHtml(); } return renderBot(m); }
   if (!S.hasAccess) { setTitle(v.t === "sec" ? L(S.byId[v.id],"title") : t({ calc:"calc", my:"myCalcs" }[v.t] || "calc")); return m.innerHTML = noAccessHtml(); }
   if (v.t === "calc") return renderCalc(m);
   if (v.t === "my") return renderMy(m);
@@ -554,7 +555,7 @@ function newCalc(){ S.lastCalc = null; if (S.view.calc) return go(""); $("kRes")
 function trialBack(){ $("kRes").innerHTML = ""; const f = $("kForm"); if (f) f.style.display = ""; window.scrollTo(0, 0); }
 function trialNew(){ trialLast = null; trialBack(); $("kName").value = ""; $("kDate").value = ""; $("kFc").value = todayStr(); }
 function renderCalc(m){
-  setTitle(t("calc"), true);
+  setTitle(t("calc"));
   const pre = S.view.calc ? { name:decodeURIComponent(S.view.calc[1] || ""), date:S.view.calc[0] || "", fc:todayStr() } : (S.lastCalc || { name:"", date:"", fc:todayStr() });
   m.innerHTML = `<div class="ks-wrap"><div id="kForm">${calcFormHtml(pre.name, pre.date, pre.fc, "doCalc(true)")}</div><div id="kRes"></div></div>`;
   if (pre.date) doCalc(false);
@@ -724,7 +725,7 @@ async function renderTrial(){
       <div class="nav"><button class="nav-item active"><span class="nav-icon">✦</span> ${t("calc")}</button>
         ${lock("📘","t_manuals")}${lock("🎬","t_videos")}${lock("📝","t_tests")}${lock("📚","t_library")}${lock("💬","bot")}${lock("🗂","myCalcs")}
         <div class="nav-sep"></div><button class="nav-item" onclick="authView='login';renderAuth()"><span class="nav-icon">🚪</span> ${t("enterNav")}</button></div></aside>
-    <section class="main"><div class="topbar"><h1 class="ttl-c">${t("trialTitle")}</h1><div class="account">${langDrop()}</div></div>
+    <section class="main"><div class="topbar"><h1>${t("trialTitle")}</h1><div class="account">${langDrop()}</div></div>
       <div id="main"><div class="trial-note">🔒 ${t("trialNote")}</div>
         <div class="ks-wrap"><div id="kForm">${calcFormHtml(trialLast ? trialLast.name : "", trialLast ? trialLast.date : "", trialLast ? trialLast.fc : "", "trialCalc()")}</div><div id="kRes"></div>
           ${refContact ? `<div class="card" style="text-align:center;margin-top:18px">${contactBtns(refContact)}</div>` : ""}</div></div>${footerHtml()}</section></div>`;
@@ -810,7 +811,7 @@ async function renderSection(m, id){
     ${sub.length ? tilesHtml(sub) : ""}
     <div id="matBox"><div class="empty">${t("loading")}</div></div>`;
   if (s.slug === "tests") return renderTestIntro($("matBox"));
-  const { data } = await sb.from(P + "_materials").select("id,title_ru,title_kz,title_uz,image_url,video_url,file_url,is_published,sort_order").eq("section_id", id).order("sort_order").order("created_at");
+  const { data } = await sb.from(P + "_materials").select("id,title_ru,title_kz,title_uz,image_url,video_url,file_url,is_published,sort_order,lang").eq("section_id", id).or("lang.is.null,lang.eq." + S.lang).order("sort_order").order("created_at");
   const box = $("matBox"); if (!box) return;
   const list = data || [];
   box.innerHTML = (list.length ? matList(list, s.icon)
@@ -894,18 +895,20 @@ async function upForm(id, section){
   let x = { section_id:section };
   if (id) { const { data } = await sb.from(P + "_materials").select("*").eq("id", id).maybeSingle(); if (data) x = data; }
   const cur = isVid ? x.video_url : x.file_url;
+  const lg = x.lang || S.lang, lgName = { ru:"Русский", kz:"Қазақ тілі", uz:"Ўзбек тили" }[lg];
   modal(`<h2>${t(isVid ? "addVideo" : "addFile")}</h2>
-    <div class="grid3"><div><label class="f">${t("titleRu")}</label><input id="uTr" value="${val(x,"title_ru")}"></div><div><label class="f">${t("titleKz")}</label><input id="uTk" value="${val(x,"title_kz")}"></div><div><label class="f">${t("titleUz")}</label><input id="uTu" value="${val(x,"title_uz")}"></div></div>
+    <div class="trial-note" style="margin:0 0 12px">🌐 ${t("upLangNote")}: <b>${lgName}</b></div>
+    <label class="f">${t("upTitle")}</label><input id="uTitle" value="${esc(x["title_" + lg] || "")}">
     <label class="f">${t("upLink")}</label><input id="uLink" placeholder="https://" value="${cur && !cur.startsWith("kf:") ? esc(cur) : ""}">
     <label class="f">${t("upOr")}</label><div class="up-row"><input id="uFile" type="file" accept="${isVid ? "video/*" : ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,image/*,audio/*"}"></div>
     ${cur && cur.startsWith("kf:") ? `<p class="muted" style="font-size:13px">${t("upNow")}: ${esc(cur.split("/").pop())}</p>` : ""}
     <p class="muted" style="font-size:13px">${t(isVid ? "upHintVid" : "upHintFile")}</p>
-    <label class="f">${t("descr")}</label><textarea id="uBody" style="min-height:90px">${val(x,"body_ru")}</textarea>
-    <div class="row" style="margin-top:18px"><button class="btn" id="uSave" onclick="saveUp(${id ? `'${id}'` : "null"},'${section}',${isVid})">${t("save")}</button><button class="btn ghost" onclick="closeModal()">${t("cancel")}</button></div>`);
+    <label class="f">${t("descr")}</label><textarea id="uBody" style="min-height:90px">${esc(x["body_" + lg] || "")}</textarea>
+    <div class="row" style="margin-top:18px"><button class="btn" id="uSave" onclick="saveUp(${id ? `'${id}'` : "null"},'${section}',${isVid},'${lg}')">${t("save")}</button><button class="btn ghost" onclick="closeModal()">${t("cancel")}</button></div>`);
 }
-async function saveUp(id, section, isVid){
-  const title_ru = $("uTr").value.trim(), title_kz = $("uTk").value.trim(), title_uz = $("uTu").value.trim();
-  if (!title_ru && !title_kz) return toast(t("needTitle"));
+async function saveUp(id, section, isVid, lg){
+  const title = $("uTitle").value.trim();
+  if (!title) return toast(t("needTitle"));
   const f = $("uFile").files[0], link = $("uLink").value.trim();
   let ref = null;
   if (id) { const { data } = await sb.from(P + "_materials").select("video_url,file_url").eq("id", id).maybeSingle(); ref = data ? (isVid ? data.video_url : data.file_url) : null; }
@@ -921,7 +924,7 @@ async function saveUp(id, section, isVid){
     } else if (link) ref = link;
     if (!ref) { btn.disabled = false; btn.textContent = t("save"); return toast(t("upNeed")); }
     const body = $("uBody").value.trim() || null;
-    const row = { section_id:section, title_ru, title_kz, title_uz, body_ru:body, body_kz:body, body_uz:body, is_published:true, updated_at:new Date().toISOString() };
+    const row = { section_id:section, lang:lg, ["title_" + lg]:title, ["body_" + lg]:body, is_published:true, updated_at:new Date().toISOString() };
     if (isVid) row.video_url = ref; else row.file_url = ref;
     let rid = id;
     if (id) { const { error } = await sb.from(P + "_materials").update(row).eq("id", id); if (error) throw error; }
@@ -1045,6 +1048,129 @@ async function delMat(id, sec){
   if (!confirm(t("delMatAsk"))) return;
   const { error } = await sb.from(P + "_materials").delete().eq("id", id); if (error) return toast(t("error"));
   go("s/" + sec);
+}
+
+/* ========= Чат-боты (по образцу Numera Shop): отдельный бот на каждый язык ========= */
+const BT = {
+ ru:{ intro:"Здесь вы подключаете своего чат-бота в Telegram. Бот настраивается отдельно для каждого языка: переключите язык вверху справа, и откроется бот на этом языке", calcT:"Бот расчёта «Кармическая Звезда»", calcS:"Клиент вводит имя и дату рождения, оплачивает и получает готовый расчёт", sellT:"Бот продажи доступа к Karma Star", sellS:"Покупатель оплачивает, и бот сам открывает ему доступ к платформе", langNote:"Этот бот работает на языке", open:"Настроить",
+   s1:"Шаг 1. Фото или видео-приветствие", s1h:"Загрузите своё фото (JPG, PNG) или видео до 1 минуты (MP4, до 50 МБ). Бот покажет его клиенту первым сообщением", now:"Загружен файл",
+   s2:"Шаг 2. Текст приветствия", s2h:"Ниже готовый текст-шаблон. Его можно оставить, поправить или написать свой", tpl:"Вернуть шаблон",
+   s3:"Шаг 3. Видеообзор (необязательно)", s3h:"Снимите короткий видеообзор (1–3 минуты), загрузите на YouTube или Instagram и вставьте ссылку. Бот отправит её по кнопке «Подробнее»",
+   s4:"Шаг 4. Цена, ₸", s4calc:"Цена расчёта", s4sell:"Цена доступа к платформе",
+   s5:"Шаг 5. Оплата", s5h:"Укажите ссылку на оплату, номер карты или оба способа. Бот покажет их клиенту", payLink:"Ссылка на оплату (например, Kaspi Pay)", card:"Номер карты", bank:"Название банка", bankPh:"Например: Kaspi Bank", recip:"Получатель: ФИО или название ИП", recipPh:"Например: Иванова Анна Петровна", extra:"Дополнительно (необязательно)",
+   whatT:"Что получит покупатель", whatCalc:"Бот спросит имя и дату рождения и покажет их для проверки с кнопками «Верно» и «Исправить». После того как вы подтвердите оплату, бот сам пришлёт готовый расчёт кармической звезды с расшифровками и прогнозом на текущий день",
+   whatSell:"После того как вы подтвердите оплату, бот пришлёт инструкцию по регистрации на Karma Star и попросит email. Затем сам откроет доступ к платформе, запишет покупателя вашим учеником, пришлёт методическое пособие и инструкцию по установке",
+   s6:"Шаг 6. Связь и название бота", contact:"Ваш Telegram или WhatsApp для вопросов клиентов", botName:"Название бота", botNamePh:"Например: Нумеролог Анна",
+   s7:"Шаг 7. Создайте бота в Telegram и вставьте ключ", s7h:"Это займёт 2 минуты. Бот будет вашим, в вашем аккаунте Telegram",
+   i1:"Откройте Telegram, в поиске наберите <b>BotFather</b>, откройте бота с синей галочкой и нажмите «Запустить» (Start). Или откройте ссылку <a href='https://t.me/BotFather' target='_blank' rel='noopener'>t.me/BotFather</a>", i2:"Отправьте ему команду <b>/newbot</b>", i3:"Напишите имя бота, как его увидят клиенты, например: <b>Нумеролог Анна</b>", i4:"Напишите адрес бота латиницей без пробелов, в конце обязательно <b>bot</b>, например: <b>numerolog_anna_bot</b>", i5:"BotFather пришлёт сообщение «Done! Congratulations…». После слов «Use this token to access the HTTP API» есть длинный ключ — нажмите на него, он скопируется", i6:"Вставьте ключ в поле ниже и нажмите «Создать бота»",
+   token:"Ключ бота (токен) от BotFather", tokenPh:"Например: 1234567890:AAH5xxxxxxxxxxxxxxxxxxxxxxxx", create:"Создать бота", saveUpd:"Сохранить изменения",
+   need:"Заполните текст приветствия, цену и хотя бы один способ оплаты", needCard:"Для оплаты по номеру карты укажите банк и получателя", uploading:"Загрузка файла…", big:"Файл больше 50 МБ", connecting:"Подключаем бота…", badToken:"Ключ не подходит. Скопируйте его из BotFather полностью и вставьте ещё раз",
+   savedNoToken:"Данные сохранены. Чтобы бот заработал, выполните шаг 7 и вставьте ключ", readyT:"Ваш бот готов", readyH:"Ссылку на бота можно ставить в шапку профиля и отправлять клиентам", ownerStep:"Последний шаг: нажмите кнопку ниже и в боте нажмите «Запустить». Так бот узнает, что вы владелец, и будет присылать вам чеки об оплате с кнопками «Оплата поступила» и «Оплата не поступила»", ownerBtn:"Подключить себя как владельца", ownerDone:"Вы подключены как владелец",
+   flowT:"Как работает бот", f1:"Клиент открывает бота и видит ваше фото или видео и приветствие. По кнопке «Подробнее» — видеообзор и цена", f2calc:"Нажимает «Оплатить», пишет имя и дату рождения и проверяет их", f2sell:"Нажимает «Оплатить» и получает реквизиты", f3:"Оплачивает, нажимает «Я оплатил(а)» и присылает чек", f4:"Вам в Telegram приходит чек с кнопками «Оплата поступила» и «Оплата не поступила»", f5calc:"После подтверждения бот сам присылает клиенту готовый расчёт", f5sell:"После подтверждения бот сам открывает доступ к Karma Star и присылает пособие",
+   hi:"Здравствуйте! 👋\nМеня зовут {n}. Добро пожаловать!", tplCalc:"Здесь вы можете заказать расчёт «Кармическая Звезда» по дате рождения: предназначение, деньги, отношения, здоровье, чакры, код души и прогноз. Напишите имя и дату рождения, оплатите расчёт и получите подробную расшифровку", tplSell:"Здесь вы можете приобрести доступ к платформе Karma Star: калькулятор кармической звезды с расшифровками и прогнозом, методическое пособие, видеоуроки, тест и библиотека", tplEnd:"Нажмите «Подробнее», чтобы узнать цену. Если остались вопросы, напишите мне" },
+ kz:{ intro:"Мұнда Telegram-дағы чат-ботыңызды қосасыз. Бот әр тілге бөлек бапталады: жоғары оң жақта тілді ауыстырыңыз, сол тілдегі бот ашылады", calcT:"«Кармалық жұлдыз» есептеу боты", calcS:"Клиент аты мен туған күнін енгізіп, төлейді де, дайын есептеуді алады", sellT:"Karma Star қолжетімділігін сату боты", sellS:"Сатып алушы төлейді, бот оған платформаға қолжетімділікті өзі ашады", langNote:"Бұл бот мына тілде жұмыс істейді", open:"Баптау",
+   s1:"1-қадам. Фото немесе видео-сәлемдесу", s1h:"Өз фотоңызды (JPG, PNG) немесе 1 минутқа дейінгі видеоны (MP4, 50 МБ-қа дейін) жүктеңіз. Бот оны клиентке бірінші хабарлама ретінде көрсетеді", now:"Жүктелген файл",
+   s2:"2-қадам. Сәлемдесу мәтіні", s2h:"Төменде дайын мәтін үлгісі. Оны қалдыруға, түзетуге немесе өзіңіз жазуға болады", tpl:"Үлгіні қайтару",
+   s3:"3-қадам. Видеошолу (міндетті емес)", s3h:"Қысқа видеошолу (1–3 минут) түсіріп, YouTube немесе Instagram-ға жүктеп, сілтемесін қойыңыз. Бот оны «Толығырақ» батырмасы бойынша жібереді",
+   s4:"4-қадам. Баға, ₸", s4calc:"Есептеу бағасы", s4sell:"Платформаға қолжетімділік бағасы",
+   s5:"5-қадам. Төлем", s5h:"Төлем сілтемесін, карта нөмірін немесе екеуін де көрсетіңіз. Бот оларды клиентке көрсетеді", payLink:"Төлем сілтемесі (мысалы, Kaspi Pay)", card:"Карта нөмірі", bank:"Банк атауы", bankPh:"Мысалы: Kaspi Bank", recip:"Алушы: аты-жөні немесе ЖК атауы", recipPh:"Мысалы: Иванова Анна Петровна", extra:"Қосымша (міндетті емес)",
+   whatT:"Сатып алушы не алады", whatCalc:"Бот аты мен туған күнін сұрап, оларды «Дұрыс» және «Түзету» батырмаларымен тексеруге көрсетеді. Сіз төлемді растағаннан кейін бот түсіндірмелері және бүгінгі күнге болжамы бар дайын кармалық жұлдыз есептеуін өзі жібереді",
+   whatSell:"Сіз төлемді растағаннан кейін бот Karma Star-да тіркелу нұсқаулығын жіберіп, email сұрайды. Содан кейін платформаға қолжетімділікті өзі ашып, сатып алушыны сіздің шәкіртіңіз етіп жазады, әдістемелік құрал мен орнату нұсқаулығын жібереді",
+   s6:"6-қадам. Байланыс және бот атауы", contact:"Клиенттердің сұрақтары үшін Telegram немесе WhatsApp", botName:"Бот атауы", botNamePh:"Мысалы: Нумеролог Анна",
+   s7:"7-қадам. Telegram-да бот жасап, кілтті қойыңыз", s7h:"Бұл 2 минут алады. Бот сіздікі болады, сіздің Telegram аккаунтыңызда",
+   i1:"Telegram-ды ашып, іздеуге <b>BotFather</b> деп жазыңыз, көк белгісі бар ботты ашып, «Бастау» (Start) батырмасын басыңыз. Немесе <a href='https://t.me/BotFather' target='_blank' rel='noopener'>t.me/BotFather</a> сілтемесін ашыңыз", i2:"Оған <b>/newbot</b> командасын жіберіңіз", i3:"Клиенттер көретін бот атын жазыңыз, мысалы: <b>Нумеролог Анна</b>", i4:"Бот мекенжайын латынша бос орынсыз жазыңыз, соңында міндетті түрде <b>bot</b>, мысалы: <b>numerolog_anna_bot</b>", i5:"BotFather «Done! Congratulations…» хабарламасын жібереді. «Use this token to access the HTTP API» сөздерінен кейін ұзын кілт бар — соны басыңыз, ол көшіріледі", i6:"Кілтті төмендегі өріске қойып, «Бот жасау» батырмасын басыңыз",
+   token:"BotFather берген бот кілті (токен)", tokenPh:"Мысалы: 1234567890:AAH5xxxxxxxxxxxxxxxxxxxxxxxx", create:"Бот жасау", saveUpd:"Өзгерістерді сақтау",
+   need:"Сәлемдесу мәтінін, бағаны және кемінде бір төлем тәсілін толтырыңыз", needCard:"Карта арқылы төлеу үшін банк пен алушыны көрсетіңіз", uploading:"Файл жүктелуде…", big:"Файл 50 МБ-тан үлкен", connecting:"Бот қосылуда…", badToken:"Кілт сәйкес келмейді. Оны BotFather-ден толық көшіріп, қайта қойыңыз",
+   savedNoToken:"Деректер сақталды. Бот жұмыс істеуі үшін 7-қадамды орындап, кілтті қойыңыз", readyT:"Сіздің ботыңыз дайын", readyH:"Бот сілтемесін профиль тақырыбына қоюға және клиенттерге жіберуге болады", ownerStep:"Соңғы қадам: төмендегі батырманы басып, ботта «Бастау» батырмасын басыңыз. Сонда бот сіздің иесі екеніңізді біліп, төлем чектерін «Төлем түсті» және «Төлем түспеді» батырмаларымен жібереді", ownerBtn:"Өзімді ие ретінде қосу", ownerDone:"Сіз ие ретінде қосылдыңыз",
+   flowT:"Бот қалай жұмыс істейді", f1:"Клиент ботты ашып, фото не видеоңызды және сәлемдесуді көреді. «Толығырақ» батырмасы бойынша — видеошолу мен баға", f2calc:"«Төлеу» батырмасын басып, аты мен туған күнін жазып, тексереді", f2sell:"«Төлеу» батырмасын басып, деректемелерді алады", f3:"Төлеп, «Төледім» батырмасын басып, чек жібереді", f4:"Сізге Telegram-да «Төлем түсті» және «Төлем түспеді» батырмалары бар чек келеді", f5calc:"Растағаннан кейін бот клиентке дайын есептеуді өзі жібереді", f5sell:"Растағаннан кейін бот Karma Star қолжетімділігін өзі ашып, құралды жібереді",
+   hi:"Сәлеметсіз бе! 👋\nМенің атым {n}. Қош келдіңіз!", tplCalc:"Мұнда туған күн бойынша «Кармалық жұлдыз» есептеуіне тапсырыс бере аласыз: мақсат, ақша, қарым-қатынас, денсаулық, чакралар, жан коды және болжам. Атыңыз бен туған күніңізді жазып, есептеуді төлеңіз де, толық түсіндірме алыңыз", tplSell:"Мұнда Karma Star платформасына қолжетімділік сатып ала аласыз: түсіндірмелері мен болжамы бар кармалық жұлдыз калькуляторы, әдістемелік құрал, бейнесабақтар, тест және кітапхана", tplEnd:"Бағасын білу үшін «Толығырақ» батырмасын басыңыз. Сұрақтарыңыз болса, маған жазыңыз" },
+ uz:{ intro:"Бу ерда Telegram’даги чат-ботингизни улайсиз. Бот ҳар бир тил учун алоҳида созланади: юқори ўнгда тилни алмаштиринг, шу тилдаги бот очилади", calcT:"«Кармик юлдуз» ҳисоб боти", calcS:"Мижоз исм ва туғилган санани киритади, тўлайди ва тайёр ҳисобни олади", sellT:"Karma Star рухсатини сотиш боти", sellS:"Харидор тўлайди, бот унга платформага рухсатни ўзи очади", langNote:"Бу бот шу тилда ишлайди", open:"Созлаш",
+   s1:"1-қадам. Расм ёки видео-саломлашув", s1h:"Ўз расмингиз (JPG, PNG) ёки 1 дақиқагача видеони (MP4, 50 МБ гача) юкланг. Бот уни мижозга биринчи хабар қилиб кўрсатади", now:"Юкланган файл",
+   s2:"2-қадам. Саломлашув матни", s2h:"Қуйида тайёр матн-шаблон. Уни қолдириш, тузатиш ёки ўзингиз ёзиш мумкин", tpl:"Шаблонни қайтариш",
+   s3:"3-қадам. Видеообзор (мажбурий эмас)", s3h:"Қисқа видеообзор (1–3 дақиқа) олиб, YouTube ёки Instagram’га юкланг ва ҳаволасини қўйинг. Бот уни «Батафсил» тугмаси бўйича юборади",
+   s4:"4-қадам. Нарх, ₸", s4calc:"Ҳисоб нархи", s4sell:"Платформага рухсат нархи",
+   s5:"5-қадам. Тўлов", s5h:"Тўлов ҳаволаси, карта рақами ёки иккаласини кўрсатинг. Бот уларни мижозга кўрсатади", payLink:"Тўлов ҳаволаси (масалан, Kaspi Pay)", card:"Карта рақами", bank:"Банк номи", bankPh:"Масалан: Kaspi Bank", recip:"Қабул қилувчи: Ф.И.Ш. ёки ЯТТ номи", recipPh:"Масалан: Иванова Анна Петровна", extra:"Қўшимча (мажбурий эмас)",
+   whatT:"Харидор нима олади", whatCalc:"Бот исм ва туғилган санани сўраб, «Тўғри» ва «Тузатиш» тугмалари билан текширишга кўрсатади. Сиз тўловни тасдиқлагач, бот изоҳлар ва бугунги кунга прогноз билан тайёр кармик юлдуз ҳисобини ўзи юборади",
+   whatSell:"Сиз тўловни тасдиқлагач, бот Karma Star’да рўйхатдан ўтиш йўриқномасини юбориб, email сўрайди. Кейин платформага рухсатни ўзи очиб, харидорни сизнинг шогирдингиз қилиб ёзади, услубий қўлланма ва ўрнатиш йўриқномасини юборади",
+   s6:"6-қадам. Алоқа ва бот номи", contact:"Мижозлар саволлари учун Telegram ёки WhatsApp", botName:"Бот номи", botNamePh:"Масалан: Нумеролог Анна",
+   s7:"7-қадам. Telegram’да бот яратиб, калитни қўйинг", s7h:"Бу 2 дақиқа олади. Бот сизники бўлади, сизнинг Telegram аккаунтингизда",
+   i1:"Telegram’ни очиб, қидирувга <b>BotFather</b> деб ёзинг, кўк белгили ботни очиб, «Бошлаш» (Start) тугмасини босинг. Ёки <a href='https://t.me/BotFather' target='_blank' rel='noopener'>t.me/BotFather</a> ҳаволасини очинг", i2:"Унга <b>/newbot</b> буйруғини юборинг", i3:"Мижозлар кўрадиган бот номини ёзинг, масалан: <b>Нумеролог Анна</b>", i4:"Бот манзилини лотинча бўш жойсиз ёзинг, охирида албатта <b>bot</b>, масалан: <b>numerolog_anna_bot</b>", i5:"BotFather «Done! Congratulations…» хабарини юборади. «Use this token to access the HTTP API» сўзларидан кейин узун калит бор — уни босинг, у нусхаланади", i6:"Калитни қуйидаги майдонга қўйиб, «Бот яратиш» тугмасини босинг",
+   token:"BotFather берган бот калити (токен)", tokenPh:"Масалан: 1234567890:AAH5xxxxxxxxxxxxxxxxxxxxxxxx", create:"Бот яратиш", saveUpd:"Ўзгаришларни сақлаш",
+   need:"Саломлашув матни, нарх ва камида битта тўлов усулини тўлдиринг", needCard:"Карта орқали тўлов учун банк ва қабул қилувчини кўрсатинг", uploading:"Файл юкланмоқда…", big:"Файл 50 МБ дан катта", connecting:"Бот уланмоқда…", badToken:"Калит мос келмади. Уни BotFather’дан тўлиқ нусхалаб, қайта қўйинг",
+   savedNoToken:"Маълумотлар сақланди. Бот ишлаши учун 7-қадамни бажариб, калитни қўйинг", readyT:"Ботингиз тайёр", readyH:"Бот ҳаволасини профиль сарлавҳасига қўйиш ва мижозларга юбориш мумкин", ownerStep:"Сўнгги қадам: қуйидаги тугмани босинг ва ботда «Бошлаш» тугмасини босинг. Шунда бот эгаси сиз эканингизни билади ва тўлов чекларини «Тўлов келди» ва «Тўлов келмади» тугмалари билан юборади", ownerBtn:"Ўзимни эга сифатида улаш", ownerDone:"Сиз эга сифатида уландингиз",
+   flowT:"Бот қандай ишлайди", f1:"Мижоз ботни очиб, расм ёки видеонгиз ва саломлашувни кўради. «Батафсил» тугмаси бўйича — видеообзор ва нарх", f2calc:"«Тўлаш» тугмасини босиб, исм ва туғилган санани ёзади ва текширади", f2sell:"«Тўлаш» тугмасини босиб, реквизитларни олади", f3:"Тўлайди, «Тўладим» тугмасини босиб, чек юборади", f4:"Сизга Telegram’да «Тўлов келди» ва «Тўлов келмади» тугмалари бор чек келади", f5calc:"Тасдиқлангач, бот мижозга тайёр ҳисобни ўзи юборади", f5sell:"Тасдиқлангач, бот Karma Star рухсатини ўзи очиб, қўлланмани юборади",
+   hi:"Ассалому алайкум! 👋\nМенинг исмим {n}. Хуш келибсиз!", tplCalc:"Бу ерда туғилган сана бўйича «Кармик юлдуз» ҳисобига буюртма беришингиз мумкин: тақдир йўли, пул, муносабатлар, соғлиқ, чакралар, қалб коди ва прогноз. Исм ва туғилган санани ёзиб, ҳисобни тўланг ва батафсил изоҳ олинг", tplSell:"Бу ерда Karma Star платформасига рухсат сотиб олишингиз мумкин: изоҳ ва прогнозли кармик юлдуз калькулятори, услубий қўлланма, видеодарслар, тест ва кутубхона", tplEnd:"Нархни билиш учун «Батафсил» тугмасини босинг. Саволларингиз бўлса, менга ёзинг" } };
+const bt = k => (BT[S.lang] || BT.ru)[k] || BT.ru[k] || k;
+const BOT_COLS = "id,user_id,bot_type,lang,media_path,media_type,welcome_text,review_url,price,pay_link,card_number,pay_bank,pay_recipient,pay_note,contact,bot_name,bot_username,bot_link,status,owner_code,owner_chat_id";
+let BOTREQ = null;
+function botTpl(type){ const B = BT[S.lang] || BT.ru, nm = (S.user && S.user.user_metadata && S.user.user_metadata.first_name) || "…";
+  return `${B.hi.replace("{n}", nm)}\n\n${type === "sell" ? B.tplSell : B.tplCalc}\n\n${B.tplEnd}`; }
+function renderBot(m){
+  setTitle(t("bot"));
+  const type = S.view.bot, teach = S.isAdmin || S.member?.role === "teacher";
+  if (type === "sell" && !teach) return go("bot");
+  if (type) return renderBotForm(m, type);
+  const card = (icon, ti, sub, h) => `<button class="tile" onclick="go('${h}')"><span class="ti">${icon}</span><b>${esc(ti)}</b><small style="display:block;color:var(--muted);margin-top:6px;font-weight:normal">${esc(sub)}</small></button>`;
+  m.innerHTML = `<p class="intro">${bt("intro")}</p><div class="tiles">${card("🔮", bt("calcT"), bt("calcS"), "bot/calc")}${teach ? card("🔑", bt("sellT"), bt("sellS"), "bot/sell") : ""}</div>`;
+}
+async function renderBotForm(m, type){
+  m.innerHTML = `<button class="backbtn" onclick="go('bot')">← ${t("back")}</button><div id="bfBox"><div class="empty">${t("loading")}</div></div>`;
+  const { data } = await sb.from(P + "_bot_requests").select(BOT_COLS).eq("user_id", S.user.id).eq("bot_type", type).eq("lang", S.lang).maybeSingle();
+  BOTREQ = data || null; const r = BOTREQ || {};
+  const lgName = { ru:"Русский", kz:"Қазақ тілі", uz:"Ўзбек тили" }[S.lang];
+  const ready = r.bot_username ? `<div class="card" style="margin-bottom:14px;border-color:var(--gold)"><h2 style="margin:0 0 6px">✨ ${bt("readyT")}: <a href="https://t.me/${esc(r.bot_username)}" target="_blank" rel="noopener">@${esc(r.bot_username)}</a></h2><p class="muted" style="margin:0 0 8px">${bt("readyH")}</p>
+      ${r.owner_chat_id ? `<p style="margin:0">✅ ${bt("ownerDone")}</p>` : `<p>${bt("ownerStep")}</p><a class="btn" href="https://t.me/${esc(r.bot_username)}?start=own_${esc(r.owner_code || "")}" target="_blank" rel="noopener">${bt("ownerBtn")}</a>`}</div>`
+    : (r.id ? `<div class="card" style="margin-bottom:14px">${bt("savedNoToken")}</div>` : "");
+  const st = (h, hint, body) => `<div class="bf-step"><h3>${h}</h3>${hint ? `<p class="muted" style="font-size:14px">${hint}</p>` : ""}${body}</div>`;
+  $("bfBox").innerHTML = `<h2 style="margin-top:6px">${esc(bt(type === "sell" ? "sellT" : "calcT"))}</h2>
+    <div class="trial-note" style="margin:0 0 14px">🌐 ${bt("langNote")}: <b>${lgName}</b></div>${ready}
+    <div class="card" style="max-width:820px">
+      ${st(bt("s1"), bt("s1h"), `<input id="bfMedia" type="file" accept="image/*,video/*">${r.media_path ? `<p class="muted" style="font-size:13px">${bt("now")}: ${esc(r.media_path.split("/").pop())}</p>` : ""}`)}
+      ${st(bt("s2"), bt("s2h"), `<textarea id="bfWelcome" rows="9">${esc(r.welcome_text || botTpl(type))}</textarea><button class="btn ghost" style="margin-top:8px" onclick="$('bfWelcome').value=botTpl('${type}')">${bt("tpl")}</button>`)}
+      ${st(bt("s3"), bt("s3h"), `<input id="bfReview" placeholder="https://" value="${esc(r.review_url || "")}">`)}
+      ${st(bt("s4"), "", `<label class="f">${bt(type === "sell" ? "s4sell" : "s4calc")}</label><input id="bfPrice" inputmode="numeric" value="${esc(r.price || "")}">`)}
+      ${st(bt("s5"), bt("s5h"), `<label class="f">${bt("payLink")}</label><input id="bfPayLink" placeholder="https://" value="${esc(r.pay_link || "")}">
+        <label class="f">${bt("card")}</label><input id="bfCard" inputmode="numeric" placeholder="0000 0000 0000 0000" value="${esc(r.card_number || "")}">
+        <label class="f">${bt("bank")}</label><input id="bfBank" placeholder="${bt("bankPh")}" value="${esc(r.pay_bank || "")}">
+        <label class="f">${bt("recip")}</label><input id="bfRecip" placeholder="${bt("recipPh")}" value="${esc(r.pay_recipient || "")}">
+        <label class="f">${bt("extra")}</label><input id="bfPayNote" value="${esc(r.pay_note || "")}">`)}
+      ${st(bt("whatT"), bt(type === "sell" ? "whatSell" : "whatCalc"), "")}
+      ${st(bt("s6"), "", `<label class="f">${bt("contact")}</label><input id="bfContact" placeholder="@username / +7 …" value="${esc(r.contact || "")}">
+        <label class="f">${bt("botName")}</label><input id="bfBotName" placeholder="${bt("botNamePh")}" value="${esc(r.bot_name || "")}">`)}
+      ${st(bt("s7"), bt("s7h"), `<ol style="line-height:1.6;padding-left:20px"><li>${bt("i1")}</li><li>${bt("i2")}</li><li>${bt("i3")}</li><li>${bt("i4")}</li><li>${bt("i5")}</li><li>${bt("i6")}</li></ol>
+        <label class="f">${bt("token")}</label><input id="bfToken" autocomplete="off" placeholder="${bt("tokenPh")}">`)}
+      <div class="msg" id="bfMsg"></div>
+      <button class="btn" style="width:100%;margin-top:8px" onclick="saveBotReq('${type}')">${bt(r.bot_username ? "saveUpd" : "create")}</button></div>
+    <div class="card" style="max-width:820px;margin-top:16px"><h3 style="margin-top:0">${bt("flowT")}</h3><ol style="line-height:1.7;padding-left:20px"><li>${bt("f1")}</li><li>${bt(type === "sell" ? "f2sell" : "f2calc")}</li><li>${bt("f3")}</li><li>${bt("f4")}</li><li>${bt(type === "sell" ? "f5sell" : "f5calc")}</li></ol></div>`;
+}
+async function saveBotReq(type){
+  const v = id => (($(id) || {}).value || "").trim(), msg = $("bfMsg");
+  const err = x => { msg.textContent = x; msg.className = "msg err"; };
+  msg.textContent = ""; msg.className = "msg";
+  if (!v("bfWelcome") || !v("bfPrice") || (!v("bfPayLink") && !v("bfCard"))) return err(bt("need"));
+  if (v("bfCard") && (!v("bfBank") || !v("bfRecip"))) return err(bt("needCard"));
+  const row = { user_id:S.user.id, bot_type:type, lang:S.lang, welcome_text:v("bfWelcome"), review_url:v("bfReview"), price:v("bfPrice"), pay_link:v("bfPayLink"), card_number:v("bfCard"),
+    pay_bank:v("bfBank"), pay_recipient:v("bfRecip"), pay_note:v("bfPayNote"), contact:v("bfContact"), bot_name:v("bfBotName"), updated_at:new Date().toISOString() };
+  const f = $("bfMedia").files && $("bfMedia").files[0];
+  if (f) {
+    if (f.size > 52428800) return err(bt("big"));
+    msg.textContent = bt("uploading");
+    const ext = (f.name.match(/\.[a-z0-9]+$/i) || [""])[0].toLowerCase(), path = `${S.user.id}/${type}-${S.lang}-${Date.now()}${ext}`;
+    const up = await sb.storage.from("karma-bot-media").upload(path, f, { contentType:f.type || undefined });
+    if (up.error) return err(t("error") + ": " + up.error.message);
+    row.media_path = path; row.media_type = (f.type || "").split("/")[0];
+  }
+  const q = BOTREQ ? sb.from(P + "_bot_requests").update(row).eq("id", BOTREQ.id).select(BOT_COLS).maybeSingle() : sb.from(P + "_bot_requests").insert(row).select(BOT_COLS).maybeSingle();
+  const { data:saved, error } = await q;
+  if (error) return err(t("error") + ": " + error.message);
+  BOTREQ = saved;
+  const token = v("bfToken");
+  if (token && saved) {
+    msg.textContent = bt("connecting");
+    const { data:res, error:fe } = await sb.functions.invoke("karma-bot", { body:{ action:"connect", request_id:saved.id, token } });
+    if (fe || !res || !res.ok) return err(bt("badToken"));
+  }
+  toast(t("saved")); renderMain();
 }
 
 /* ========= Доступ ========= */
