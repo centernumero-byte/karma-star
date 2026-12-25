@@ -873,11 +873,13 @@ async function renderMaterial(m, id){
       <div id="vidBox">${x.video_url && x.video_url.startsWith("kf:") ? "" : videoEmbed(x.video_url)}</div>
       ${textHtml(L(x,"body"))}
       <div id="fileBox"></div>
-      ${S.isAdmin ? `<div class="row" style="margin-top:18px"><button class="btn ghost" onclick="upForm('${x.id}','${x.section_id}')">${t("edit")}</button><button class="btn ghost" onclick="delMat('${x.id}','${x.section_id}')">🗑 ${t("del")}</button></div>` : ""}
+      ${S.isAdmin ? `<div class="row" id="admRow" style="margin-top:18px"><button class="btn ghost" onclick="${["videos","library"].includes((S.byId[x.section_id] || {}).slug) ? "upForm" : "matForm"}('${x.id}','${x.section_id}')">${t("edit")}</button><button class="btn ghost" onclick="delMat('${x.id}','${x.section_id}')">🗑 ${t("del")}</button></div>` : ""}
       ${x.source ? `<p class="muted" style="margin-top:22px">📚 ${t("srcLabel")}: ${esc(x.source)}</p>` : ""}
     </div>`;
   if (window.Blanks) Blanks.mountAll(m);
   if (window.KsManual) KsManual.mountAll(m);
+  // кнопки «Изменить» и «Удалить» — в одну линию с «Открыть пособие» и «Скачать»
+  { const mb = m.querySelector(".man-btns"), ar = $("admRow"); if (mb && ar) { [...ar.children].forEach(b => mb.appendChild(b)); ar.remove(); } }
   if (x.video_url && x.video_url.startsWith("kf:")) { const u = await fileUrl(x.video_url); if (u && $("vidBox")) $("vidBox").innerHTML = `<div class="fig"><video src="${esc(u)}" controls playsinline preload="metadata" style="width:100%;border-radius:12px"></video></div>`; }
   if (x.file_url) { const u = await fileUrl(x.file_url), dl = x.file_url.startsWith("kf:");
     if (u && $("fileBox")) $("fileBox").innerHTML = `<div class="row" style="margin-top:14px"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">📖 ${t("openFile")}</a>${dl ? `<a class="btn ghost" href="${esc(u)}&download=${encodeURIComponent(x.file_url.split("/").pop())}">⬇️ ${t("dlFile")}</a>` : ""}</div>`; }
