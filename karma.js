@@ -38,11 +38,11 @@ const CH_COL = ["#a35cff","#3f5bff","#3fb8ff","#3fd27a","#ffd23f","#ff9a3f","#ff
 const ANG = [198,270,342,54,126].map(a=>a*Math.PI/180);
 const P = (cx,cy,r,a)=>[cx+r*Math.cos(a), cy+r*Math.sin(a)];
 function starSvg(c){
-  const W=640, cx=320, cy=330, Ro=200, Ri=Ro*0.382, Rage=268;
+  const W=760, cx=380, cy=385, Ro=200, Ri=Ro*0.382, Rage=280;
   const v = ANG.map(a=>P(cx,cy,Ro,a));
   const k = ANG.map((a,i)=>P(cx,cy,Ri, a + 36*Math.PI/180));   // внутренние углы между V[i] и V[i+1]
   const star = [0,2,4,1,3].map(i=>v[i].join(",")).join(" ");
-  let s = `<svg class="ks-svg" viewBox="0 0 ${W} ${W+20}" xmlns="http://www.w3.org/2000/svg">
+  let s = `<svg class="ks-svg" viewBox="0 0 ${W} ${W+10}" xmlns="http://www.w3.org/2000/svg">
   <defs>
    <radialGradient id="ksg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6dc96" stop-opacity=".55"/><stop offset="1" stop-color="#f6dc96" stop-opacity="0"/></radialGradient>
    <linearGradient id="ksl" x1="0" x2="1"><stop offset="0" stop-color="#f6dc96"/><stop offset=".5" stop-color="#c9d3e2"/><stop offset="1" stop-color="#e7b85a"/></linearGradient>
@@ -52,11 +52,16 @@ function starSvg(c){
   <circle cx="${cx}" cy="${cy}" r="${Rage}" fill="none" stroke="rgba(201,211,226,.35)" stroke-width="1.2" stroke-dasharray="3 5" class="ks-age"/>`;
   // возрастные точки
   for (let a=0;a<100;a+=5){
-    const ang = ANG[0] + (a/100)*2*Math.PI; const [x,y] = P(cx,cy,Rage,ang); const [lx,ly] = P(cx,cy,Rage+30,ang);
+    const ang = ANG[0] + (a/100)*2*Math.PI; const [x,y] = P(cx,cy,Rage,ang); const [lx,ly] = P(cx,cy,Rage+36,ang);
     const big = a%10===0;
     s += `<circle cx="${x}" cy="${y}" r="${big?15:12}" class="ks-dot ${big?'b':''}" style="animation-delay:${1.6+a/60}s"/><text x="${x}" y="${y+5}" class="ks-n s">${c.pts[a]}</text>
-          <text x="${lx}" y="${ly+4}" class="ks-ageL">${a}</text>`;
+          <text x="${lx}" y="${ly+5}" class="ks-ageL b">${a}</text>`;
   }
+  // годовые штрихи: 1–2, 2–3, 3–4 … с цифрой каждого периода
+  c.years.forEach(g => g.list.forEach(([y1,y2,n]) => {
+    const ang = ANG[0] + ((y1+0.5)/100)*2*Math.PI, [x,y] = P(cx,cy,Rage,ang), [ox,oy] = P(cx,cy,Rage+15,ang), [ix,iy] = P(cx,cy,Rage-14,ang);
+    s += `<circle cx="${x}" cy="${y}" r="2.4" class="ks-tick"/><text x="${ox}" y="${oy+3}" class="ks-yl">${y1}-${y2}</text><text x="${ix}" y="${iy+3.5}" class="ks-yv">${n}</text>`;
+  }));
   s += `<polygon points="${star}" fill="none" stroke="url(#ksl)" stroke-width="2.4" class="ks-line" filter="url(#ksf)"/>`;
   s += `<polygon points="${k.map(p=>p.join(",")).join(" ")}" fill="rgba(140,160,200,.10)" stroke="rgba(246,220,150,.45)" stroke-width="1" class="ks-line2"/>`;
   k.forEach((p,i)=>{ s += `<circle cx="${p[0]}" cy="${p[1]}" r="17" class="ks-dot k"/><text x="${p[0]}" y="${p[1]+6}" class="ks-n">${c.K[i]}</text>`; });
@@ -80,6 +85,12 @@ function triSvg(t){
    ${node(l,t.c1,"ks-dot k",18)}${node(r,t.c2,"ks-dot k",18)}${node(top,t.v,"ks-v",22)}</svg>`;
 }
 const CSS = `
+.ks-doc *{animation:none!important}.ks-doc .ks-dot,.ks-doc .ks-v,.ks-doc .ks-line2,.ks-doc .ks-ch-dot{opacity:1!important}.ks-doc .ks-line{stroke-dashoffset:0!important}
+.ks-docsec{border:1px solid var(--line-soft);border-radius:14px;margin-bottom:10px;padding:12px 16px;background:linear-gradient(145deg,var(--card1),var(--card2))}
+.ks-docsec h3{display:flex;align-items:center;gap:12px;font-size:18px;margin:0 0 8px}
+.ks-docsec h3 .num{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-family:Arial;font-size:15px;flex-shrink:0;color:var(--gold)}
+.ks-docsec .body{line-height:1.65}
+
 .ks-starcard{max-width:760px;margin:0 auto 18px;padding:8px}
 .ks-info{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px;margin:0 auto}
 .ks-info2{display:flex;flex-direction:column;gap:16px}.ks-info .card{margin:0}
@@ -118,7 +129,7 @@ const CSS = `
 .ks-svg{width:100%;height:auto;display:block}
 .ks-n{fill:#f6dc96;font:700 15px Arial;text-anchor:middle}
 .ks-n.s{font-size:12px}.ks-n.v{font-size:22px;fill:#fff5d6}.ks-n.c{font-size:26px;fill:#1a2438}
-.ks-ageL{fill:#9fb0c8;font:11px Arial;text-anchor:middle}
+.ks-ageL{fill:#9fb0c8;font:11px Arial;text-anchor:middle}.ks-ageL.b{fill:#e7c477;font:bold 13px Arial}.ks-tick{fill:#c9d3e2}.ks-yl{fill:#8e9db4;font:6.6px Arial;text-anchor:middle}.ks-yv{fill:#f3d58e;font:bold 9.5px Arial;text-anchor:middle}
 .ks-dot{fill:#1b2a44;stroke:rgba(201,211,226,.55);stroke-width:1.2;opacity:0;animation:ksIn .6s ease forwards}
 .ks-dot.b{stroke:#e7c477}.ks-dot.k{fill:#22365a;stroke:#e7c477;opacity:1;animation:none}
 .ks-v{fill:#203a66;stroke:#f6dc96;stroke-width:2.2;filter:drop-shadow(0 0 8px rgba(246,220,150,.75));opacity:0;animation:ksIn .7s ease forwards, ksPulse 3.2s ease-in-out 2s infinite}
@@ -209,8 +220,8 @@ function forecastHtml(f, L, acc, tx){
     <div class="ks-fcrow">${circ(f.prev, L.prev, L.prevH, f.beforeBday ? "" : "dim")}${circ(f.cur, L.cur, L.curH, "main")}${circ(f.gen, L.gen, L.genH)}${circ(f.mon, L.mon + ": " + L.months[f.fm-1])}${circ(f.day, L.day)}</div>
     <div class="ks-fgrid"><div class="card"><h3>${L.monthsT} ${f.fy}</h3><div class="ks-months">${f.months.map((n,i)=>`<i class="${i+1===f.fm?"on":""}"><em>${L.months[i]}</em>${n}</i>`).join("")}</div></div>
       <div class="card"><h3>${L.daysT}: ${L.months[f.fm-1]}</h3><div class="ks-cal">${L.dows.map(x=>`<u>${x}</u>`).join("")}${cal}</div></div></div>
-    <div class="card" style="margin-bottom:16px"><h3>${L.energy}</h3><p class="muted" style="margin:-4px 0 6px;font-size:13px">${L.code}: <b style="color:var(--gold);letter-spacing:2px">${f.code}</b></p>${energySvg(f, L)}</div>
-    <div class="card" style="margin-bottom:16px"><h3>${L.solar}</h3><p class="muted" style="margin:-4px 0 10px;font-size:13px">${L.solarH}</p><div class="ks-sols">${f.solar.map((dt,i)=>`<div class="ks-sol"><b>${i+1}</b><span>${dd(dt)}</span><em>${L.spheres[i]}</em></div>`).join("")}</div></div>
+    <div class="card ks-fcard" style="margin-bottom:16px"><h3>${L.energy}</h3><p class="muted" style="margin:-4px 0 6px;font-size:13px">${L.code}: <b style="color:var(--gold);letter-spacing:2px">${f.code}</b></p>${energySvg(f, L)}</div>
+    <div class="card ks-fcard" style="margin-bottom:16px"><h3>${L.solar}</h3><p class="muted" style="margin:-4px 0 10px;font-size:13px">${L.solarH}</p><div class="ks-sols">${f.solar.map((dt,i)=>`<div class="ks-sol"><b>${i+1}</b><span>${dd(dt)}</span><em>${L.spheres[i]}</em></div>`).join("")}</div></div>
     <div class="ks-acc">
       ${acc(L.yearAcc, f.cur, tx("year", f.cur))}
       ${acc(L.genAcc, f.gen, tx("year", f.gen))}
@@ -220,14 +231,8 @@ function forecastHtml(f, L, acc, tx){
       ${acc(L.energy, "〰", tx("energy", "all"))}
     </div>`;
 }
-function mount(el, c, lang, texts, opts){
-  opts = opts || {};
-  const T = LBL[lang] || LBL.ru;
-  if (!document.getElementById("ks-css")) { const st=document.createElement("style"); st.id="ks-css"; st.textContent=CSS; document.head.appendChild(st); }
-  const tx = (k, n) => (texts && texts[k] && texts[k][n]) || "";
-  let accN = 0;
-  const acc = (title, num, body) => (opts.trial && accN++ > 0) ? `<button type="button" class="ks-lock" onclick="window.ksLocked && ksLocked()"><span class="num">${num}</span>${title}<span class="lk">🔒</span></button>` : `<details><summary><span class="num">${num}</span>${title}</summary><div class="body">${body || '<span class="muted">…</span>'}</div></details>`;
-  const sphKeys = ["personality","spirit","money","relations","health"];
+const sphKeysAll = ["personality","spirit","money","relations","health"];
+function mountInner(el, c, lang, T, tx, acc, opts, sphKeys){
   el.innerHTML = `<div class="card ks-starcard">${starSvg(c)}</div>
     <div class="ks-info"><div class="card"><h3>${T.chT}</h3>${c.chakras.map((n,i)=>`<div class="ks-ch"><i style="background:${CH_COL[i]};color:${CH_COL[i]}"></i><span>${T.ch[i]}</span><b>${n}</b></div>`).join("")}</div>
       <div class="ks-info2"><div class="card" style="text-align:center"><h3>${T.soul}</h3><div class="ks-soul">${c.soul.map(n=>`<b>${n}</b>`).join("")}</div></div><div class="card" style="text-align:center"><h3>${T.fatal}</h3><div class="ks-soul"><b>${c.fatal}</b></div></div></div></div>
@@ -240,6 +245,16 @@ function mount(el, c, lang, texts, opts){
       ${acc(T.age, "⌛", `<table class="ks-years">${c.years.map(g=>g.list.map(([a,b,n])=>`<tr><td>${a}–${b} ${T.years}</td><td>${n}</td></tr>`).join("")).join("")}</table>`)}
     </div>
     ${opts.f ? forecastHtml(forecast(opts.f.d, opts.f.m, opts.f.y, opts.f.fy, opts.f.fm, opts.f.fd), FL[lang] || FL.ru, acc, tx) : ""}`;
+}
+function mount(el, c, lang, texts, opts){
+  opts = opts || {};
+  const T = LBL[lang] || LBL.ru;
+  if (!document.getElementById("ks-css")) { const st=document.createElement("style"); st.id="ks-css"; st.textContent=CSS; document.head.appendChild(st); }
+  const tx = (k, n) => (texts && texts[k] && texts[k][n]) || "";
+  let accN = 0;
+  if (opts.doc) { const docAcc = (title, num, body) => `<div class="ks-docsec"><h3><span class="num">${num}</span>${title}</h3><div class="body">${body || '<span class="muted">…</span>'}</div></div>`; return mountInner(el, c, lang, T, tx, docAcc, opts, sphKeysAll); }
+  const acc = (title, num, body) => (opts.trial && accN++ > 0) ? `<button type="button" class="ks-lock" onclick="window.ksLocked && ksLocked()"><span class="num">${num}</span>${title}<span class="lk">🔒</span></button>` : `<details><summary><span class="num">${num}</span>${title}</summary><div class="body">${body || '<span class="muted">…</span>'}</div></details>`;
+  return mountInner(el, c, lang, T, tx, acc, opts, sphKeysAll);
 }
 window.KarmaStar = { compute, mount, forecast, R };
 })();

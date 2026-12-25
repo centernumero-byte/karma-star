@@ -13,7 +13,7 @@
 <title>Karma Star</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="karma.js?v=5"></script>
+<script src="karma.js?v=7"></script>
 <script src="karma-texts.js?v=1"></script>
 <style>
 
@@ -198,6 +198,18 @@ body::before{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none
 .ks-formc label.f { margin-top:4px; }
 .ks-formc input { margin-bottom:12px; padding:13px; font-size:16px; }
 .ks-formc .btn { width:100%; padding:14px; font-size:16px; margin-top:4px; }
+.pv-modal { max-width:1000px !important; padding:0 !important; }
+.pv-bar { position:sticky; top:0; z-index:5; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; padding:14px; background:rgba(15,26,46,.96); border-bottom:1px solid var(--line-soft); border-radius:20px 20px 0 0; }
+#ksDoc { padding:20px 22px 26px; }
+.pv-head { text-align:center; margin-bottom:16px; }
+.pv-render h1, .pv-render h2, .pv-render h3, .pv-render .logo-title { background:none !important; -webkit-background-clip:border-box !important; background-clip:border-box !important; color:var(--gold) !important; -webkit-text-fill-color:var(--gold) !important; }
+.pv-head .logo-title { font-size:16px; } .pv-head h2 { margin:8px 0 4px; } .pv-head p { margin:0; }
+.ks-tools { max-width:980px; margin:0 auto 18px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+#kRes > .ks-tools:last-child { margin-top:24px; }
+.ks-who { text-align:center; } .ks-who b { display:block; font-family:"PT Serif",Georgia,serif; color:var(--gold); font-size:22px; font-weight:normal; } .ks-who span { color:var(--muted); font-size:14px; }
+.ks-tbtn { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+@media (max-width:520px){ .ks-tbtn .btn { flex:1 1 100%; } }
+.ks-formc h3 { text-align:center; margin:0 0 10px; font-size:20px; }
 </style>
 </head>
 <body>
@@ -223,6 +235,10 @@ const sb = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
 /* ========= Тексты интерфейса ========= */
 const I18N = {
   ru: {
+    formTitle:"Кармическая звезда",
+    newCalc:"Новый расчёт",
+    dlShort:"Скачать",
+    dlCalc:"Скачать расчёт", dlPdf:"Скачать PDF", dlBusy:"Готовим файл…", dlErr:"Не удалось создать PDF. Попробуйте ещё раз", dlOk:"Файл сохранён", dlBirth:"Дата рождения", dlFc:"Дата прогноза", dlReady:"Файл готов", dlSave:"Сохранить файл",
     fcDate:"Дата прогноза",
     t_manuals:"Методические пособия", t_videos:"Видеоуроки", t_tests:"Тесты", t_library:"Библиотека",
     trialTitle:"Пробная версия", trialNote:"Это пробная версия. Все замки открываются после оплаты", lockT:"Раздел откроется после оплаты", lockX:"Полная расшифровка, методические пособия, видеоуроки, тесты, библиотека, чат-бот и «Мои расчёты» открываются после оплаты доступа", lockXc:"Полная расшифровка доступна по запросу. Напишите, чтобы заказать полный расчёт", loginReg:"Войти или зарегистрироваться", enterNav:"Вход", waBtn:"Написать в WhatsApp", tgBtn:"Написать в Telegram", waMsg:"Здравствуйте! Хочу получить доступ к Karma Star / полный расчёт", refTitle:"Моя ссылка для клиентов", refText:"Впишите свой WhatsApp или Telegram и нажмите «Сохранить» — появится ваша личная ссылка. Её можно вставить в шапку профиля. По ссылке человек попадает на главную страницу с пробной версией кармической звезды, а под замками видит кнопки, чтобы написать вам", waLabel:"WhatsApp — номер телефона", tgLabel:"Telegram — логин", refHint:"Достаточно заполнить одно поле. Номер WhatsApp — с кодом страны, Telegram — логин без пробелов", refNeed:"Впишите WhatsApp или Telegram", refErrWa:"Проверьте номер WhatsApp: нужен номер с кодом страны", refErrTg:"Проверьте логин Telegram: латинские буквы, цифры и _, от 5 символов", refLink:"Ваша ссылка", refNoLink:"Ссылка появится после того, как вы впишете WhatsApp или Telegram и нажмёте «Сохранить»", copy:"Копировать", copied:"Ссылка скопирована", 
@@ -251,6 +267,10 @@ const I18N = {
     newPw:"Новый пароль (минимум 6 символов):"
   },
   kz: {
+    formTitle:"Кармалық жұлдыз",
+    newCalc:"Жаңа есептеу",
+    dlShort:"Жүктеу",
+    dlCalc:"Есептеуді жүктеу", dlPdf:"PDF жүктеу", dlBusy:"Файл дайындалуда…", dlErr:"PDF жасау мүмкін болмады. Қайталап көріңіз", dlOk:"Файл сақталды", dlBirth:"Туған күні", dlFc:"Болжам күні", dlReady:"Файл дайын", dlSave:"Файлды сақтау",
     fcDate:"Болжам күні",
     t_manuals:"Әдістемелік құралдар", t_videos:"Бейнесабақтар", t_tests:"Тесттер", t_library:"Кітапхана",
     trialTitle:"Сынақ нұсқасы", trialNote:"Бұл сынақ нұсқасы. Барлық құлыптар төлемнен кейін ашылады", lockT:"Бөлім төлемнен кейін ашылады", lockX:"Толық түсіндірме, әдістемелік құралдар, бейнесабақтар, тесттер, кітапхана, чат-бот және «Менің есептеулерім» қолжетімділік төленгеннен кейін ашылады", lockXc:"Толық түсіндірме сұраныс бойынша беріледі. Толық есептеуге тапсырыс беру үшін жазыңыз", loginReg:"Кіру немесе тіркелу", enterNav:"Кіру", waBtn:"WhatsApp-қа жазу", tgBtn:"Telegram-ға жазу", waMsg:"Сәлеметсіз бе! Karma Star-ға қолжетімділік / толық есептеу алғым келеді", refTitle:"Клиенттерге арналған сілтемем", refText:"WhatsApp немесе Telegram-ыңызды жазып, «Сақтау» батырмасын басыңыз — жеке сілтемеңіз пайда болады. Оны профиль тақырыбына қоюға болады. Сілтеме арқылы адам кармалық жұлдыздың сынақ нұсқасы бар басты бетке түседі, ал құлыптардың астынан сізге жазу батырмаларын көреді", waLabel:"WhatsApp — телефон нөмірі", tgLabel:"Telegram — логин", refHint:"Бір өрісті толтыру жеткілікті. WhatsApp нөмірі — ел кодымен, Telegram — бос орынсыз логин", refNeed:"WhatsApp немесе Telegram жазыңыз", refErrWa:"WhatsApp нөмірін тексеріңіз: ел коды бар нөмір керек", refErrTg:"Telegram логинін тексеріңіз: латын әріптері, сандар және _, кемінде 5 таңба", refLink:"Сіздің сілтемеңіз", refNoLink:"WhatsApp немесе Telegram жазып, «Сақтау» батырмасын басқаннан кейін сілтеме пайда болады", copy:"Көшіру", copied:"Сілтеме көшірілді", 
@@ -279,6 +299,10 @@ const I18N = {
     newPw:"Жаңа құпиясөз (кемінде 6 таңба):"
   },
   uz: {
+    formTitle:"Кармик юлдуз",
+    newCalc:"Янги ҳисоб",
+    dlShort:"Юклаб олиш",
+    dlCalc:"Ҳисобни юклаб олиш", dlPdf:"PDF юклаб олиш", dlBusy:"Файл тайёрланмоқда…", dlErr:"PDF яратиб бўлмади. Қайта уриниб кўринг", dlOk:"Файл сақланди", dlBirth:"Туғилган сана", dlFc:"Прогноз санаси", dlReady:"Файл тайёр", dlSave:"Файлни сақлаш",
     fcDate:"Прогноз санаси",
     t_manuals:"Услубий қўлланмалар", t_videos:"Видеодарслар", t_tests:"Тестлар", t_library:"Кутубхона",
     trialTitle:"Синов версияси", trialNote:"Бу синов версияси. Барча қулфлар тўловдан кейин очилади", lockT:"Бўлим тўловдан кейин очилади", lockX:"Тўлиқ талқин, услубий қўлланмалар, видеодарслар, тестлар, кутубхона, чат-бот ва «Ҳисобларим» рухсат тўлангандан кейин очилади", lockXc:"Тўлиқ талқин сўров бўйича берилади. Тўлиқ ҳисоб буюртма қилиш учун ёзинг", loginReg:"Кириш ёки рўйхатдан ўтиш", enterNav:"Кириш", waBtn:"WhatsApp’га ёзиш", tgBtn:"Telegram’га ёзиш", waMsg:"Ассалому алайкум! Karma Star’га рухсат / тўлиқ ҳисоб олмоқчиман", refTitle:"Мижозлар учун ҳаволам", refText:"WhatsApp ёки Telegram’ингизни ёзиб, «Сақлаш» тугмасини босинг — шахсий ҳаволангиз пайдо бўлади. Уни профиль сарлавҳасига қўйиш мумкин. Ҳавола орқали одам кармик юлдузнинг синов версияси бор бош саҳифага тушади, қулфлар остида эса сизга ёзиш тугмаларини кўради", waLabel:"WhatsApp — телефон рақами", tgLabel:"Telegram — логин", refHint:"Битта майдонни тўлдириш кифоя. WhatsApp рақами — мамлакат коди билан, Telegram — бўш жойсиз логин", refNeed:"WhatsApp ёки Telegram ёзинг", refErrWa:"WhatsApp рақамини текширинг: мамлакат коди билан рақам керак", refErrTg:"Telegram логинини текширинг: лотин ҳарфлари, рақамлар ва _, камида 5 белги", refLink:"Сизнинг ҳаволангиз", refNoLink:"WhatsApp ёки Telegram ёзиб, «Сақлаш» тугмасини босгандан кейин ҳавола пайдо бўлади", copy:"Нусха олиш", copied:"Ҳавола нусхаланди", 
@@ -500,10 +524,23 @@ function calcFormHtml(name, date, fc, action){
     <label class="f">${t("fcDate")}</label><input id="kFc" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" value="${esc(fc || todayStr())}" oninput="maskDate(this)" onkeydown="if(event.key==='Enter')${action}">
     <button class="btn" onclick="${action}">${t("calcBtn")}</button></div>`;
 }
+/* Панель под расчётом: Назад · Скачать · Новый расчёт (сверху и снизу) */
+function showTools(name, date, fc, dl, back, fresh){
+  const f = $("kForm"); if (f) f.style.display = "none";
+  const bar = who => `<div class="ks-tools">${who ? `<div class="ks-who"><b>${esc(name || "—")}</b><span>${t("birth")}: ${date} · ${t("fcDate")}: ${fc}</span></div>` : ""}
+    <div class="ks-tbtn"><button class="btn ghost" onclick="${back}">← ${t("back")}</button><button class="btn" onclick="${dl}">📄 ${t("dlCalc")}</button><button class="btn ghost" onclick="${fresh}">✦ ${t("newCalc")}</button></div></div>`;
+  $("kRes").insertAdjacentHTML("afterbegin", bar(true));
+  $("kRes").insertAdjacentHTML("beforeend", bar(false));
+  window.scrollTo(0, 0);
+}
+function calcBack(){ if (S.view.calc) return go("my"); $("kRes").innerHTML = ""; const f = $("kForm"); if (f) f.style.display = ""; window.scrollTo(0, 0); }
+function newCalc(){ S.lastCalc = null; if (S.view.calc) return go(""); $("kRes").innerHTML = ""; const f = $("kForm"); if (f) { f.style.display = ""; $("kName").value = ""; $("kDate").value = ""; $("kFc").value = todayStr(); $("kName").focus(); } window.scrollTo(0, 0); }
+function trialBack(){ $("kRes").innerHTML = ""; const f = $("kForm"); if (f) f.style.display = ""; window.scrollTo(0, 0); }
+function trialNew(){ trialLast = null; trialBack(); $("kName").value = ""; $("kDate").value = ""; $("kFc").value = todayStr(); }
 function renderCalc(m){
   setTitle(t("calc"));
   const pre = S.view.calc ? { name:decodeURIComponent(S.view.calc[1] || ""), date:S.view.calc[0] || "", fc:todayStr() } : (S.lastCalc || { name:"", date:"", fc:todayStr() });
-  m.innerHTML = `<div class="ks-wrap">${calcFormHtml(pre.name, pre.date, pre.fc, "doCalc(true)")}<div id="kRes"></div></div>`;
+  m.innerHTML = `<div class="ks-wrap"><div id="kForm">${calcFormHtml(pre.name, pre.date, pre.fc, "doCalc(true)")}</div><div id="kRes"></div></div>`;
   if (pre.date) doCalc(false);
 }
 function maskDate(el){ let v = el.value.replace(/[^\d]/g, "").slice(0, 8); if (v.length > 4) v = v.slice(0,2) + "." + v.slice(2,4) + "." + v.slice(4); else if (v.length > 2) v = v.slice(0,2) + "." + v.slice(2); el.value = v; }
@@ -513,6 +550,8 @@ async function doCalc(save){
   S.lastCalc = { name, date:fmtDate(o), fc:fmtDate(fc) };
   const c = KarmaStar.compute(o.d, o.mo, o.y);
   KarmaStar.mount($("kRes"), c, S.lang, (window.KS_TEXTS || {})[S.lang] || (window.KS_TEXTS || {}).ru, { f:{ d:o.d, m:o.mo, y:o.y, fy:fc.y, fm:fc.mo, fd:fc.d } });
+  showTools(name, fmtDate(o), fmtDate(fc), "openPreview()", "calcBack()", "newCalc()");
+  if (S.autoPreview) { S.autoPreview = false; openPreview(); }
   if (save) await sb.from(P + "_calcs").insert({ user_id:S.user.id, name, birth_date:o.y + "-" + String(o.mo).padStart(2,"0") + "-" + String(o.d).padStart(2,"0") });
 }
 async function renderMy(m){
@@ -522,9 +561,92 @@ async function renderMy(m){
   if (!data || !data.length) return m.innerHTML = `<div class="card empty">${t("noCalcs")}</div>`;
   m.innerHTML = `<div class="card table-wrap"><table class="list">${data.map(x => { const [y,mo,d] = x.birth_date.split("-"), ds = d + "." + mo + "." + y;
     return `<tr><td><b>${esc(x.name || "—")}</b></td><td>${ds}</td><td class="muted">${new Date(x.created_at).toLocaleDateString("ru-RU")}</td>
-      <td style="text-align:right"><button class="btn small" onclick="go('c/${ds}/${encodeURIComponent(x.name || "")}')">${t("open")}</button> <button class="btn small ghost" onclick="delCalc('${x.id}')">✕</button></td></tr>`; }).join("")}</table></div>`;
+      <td style="text-align:right"><button class="btn small" onclick="go('c/${ds}/${encodeURIComponent(x.name || "")}')">${t("open")}</button> <button class="btn small" onclick="S.autoPreview=true;go('c/${ds}/${encodeURIComponent(x.name || "")}')">📄 ${t("dlShort")}</button> <button class="btn small ghost" onclick="delCalc('${x.id}')">✕</button></td></tr>`; }).join("")}</table></div>`;
 }
 async function delCalc(id){ await sb.from(P + "_calcs").delete().eq("id", id); renderMain(); }
+
+/* ========= Просмотр расчёта и сохранение в PDF ========= */
+// Сначала расчёт открывается для чтения, потом «Скачать PDF». На компьютере — окно «Сохранить как» с выбором папки
+function openPreview(){
+  const L = S.lastCalc; if (!L) return;
+  const o = parseDate(L.date), fc = parseDate(L.fc);
+  modal(`<div class="pv-bar"><button class="btn ghost" onclick="closeModal()">← ${t("back")}</button><button class="btn" id="pvSave" onclick="savePdf()">💾 ${t("dlPdf")}</button></div>
+    <div id="ksDoc" class="ks-doc"><div class="pv-head"><div class="logo-title">KARMA STAR</div><h2>${esc(L.name || "—")}</h2>
+      <p class="muted">${t("dlBirth")}: <b>${L.date}</b> · ${t("dlFc")}: <b>${L.fc}</b></p></div><div id="ksDocBody"></div></div>`);
+  document.querySelector(".modal").classList.add("pv-modal");
+  const T = window.KS_TEXTS || {};
+  KarmaStar.mount($("ksDocBody"), KarmaStar.compute(o.d, o.mo, o.y), S.lang, T[S.lang] || T.ru, { doc:true, f:{ d:o.d, m:o.mo, y:o.y, fy:fc.y, fm:fc.mo, fd:fc.d } });
+}
+function loadJs(src){ return new Promise((ok, bad) => { if (document.querySelector('script[data-src="' + src + '"]')) return ok();
+  const sc = document.createElement("script"); sc.src = src; sc.setAttribute("data-src", src); sc.onload = () => ok(); sc.onerror = () => bad(new Error(src)); document.head.appendChild(sc); }); }
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isPhone = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || isIOS();
+// в SVG переносим цвета из стилей прямо в элементы — иначе в PDF цифры и линии теряют цвет
+function inlineSvg(root){
+  root.querySelectorAll("svg *").forEach(el => { const cs = getComputedStyle(el);
+    ["fill","stroke","stroke-width","opacity","font-size","font-weight","font-family","text-anchor","stroke-dasharray"].forEach(k => { const v = cs.getPropertyValue(k); if (v) el.setAttribute(k, v); });
+    el.removeAttribute("filter"); el.style.filter = "none"; el.removeAttribute("class"); });
+}
+async function savePdf(){
+  const btn = $("pvSave"); if (!btn || btn.disabled) return;
+  const L = S.lastCalc, name = ("Karma Star - " + (L.name || "") + " " + L.date).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() + ".pdf";
+  let handleP = null;
+  if (!isPhone() && window.showSaveFilePicker) { try { handleP = window.showSaveFilePicker({ suggestedName:name, types:[{ description:"PDF", accept:{ "application/pdf":[".pdf"] } }] }); handleP.catch(() => {}); } catch(e){ handleP = null; } }
+  const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = t("dlBusy");
+  let box = null, handle = null;
+  try {
+    if (handleP) { try { handle = await handleP; } catch(e){ if (e && e.name === "AbortError") return; handle = null; } }
+    await loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const W = 820;
+    box = document.createElement("div");
+    box.className = "pv-render";
+    box.style.cssText = "position:absolute;left:-30000px;top:0;width:" + W + "px;padding:26px 28px;background:linear-gradient(160deg,#0f1a2e,#1a2a43);";
+    box.appendChild($("ksDoc").cloneNode(true));
+    document.body.appendChild(box);
+    inlineSvg(box);
+    await new Promise(r => setTimeout(r, 120));
+    const top0 = box.getBoundingClientRect().top, H = Math.ceil(box.scrollHeight);
+    const cuts = [];
+    box.querySelectorAll(".pv-head, .ks-starcard, .ks-info, .ks-tcard, .ks-tris, .ks-docsec, .ks-docsec p, .ks-docsec tr, .ks-fcrow, .ks-fgrid, .ks-fcard, .ks-sol")
+      .forEach(el => { const r = el.getBoundingClientRect(); cuts.push(Math.round(r.bottom - top0) + 6); });
+    cuts.sort((a, b) => a - b);
+    const M = 8, PW = 210 - 2*M, PH = 297 - 2*M, pageH = Math.floor(W * PH / PW), pages = [];
+    let y = 0;
+    while (y < H - 4) { const lim = y + pageH; let cut = Math.min(lim, H);
+      if (lim < H) { const c = cuts.filter(v => v > y + 120 && v <= lim).pop(); if (c) cut = c; }
+      pages.push([y, cut]); y = cut; }
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit:"mm", format:"a4", orientation:"portrait", compress:true });
+    const SC = 1.6;
+    for (let i = 0; i < pages.length; i++) {
+      btn.innerHTML = t("dlBusy") + " " + (i + 1) + " / " + pages.length;
+      const [a, b] = pages[i];
+      const cv = await html2canvas(box, { x:0, y:a, width:W, height:b - a, scale:SC, windowWidth:document.documentElement.clientWidth, windowHeight:Math.max(H, window.innerHeight), backgroundColor:"#0f1a2e", useCORS:true, logging:false });
+      if (i) pdf.addPage();
+      pdf.setFillColor(15, 26, 46); pdf.rect(0, 0, 210, 297, "F");
+      pdf.addImage(cv.toDataURL("image/jpeg", 0.86), "JPEG", M, M, PW, PW * (b - a) / W);
+    }
+    const blob = pdf.output("blob");
+    if (handle) { const w = await handle.createWritable(); await w.write(blob); await w.close(); toast(t("dlOk")); return; }
+    const file = new File([blob], name, { type:"application/pdf" });
+    if (isIOS() && navigator.canShare && navigator.canShare({ files:[file] })) {
+      // на iPhone меню «Сохранить в Файлы» открывается только по нажатию — даём отдельную кнопку
+      btn.disabled = false; btn.innerHTML = "📄 " + t("dlSave"); btn.onclick = async () => { try { await navigator.share({ files:[file] }); } catch(e){} };
+      return;
+    }
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast(t("dlOk"));
+  } catch(e) {
+    console.error("PDF:", e);
+    if (handle && handle.remove) { try { await handle.remove(); } catch(_){} }
+    toast(t("dlErr"));
+  } finally {
+    if (box) box.remove();
+    if (btn.innerHTML.indexOf(t("dlBusy")) === 0) { btn.disabled = false; btn.innerHTML = label; }
+  }
+}
 
 /* ========= Главная страница без входа: пробная версия ========= */
 // Человек сразу видит калькулятор, остальные разделы под замком. По личной ссылке (?ref=КОД) — кнопки WhatsApp/Telegram владельца ссылки
@@ -556,7 +678,7 @@ async function renderTrial(){
         <div class="nav-sep"></div><button class="nav-item" onclick="authView='login';renderAuth()"><span class="nav-icon">🚪</span> ${t("enterNav")}</button></div></aside>
     <section class="main"><div class="topbar"><h1>${t("trialTitle")}</h1><div class="account">${langDrop()}</div></div>
       <div id="main"><div class="trial-note">🔒 ${t("trialNote")}</div>
-        <div class="ks-wrap">${calcFormHtml(trialLast ? trialLast.name : "", trialLast ? trialLast.date : "", trialLast ? trialLast.fc : "", "trialCalc()")}<div id="kRes"></div>
+        <div class="ks-wrap"><div id="kForm">${calcFormHtml(trialLast ? trialLast.name : "", trialLast ? trialLast.date : "", trialLast ? trialLast.fc : "", "trialCalc()")}</div><div id="kRes"></div>
           ${refContact ? `<div class="card" style="text-align:center;margin-top:18px">${contactBtns(refContact)}</div>` : ""}</div></div>${footerHtml()}</section></div>`;
   if (trialLast) trialCalc();
 }
@@ -567,6 +689,7 @@ function trialCalc(){
   trialLast = { name:$("kName").value.trim(), date:fmtDate(o), fc:fmtDate(fc) };
   const T = window.KS_TEXTS || {};
   KarmaStar.mount($("kRes"), KarmaStar.compute(o.d, o.mo, o.y), S.lang, T[S.lang] || T.ru, { trial:true, f:{ d:o.d, m:o.mo, y:o.y, fy:fc.y, fm:fc.mo, fd:fc.d } });
+  showTools(trialLast.name, trialLast.date, trialLast.fc, "ksLocked()", "trialBack()", "trialNew()");
 }
 function ksLocked(){
   const c = refContact, client = c && c.role === "student";
