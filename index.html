@@ -13,7 +13,7 @@
 <title>Karma Star</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="karma.js?v=2"></script>
+<script src="karma.js?v=4"></script>
 <script src="karma-texts.js?v=1"></script>
 <style>
 
@@ -191,6 +191,9 @@ body::before{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none
 .logo-symbol{animation:ksLogo 3.5s ease-in-out infinite}
 @keyframes ksLogo{0%,100%{box-shadow:0 0 14px rgba(246,220,150,.25),inset 0 0 14px var(--glow)}50%{box-shadow:0 0 30px rgba(246,220,150,.6),inset 0 0 20px var(--glow)}}
 
+.nav-item.locked { color:var(--muted); }
+.nav-item .lk { margin-left:auto; font-size:14px; }
+.trial-note { display:flex; align-items:center; gap:10px; padding:12px 16px; margin-bottom:18px; border:1px solid var(--gold2); border-radius:14px; background:rgba(214,174,92,.10); color:var(--gold); font-size:15px; }
 </style>
 </head>
 <body>
@@ -216,6 +219,9 @@ const sb = supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
 /* ========= Тексты интерфейса ========= */
 const I18N = {
   ru: {
+    fcDate:"Дата прогноза",
+    t_manuals:"Методические пособия", t_videos:"Видеоуроки", t_tests:"Тесты", t_library:"Библиотека",
+    trialTitle:"Пробная версия", trialNote:"Это пробная версия. Все замки открываются после оплаты", lockT:"Раздел откроется после оплаты", lockX:"Полная расшифровка, методические пособия, видеоуроки, тесты, библиотека, чат-бот и «Мои расчёты» открываются после оплаты доступа", lockXc:"Полная расшифровка доступна по запросу. Напишите, чтобы заказать полный расчёт", loginReg:"Войти или зарегистрироваться", enterNav:"Вход", waBtn:"Написать в WhatsApp", tgBtn:"Написать в Telegram", waMsg:"Здравствуйте! Хочу получить доступ к Karma Star / полный расчёт", refTitle:"Моя ссылка для клиентов", refText:"Впишите свой WhatsApp или Telegram и нажмите «Сохранить» — появится ваша личная ссылка. Её можно вставить в шапку профиля. По ссылке человек попадает на главную страницу с пробной версией кармической звезды, а под замками видит кнопки, чтобы написать вам", waLabel:"WhatsApp — номер телефона", tgLabel:"Telegram — логин", refHint:"Достаточно заполнить одно поле. Номер WhatsApp — с кодом страны, Telegram — логин без пробелов", refNeed:"Впишите WhatsApp или Telegram", refErrWa:"Проверьте номер WhatsApp: нужен номер с кодом страны", refErrTg:"Проверьте логин Telegram: латинские буквы, цифры и _, от 5 символов", refLink:"Ваша ссылка", refNoLink:"Ссылка появится после того, как вы впишете WhatsApp или Telegram и нажмёте «Сохранить»", copy:"Копировать", copied:"Ссылка скопирована", 
     calc:"Калькулятор", bot:"Чат-бот", myCalcs:"Мои расчёты", fullName:"Имя", birth:"Дата рождения", calcBtn:"Рассчитать", badDate:"Введите дату в формате ДД.ММ.ГГГГ", noCalcs:"Здесь будут ваши сохранённые расчёты", open:"Открыть", botSoon:"Раздел чат-ботов скоро откроется. Здесь можно будет подключить своего Telegram-бота: он сам отправляет готовый расчёт по дате рождения, а у учителей — ещё и бот, который открывает доступ к платформе после оплаты", 
     loginTitle:"Вход в платформу", email:"Email", password:"Пароль", password2:"Повторите пароль", enter:"Войти", forgot:"Забыли пароль?", or:"или",
     registerBtn:"Зарегистрироваться", register:"Регистрация", haveAccount:"← Вернуться ко входу", resetTitle:"Восстановление пароля", sendLink:"Отправить ссылку",
@@ -241,6 +247,9 @@ const I18N = {
     newPw:"Новый пароль (минимум 6 символов):"
   },
   kz: {
+    fcDate:"Болжам күні",
+    t_manuals:"Әдістемелік құралдар", t_videos:"Бейнесабақтар", t_tests:"Тесттер", t_library:"Кітапхана",
+    trialTitle:"Сынақ нұсқасы", trialNote:"Бұл сынақ нұсқасы. Барлық құлыптар төлемнен кейін ашылады", lockT:"Бөлім төлемнен кейін ашылады", lockX:"Толық түсіндірме, әдістемелік құралдар, бейнесабақтар, тесттер, кітапхана, чат-бот және «Менің есептеулерім» қолжетімділік төленгеннен кейін ашылады", lockXc:"Толық түсіндірме сұраныс бойынша беріледі. Толық есептеуге тапсырыс беру үшін жазыңыз", loginReg:"Кіру немесе тіркелу", enterNav:"Кіру", waBtn:"WhatsApp-қа жазу", tgBtn:"Telegram-ға жазу", waMsg:"Сәлеметсіз бе! Karma Star-ға қолжетімділік / толық есептеу алғым келеді", refTitle:"Клиенттерге арналған сілтемем", refText:"WhatsApp немесе Telegram-ыңызды жазып, «Сақтау» батырмасын басыңыз — жеке сілтемеңіз пайда болады. Оны профиль тақырыбына қоюға болады. Сілтеме арқылы адам кармалық жұлдыздың сынақ нұсқасы бар басты бетке түседі, ал құлыптардың астынан сізге жазу батырмаларын көреді", waLabel:"WhatsApp — телефон нөмірі", tgLabel:"Telegram — логин", refHint:"Бір өрісті толтыру жеткілікті. WhatsApp нөмірі — ел кодымен, Telegram — бос орынсыз логин", refNeed:"WhatsApp немесе Telegram жазыңыз", refErrWa:"WhatsApp нөмірін тексеріңіз: ел коды бар нөмір керек", refErrTg:"Telegram логинін тексеріңіз: латын әріптері, сандар және _, кемінде 5 таңба", refLink:"Сіздің сілтемеңіз", refNoLink:"WhatsApp немесе Telegram жазып, «Сақтау» батырмасын басқаннан кейін сілтеме пайда болады", copy:"Көшіру", copied:"Сілтеме көшірілді", 
     calc:"Калькулятор", bot:"Чат-бот", myCalcs:"Менің есептеулерім", fullName:"Аты", birth:"Туған күні", calcBtn:"Есептеу", badDate:"Күнді КК.АА.ЖЖЖЖ форматында енгізіңіз", noCalcs:"Сақталған есептеулеріңіз осында болады", open:"Ашу", botSoon:"Чат-боттар бөлімі жақында ашылады. Мұнда өз Telegram-ботыңызды қосуға болады: ол туған күн бойынша дайын есептеуді өзі жібереді, ал ұстаздарда — төлемнен кейін платформаға қолжетімділік ашатын бот та болады", 
     loginTitle:"Платформаға кіру", email:"Email", password:"Құпиясөз", password2:"Құпиясөзді қайталаңыз", enter:"Кіру", forgot:"Құпиясөзді ұмыттыңыз ба?", or:"немесе",
     registerBtn:"Тіркелу", register:"Тіркелу", haveAccount:"← Кіруге оралу", resetTitle:"Құпиясөзді қалпына келтіру", sendLink:"Сілтеме жіберу",
@@ -266,6 +275,9 @@ const I18N = {
     newPw:"Жаңа құпиясөз (кемінде 6 таңба):"
   },
   uz: {
+    fcDate:"Прогноз санаси",
+    t_manuals:"Услубий қўлланмалар", t_videos:"Видеодарслар", t_tests:"Тестлар", t_library:"Кутубхона",
+    trialTitle:"Синов версияси", trialNote:"Бу синов версияси. Барча қулфлар тўловдан кейин очилади", lockT:"Бўлим тўловдан кейин очилади", lockX:"Тўлиқ талқин, услубий қўлланмалар, видеодарслар, тестлар, кутубхона, чат-бот ва «Ҳисобларим» рухсат тўлангандан кейин очилади", lockXc:"Тўлиқ талқин сўров бўйича берилади. Тўлиқ ҳисоб буюртма қилиш учун ёзинг", loginReg:"Кириш ёки рўйхатдан ўтиш", enterNav:"Кириш", waBtn:"WhatsApp’га ёзиш", tgBtn:"Telegram’га ёзиш", waMsg:"Ассалому алайкум! Karma Star’га рухсат / тўлиқ ҳисоб олмоқчиман", refTitle:"Мижозлар учун ҳаволам", refText:"WhatsApp ёки Telegram’ингизни ёзиб, «Сақлаш» тугмасини босинг — шахсий ҳаволангиз пайдо бўлади. Уни профиль сарлавҳасига қўйиш мумкин. Ҳавола орқали одам кармик юлдузнинг синов версияси бор бош саҳифага тушади, қулфлар остида эса сизга ёзиш тугмаларини кўради", waLabel:"WhatsApp — телефон рақами", tgLabel:"Telegram — логин", refHint:"Битта майдонни тўлдириш кифоя. WhatsApp рақами — мамлакат коди билан, Telegram — бўш жойсиз логин", refNeed:"WhatsApp ёки Telegram ёзинг", refErrWa:"WhatsApp рақамини текширинг: мамлакат коди билан рақам керак", refErrTg:"Telegram логинини текширинг: лотин ҳарфлари, рақамлар ва _, камида 5 белги", refLink:"Сизнинг ҳаволангиз", refNoLink:"WhatsApp ёки Telegram ёзиб, «Сақлаш» тугмасини босгандан кейин ҳавола пайдо бўлади", copy:"Нусха олиш", copied:"Ҳавола нусхаланди", 
     calc:"Калькулятор", bot:"Чат-бот", myCalcs:"Ҳисобларим", fullName:"Исм", birth:"Туғилган сана", calcBtn:"Ҳисоблаш", badDate:"Санани КК.ОО.ЙЙЙЙ шаклида киритинг", noCalcs:"Сақланган ҳисобларингиз шу ерда бўлади", open:"Очиш", botSoon:"Чат-ботлар бўлими тез орада очилади. Бу ерда ўз Telegram-ботингизни улаш мумкин бўлади: у туғилган сана бўйича тайёр ҳисобни ўзи юборади, устозларда эса тўловдан кейин платформага рухсат очадиган бот ҳам бўлади", 
     loginTitle:"Платформага кириш", email:"Email", password:"Парол", password2:"Паролни такрорланг", enter:"Кириш", forgot:"Паролни унутдингизми?", or:"ёки",
     registerBtn:"Рўйхатдан ўтиш", register:"Рўйхатдан ўтиш", haveAccount:"← Киришга қайтиш", resetTitle:"Паролни тиклаш", sendLink:"Ҳавола юбориш",
@@ -343,6 +355,7 @@ function renderAuth(){
     <button class="linkbtn" onclick="authView='reset';renderAuth()">${t("forgot")}</button>
     <div class="divider">${t("or")}</div>
     <button class="btn outline" onclick="authView='register';renderAuth()">${t("registerBtn")}</button>
+    <button class="linkbtn" onclick="renderTrial()">← ${t("trialTitle")}</button>
     <div class="msg" id="aMsg"></div>`;
   else if (authView === "register") { wide = true; inner = `<h2>${t("register")}</h2>
     <div class="auth-grid"><input id="rLast" placeholder="${t("lastName")}"><input id="rFirst" placeholder="${t("firstName")}">
@@ -396,12 +409,12 @@ async function doReset(){
   const { error } = await sb.auth.resetPasswordForEmail(acct(email), { redirectTo: location.origin + location.pathname });
   if (error) return aMsg(error.message); aMsg(t("linkSent"), true);
 }
-async function doLogout(){ await sb.auth.signOut(); S.user = null; S.member = null; S.isAdmin = false; authView = "login"; location.hash = ""; renderAuth(); }
+async function doLogout(){ await sb.auth.signOut(); S.user = null; S.member = null; S.isAdmin = false; authView = "login"; location.hash = ""; renderTrial(); }
 
 /* ========= Загрузка ========= */
 async function boot(){
   const { data:{ session } } = await sb.auth.getSession();
-  if (!session) return renderAuth();
+  if (!session) return renderTrial();
   S.user = session.user;
   let code = null; try { code = localStorage.getItem(LS_CODE); } catch(e){}
   const j = await sb.rpc(P + "_join", { p_code: code || null });
@@ -437,7 +450,7 @@ function route(){
   else S.view = { t:"calc", calc:h[0] === "c" ? h.slice(1) : null };
   renderApp(); window.scrollTo(0, 0);
 }
-function canSeeAccess(){ return S.isAdmin || S.member?.role === "teacher"; }
+function canSeeAccess(){ return S.isAdmin || S.member?.role === "teacher" || S.hasAccess; }
 function activeRoot(){ if (S.view.t === "sec") return trail(S.view.id)[0]?.id; if (S.view.t === "mat") return S.view.root; return null; }
 function renderApp(){
   rerender = renderApp;
@@ -476,21 +489,26 @@ function parseDate(s){ const m = String(s).trim().match(/^(\d{1,2})[.\/-](\d{1,2
   const d = +m[1], mo = +m[2], y = +m[3], dt = new Date(y, mo-1, d);
   if (dt.getFullYear() !== y || dt.getMonth() !== mo-1 || dt.getDate() !== d || y < 1900 || y > 2100) return null; return { d, mo, y }; }
 const fmtDate = o => String(o.d).padStart(2,"0") + "." + String(o.mo).padStart(2,"0") + "." + o.y;
+function todayStr(){ const d = new Date(); return String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0") + "." + d.getFullYear(); }
+function calcFormHtml(name, date, fc, action){
+  return `<div class="card ks-formc"><label class="f">${t("fullName")}</label><input id="kName" value="${esc(name)}">
+    <label class="f">${t("birth")}</label><input id="kDate" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" value="${esc(date)}" oninput="maskDate(this)" onkeydown="if(event.key==='Enter')${action}">
+    <label class="f">${t("fcDate")}</label><input id="kFc" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10" value="${esc(fc || todayStr())}" oninput="maskDate(this)" onkeydown="if(event.key==='Enter')${action}">
+    <button class="btn" onclick="${action}">${t("calcBtn")}</button></div>`;
+}
 function renderCalc(m){
   setTitle(t("calc"));
-  const pre = S.view.calc ? { name:decodeURIComponent(S.view.calc[1] || ""), date:S.view.calc[0] || "" } : (S.lastCalc || { name:"", date:"" });
-  m.innerHTML = `<div class="ks-wrap"><div class="ks-form"><div><label class="f">${t("fullName")}</label><input id="kName" value="${esc(pre.name)}"></div>
-    <div><label class="f">${t("birth")}</label><input id="kDate" inputmode="numeric" placeholder="24.01.1989" maxlength="10" value="${esc(pre.date)}" oninput="maskDate(this)" onkeydown="if(event.key==='Enter')doCalc(true)"></div>
-    <button class="btn" onclick="doCalc(true)">${t("calcBtn")}</button></div><div id="kRes"></div></div>`;
+  const pre = S.view.calc ? { name:decodeURIComponent(S.view.calc[1] || ""), date:S.view.calc[0] || "", fc:todayStr() } : (S.lastCalc || { name:"", date:"", fc:todayStr() });
+  m.innerHTML = `<div class="ks-wrap">${calcFormHtml(pre.name, pre.date, pre.fc, "doCalc(true)")}<div id="kRes"></div></div>`;
   if (pre.date) doCalc(false);
 }
 function maskDate(el){ let v = el.value.replace(/[^\d]/g, "").slice(0, 8); if (v.length > 4) v = v.slice(0,2) + "." + v.slice(2,4) + "." + v.slice(4); else if (v.length > 2) v = v.slice(0,2) + "." + v.slice(2); el.value = v; }
 async function doCalc(save){
-  const o = parseDate($("kDate").value), name = $("kName").value.trim();
+  const o = parseDate($("kDate").value), name = $("kName").value.trim(), fc = parseDate($("kFc").value) || parseDate(todayStr());
   if (!o) return toast(t("badDate"));
-  S.lastCalc = { name, date:fmtDate(o) };
+  S.lastCalc = { name, date:fmtDate(o), fc:fmtDate(fc) };
   const c = KarmaStar.compute(o.d, o.mo, o.y);
-  KarmaStar.mount($("kRes"), c, S.lang, (window.KS_TEXTS || {})[S.lang] || (window.KS_TEXTS || {}).ru);
+  KarmaStar.mount($("kRes"), c, S.lang, (window.KS_TEXTS || {})[S.lang] || (window.KS_TEXTS || {}).ru, { f:{ d:o.d, m:o.mo, y:o.y, fy:fc.y, fm:fc.mo, fd:fc.d } });
   if (save) await sb.from(P + "_calcs").insert({ user_id:S.user.id, name, birth_date:o.y + "-" + String(o.mo).padStart(2,"0") + "-" + String(o.d).padStart(2,"0") });
 }
 async function renderMy(m){
@@ -503,6 +521,91 @@ async function renderMy(m){
       <td style="text-align:right"><button class="btn small" onclick="go('c/${ds}/${encodeURIComponent(x.name || "")}')">${t("open")}</button> <button class="btn small ghost" onclick="delCalc('${x.id}')">✕</button></td></tr>`; }).join("")}</table></div>`;
 }
 async function delCalc(id){ await sb.from(P + "_calcs").delete().eq("id", id); renderMain(); }
+
+/* ========= Главная страница без входа: пробная версия ========= */
+// Человек сразу видит калькулятор, остальные разделы под замком. По личной ссылке (?ref=КОД) — кнопки WhatsApp/Telegram владельца ссылки
+const REF_CODE = (new URLSearchParams(location.search).get("ref") || "").trim().toUpperCase().slice(0, 12);
+let refContact; // undefined — ещё не загружали
+async function loadRefContact(){
+  if (refContact !== undefined) return refContact;
+  refContact = null;
+  if (REF_CODE) { try { const { data } = await sb.rpc(P + "_ref_contact", { p_code:REF_CODE }); refContact = (data && data[0]) || null; } catch(e){} }
+  return refContact;
+}
+function waUrl(n){ return "https://wa.me/" + n + "?text=" + encodeURIComponent(t("waMsg")); }
+function contactBtns(c){
+  if (!c) return "";
+  const st = "display:inline-block;padding:12px 18px;border-radius:11px;color:#fff;text-decoration:none;margin:5px;font-size:15px;";
+  return (c.whatsapp ? `<a href="${waUrl(c.whatsapp)}" target="_blank" rel="noopener" style="${st}background:#25a35a">🟢 ${t("waBtn")}</a>` : "")
+       + (c.telegram ? `<a href="https://t.me/${esc(c.telegram.replace(/^\+/, "+"))}" target="_blank" rel="noopener" style="${st}background:#2a8bd0">✈️ ${t("tgBtn")}</a>` : "");
+}
+let trialLast = null;
+async function renderTrial(){
+  if (S.lang === "uz") { S.lang = "ru"; applyLang(); }
+  rerender = renderTrial;
+  await loadRefContact();
+  const lock = (icon, k) => `<button class="nav-item locked" onclick="ksLocked();$('sidebar').classList.remove('open')"><span class="nav-icon">${icon}</span> ${t(k)}<span class="lk">🔒</span></button>`;
+  $("app").innerHTML = `<div class="platform">
+    <aside class="sidebar" id="sidebar"><div class="side-head">${logoHtml()}<button class="burger" onclick="$('sidebar').classList.toggle('open')">☰</button></div>
+      <div class="nav"><button class="nav-item active"><span class="nav-icon">✦</span> ${t("calc")}</button>
+        ${lock("📘","t_manuals")}${lock("🎬","t_videos")}${lock("📝","t_tests")}${lock("📚","t_library")}${lock("💬","bot")}${lock("🗂","myCalcs")}
+        <div class="nav-sep"></div><button class="nav-item" onclick="authView='login';renderAuth()"><span class="nav-icon">🚪</span> ${t("enterNav")}</button></div></aside>
+    <section class="main"><div class="topbar"><h1>${t("trialTitle")}</h1><div class="account">${langDrop()}</div></div>
+      <div id="main"><div class="trial-note">🔒 ${t("trialNote")}</div>
+        <div class="ks-wrap">${calcFormHtml(trialLast ? trialLast.name : "", trialLast ? trialLast.date : "", trialLast ? trialLast.fc : "", "trialCalc()")}<div id="kRes"></div>
+          ${refContact ? `<div class="card" style="text-align:center;margin-top:18px">${contactBtns(refContact)}</div>` : ""}</div></div>${footerHtml()}</section></div>`;
+  if (trialLast) trialCalc();
+}
+function trialCalc(){
+  const o = parseDate($("kDate").value);
+  if (!o) return toast(t("badDate"));
+  const fc = parseDate($("kFc").value) || parseDate(todayStr());
+  trialLast = { name:$("kName").value.trim(), date:fmtDate(o), fc:fmtDate(fc) };
+  const T = window.KS_TEXTS || {};
+  KarmaStar.mount($("kRes"), KarmaStar.compute(o.d, o.mo, o.y), S.lang, T[S.lang] || T.ru, { trial:true, f:{ d:o.d, m:o.mo, y:o.y, fy:fc.y, fm:fc.mo, fd:fc.d } });
+}
+function ksLocked(){
+  const c = refContact, client = c && c.role === "student";
+  modal(`<div style="text-align:center;max-width:460px;margin:0 auto"><div style="font-size:44px">🔒</div><h2>${t("lockT")}</h2>
+    <p class="muted" style="line-height:1.6">${client ? t("lockXc") : t("lockX")}</p>
+    ${c ? `<div style="margin:12px 0">${contactBtns(c)}</div>` : ""}
+    ${client ? "" : `<button class="btn" style="width:100%;margin:10px 0" onclick="closeModal();authView='login';renderAuth()">${t("loginReg")}</button>`}
+    <button class="btn ghost" style="width:100%" onclick="closeModal()">${t("close")}</button></div>`);
+}
+
+/* ========= Личная ссылка для клиентов (в разделе «Доступ») ========= */
+function refCardHtml(){
+  return `<div class="card" style="max-width:760px;margin-bottom:16px"><h3>🔗 ${t("refTitle")}</h3><p class="muted" style="line-height:1.55">${t("refText")}</p>
+    <div class="row" style="align-items:flex-start"><div style="flex:1;min-width:220px"><label class="f">${t("waLabel")}</label><input id="refWa" placeholder="+7 701 123 45 67"></div>
+      <div style="flex:1;min-width:220px"><label class="f">${t("tgLabel")}</label><input id="refTg" placeholder="@username"></div></div>
+    <p class="muted" style="font-size:13px">${t("refHint")}</p>
+    <button class="btn" onclick="saveRef()">${t("save")}</button><div class="msg" id="refMsg"></div><div id="refLinkBox"></div></div>`;
+}
+function normWa(v){ v = String(v || "").trim(); const m = v.match(/wa\.me\/(\+?\d+)/i); let d = (m ? m[1] : v).replace(/\D/g, ""); if (d.length === 11 && d[0] === "8") d = "7" + d.slice(1); return d; }
+function normTg(v){ v = String(v || "").trim().replace(/^https?:\/\/(www\.)?(t\.me|telegram\.me)\//i, "").replace(/^@/, "").split(/[/?#]/)[0].trim();
+  const dg = v.replace(/[\s()\-+]/g, ""); if (/^\d{7,15}$/.test(dg) && /^[\s()\-+\d]+$/.test(v)) return "+" + dg; return v; }
+function refLinkHtml(row){
+  if (!row || !row.code || (!row.whatsapp && !row.telegram)) return `<p class="muted" style="font-size:13px">${t("refNoLink")}</p>`;
+  const url = location.origin + location.pathname.replace(/index\.html$/, "") + "?ref=" + row.code;
+  return `<label class="f">${t("refLink")}</label><div class="row"><input id="refUrl" readonly value="${esc(url)}" style="flex:1;min-width:220px">
+    <button class="btn small" onclick="copyRef()">${t("copy")}</button><button class="btn small ghost" onclick="window.open($('refUrl').value,'_blank')">${t("open")}</button></div>`;
+}
+async function loadRef(){
+  const { data:row } = await sb.from(P + "_ref").select("code,whatsapp,telegram").eq("profile_id", S.user.id).maybeSingle();
+  if (!$("refWa")) return;
+  if (row) { $("refWa").value = row.whatsapp ? "+" + row.whatsapp : ""; $("refTg").value = row.telegram ? (row.telegram.startsWith("+") ? row.telegram : "@" + row.telegram) : ""; }
+  $("refLinkBox").innerHTML = refLinkHtml(row);
+}
+async function saveRef(){
+  const wa = normWa($("refWa").value), tg = normTg($("refTg").value), msg = (x, ok) => { $("refMsg").textContent = x; $("refMsg").className = "msg " + (ok ? "ok" : "err"); };
+  if (!wa && !tg) return msg(t("refNeed"));
+  if (wa && !/^\d{10,15}$/.test(wa)) return msg(t("refErrWa"));
+  if (tg && !(/^\+\d{7,15}$/.test(tg) || /^[A-Za-z0-9_]{5,32}$/.test(tg))) return msg(t("refErrTg"));
+  const { data:row, error } = await sb.from(P + "_ref").upsert({ profile_id:S.user.id, whatsapp:wa || null, telegram:tg || null, updated_at:new Date().toISOString() }, { onConflict:"profile_id" }).select("code,whatsapp,telegram").single();
+  if (error) return msg(t("error") + ": " + error.message);
+  msg(t("saved"), true); $("refLinkBox").innerHTML = refLinkHtml(row);
+}
+async function copyRef(){ const i = $("refUrl"); try { await navigator.clipboard.writeText(i.value); } catch(e){ i.select(); document.execCommand("copy"); } toast(t("copied")); }
 
 /* ========= Главная ========= */
 function tilesHtml(list){
@@ -670,8 +773,10 @@ async function delMat(id, sec){
 async function renderAccess(m){
   if (!canSeeAccess()) return m.innerHTML = noAccessHtml();
   const codeCard = (!S.isAdmin && S.member.role === "teacher") ? `<div class="card" style="max-width:640px;margin-bottom:16px"><p><b>${t("yourCode")}:</b></p><div class="code">${S.user.id.slice(0,8).toUpperCase()}</div><p class="muted">${t("codeHint")}</p></div>` : "";
-  m.innerHTML = codeCard + `<div id="usersBox"></div>`;
-  await renderUsers($("usersBox"), S.isAdmin);
+  const staff = S.isAdmin || S.member.role === "teacher";
+  m.innerHTML = refCardHtml() + codeCard + (staff ? `<div id="usersBox"></div>` : "");
+  loadRef();
+  if (staff) await renderUsers($("usersBox"), S.isAdmin);
 }
 async function renderUsers(m, admin){
   m.innerHTML = `<div class="empty">${t("loading")}</div>`;
