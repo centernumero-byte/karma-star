@@ -113,6 +113,9 @@ footer.foot b { color:var(--gold); font-family:"PT Serif", Georgia, serif; font-
 .up-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.up-row input[type=file]{flex:1;min-width:200px}
 .adm-add{margin-top:16px}
 .kt-opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 16px;margin:0 0 10px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;font-size:15px;font-family:inherit}.kt-opt:hover{border-color:var(--gold2)}.kt-opt.sel{border-color:var(--gold);background:rgba(214,174,92,.16)}.kt-opt b{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold2);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ks-cond{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line-soft)}.ks-ci{width:28px;height:28px;border-radius:50%;border:1px solid var(--gold2);color:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0}.ks-ci.ok{background:var(--gold2);color:#0f1a2e;font-weight:700}
+.nbadge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#e0533d;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ks-radio{display:flex;gap:10px;align-items:center;margin:8px 0;cursor:pointer}.ks-radio input{width:18px!important;height:18px;min-width:0;margin:0;padding:0;flex:none;accent-color:var(--gold2)}.ks-watched{display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid rgba(143,217,143,.5);color:#8fd98f}
 .kt-bar{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin:6px 0 18px;overflow:hidden}.kt-bar i{display:block;height:100%;background:var(--gold)}
 .kt-nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.kt-nums button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line-soft);background:rgba(0,0,0,.15);color:var(--text);cursor:pointer;font-family:inherit}.kt-nums button.done{background:rgba(214,174,92,.3)}.kt-nums button.cur{background:var(--gold);color:#111}
 .kt-rev{padding:14px;border-radius:12px;margin-bottom:12px;border:1px solid}.kt-rev.ok{border-color:rgba(120,200,120,.45)}.kt-rev.no{border-color:rgba(220,110,110,.45)}
@@ -492,6 +495,7 @@ function route(){
   else if (h[0] === "access") S.view = { t:"access" };
   else if (h[0] === "bot") S.view = { t:"bot", bot:h[1] || null };
   else if (h[0] === "my") S.view = { t:"my" };
+  else if (h[0] === "cert") S.view = { t:"cert" };
   else S.view = { t:"calc", calc:h[0] === "c" ? h.slice(1) : null };
   renderApp(); window.scrollTo(0, 0);
 }
@@ -506,13 +510,13 @@ function renderApp(){
       <div class="nav">
         ${item(v==="calc", "✦", t("calc"), "")}
         ${kids(null).map(s => item(root===s.id, esc(s.icon || "•"), L(s,"title"), "s/" + s.id)).join("")}
-        ${item(v==="bot", "💬", t("bot"), "bot")}${item(v==="my", "🗂", t("myCalcs"), "my")}
+        ${item(v==="bot", "💬", t("bot"), "bot")}${item(v==="my", "🗂", t("myCalcs"), "my")}${item(v==="cert", "🎓", ct("menu"), "cert")}
         ${canSeeAccess() ? item(v==="access", "🔑", t("access"), "access") : ""}<div class="nav-sep"></div>
         <button class="nav-item" onclick="installApp()"><span class="nav-icon">📲</span> ${t("installApp")}</button>
         <button class="nav-item logout" onclick="doLogout()"><span class="nav-icon">🚪</span> ${t("logout")}</button></div></aside>
     <section class="main"><div class="topbar"><h1 id="pageTitle"></h1><div class="account"><span class="mail">${esc(S.user.email)}</span>${langDrop()}</div></div>
       <div id="main"><div class="empty">${t("loading")}</div></div>${footerHtml()}</section></div>`;
-  renderMain();
+  renderMain(); refreshRetakeBadge();
 }
 function setTitle(x, center){ const h = $("pageTitle"); if (h) { h.textContent = x; h.classList.toggle("ttl-c", !!center); } }
 function noAccessHtml(){ return `<div class="card empty"><div style="font-size:46px">🔒</div><h2>${t("noAccessTitle")}</h2><p>${t("noAccessText")}</p></div>`; }
@@ -521,6 +525,7 @@ function renderMain(){
   const v = S.view;
   if (v.t === "access") { setTitle(t("access")); return renderAccess(m); }
   if (v.t === "bot") { if (!S.hasAccess && !S.isAdmin && S.member?.role !== "teacher") { setTitle(t("bot")); return m.innerHTML = noAccessHtml(); } return renderBot(m); }
+  if (v.t === "cert") { if (!S.hasAccess && !isTeach()) { setTitle(ct("menu")); return m.innerHTML = noAccessHtml(); } return renderCert(m); }
   if (!S.hasAccess) { setTitle(v.t === "sec" ? L(S.byId[v.id],"title") : t({ calc:"calc", my:"myCalcs" }[v.t] || "calc")); return m.innerHTML = noAccessHtml(); }
   if (v.t === "calc") return renderCalc(m);
   if (v.t === "my") return renderMy(m);
@@ -723,7 +728,7 @@ async function renderTrial(){
   $("app").innerHTML = `<div class="platform">
     <aside class="sidebar" id="sidebar"><div class="side-head">${logoHtml()}<button class="burger" onclick="$('sidebar').classList.toggle('open')">☰</button></div>
       <div class="nav"><button class="nav-item active"><span class="nav-icon">✦</span> ${t("calc")}</button>
-        ${lock("📘","t_manuals")}${lock("🎬","t_videos")}${lock("📝","t_tests")}${lock("📚","t_library")}${lock("💬","bot")}${lock("🗂","myCalcs")}
+        ${lock("📘","t_manuals")}${lock("🎬","t_videos")}${lock("📝","t_tests")}${lock("📚","t_library")}${lock("💬","bot")}${lock("🗂","myCalcs")}<button class="nav-item locked" onclick="ksLocked();$('sidebar').classList.remove('open')"><span class="nav-icon">🎓</span> ${ct("menu")}<span class="lk">🔒</span></button>
         <div class="nav-sep"></div><button class="nav-item" onclick="authView='login';renderAuth()"><span class="nav-icon">🚪</span> ${t("enterNav")}</button></div></aside>
     <section class="main"><div class="topbar"><h1>${t("trialTitle")}</h1><div class="account">${langDrop()}</div></div>
       <div id="main"><div class="trial-note">🔒 ${t("trialNote")}</div>
@@ -871,6 +876,7 @@ async function renderMaterial(m, id){
       ${x.is_published ? "" : `<div class="row" style="margin-bottom:12px"><span class="draft">${t("draft")}</span></div>`}
       ${x.image_url ? `<img class="cover" src="${esc(x.image_url)}" alt="">` : ""}
       <div id="vidBox">${x.video_url && x.video_url.startsWith("kf:") ? "" : videoEmbed(x.video_url)}</div>
+      ${(S.byId[x.section_id] || {}).slug === "videos" && x.video_url ? `<div id="lessonMark" style="margin:10px 0 4px"></div>` : ""}
       ${textHtml(L(x,"body"))}
       <div id="fileBox"></div>
       ${S.isAdmin ? `<div class="row" id="admRow" style="margin-top:18px"><button class="btn ghost" onclick="${["videos","library"].includes((S.byId[x.section_id] || {}).slug) ? "upForm" : "matForm"}('${x.id}','${x.section_id}')">${t("edit")}</button><button class="btn ghost" onclick="delMat('${x.id}','${x.section_id}')">🗑 ${t("del")}</button></div>` : ""}
@@ -883,6 +889,7 @@ async function renderMaterial(m, id){
   if (x.video_url && x.video_url.startsWith("kf:")) { const u = await fileUrl(x.video_url); if (u && $("vidBox")) $("vidBox").innerHTML = `<div class="fig"><video src="${esc(u)}" controls playsinline preload="metadata" style="width:100%;border-radius:12px"></video></div>`; }
   if (x.file_url) { const u = await fileUrl(x.file_url), dl = x.file_url.startsWith("kf:");
     if (u && $("fileBox")) $("fileBox").innerHTML = `<div class="row" style="margin-top:14px"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">📖 ${t("openFile")}</a>${dl ? `<a class="btn ghost" href="${esc(u)}&download=${encodeURIComponent(x.file_url.split("/").pop())}">⬇️ ${t("dlFile")}</a>` : ""}</div>`; }
+  if ($("lessonMark")) lessonMark(x);
 }
 /* Файлы в хранилище: в базе путь вида kf:<папка>/<файл>, для просмотра — временная ссылка */
 async function fileUrl(v){
@@ -941,10 +948,13 @@ let KT = null;
 async function renderTestIntro(box){
   if (!box) return;
   const { count } = await sb.from(P + "_test_questions").select("id", { count:"exact", head:true });
-  const { data:att } = await sb.from(P + "_test_attempts").select("score,total,completed_at").eq("user_id", S.user.id).order("completed_at", { ascending:false }).limit(5);
+  const { data:att } = await sb.from(P + "_test_attempts").select("score,total,completed_at").eq("user_id", S.user.id).order("completed_at", { ascending:false }).limit(10);
+  const { data:st } = await sb.rpc(P + "_cert_status", { p_lang:S.lang });
+  const used = st ? st.tries : (att || []).length, mx = st ? st.max_tries : 4, left = used < mx;
   if (!count) return box.innerHTML = `<div class="card empty">${t("emptySec")}</div>`;
   box.innerHTML = `<div class="card" style="max-width:720px"><h2 style="margin-top:0">${t("testName")}</h2><p>${t("testIntro").replace("{n}", count)}</p>
-    <button class="btn" onclick="startTest()">${t("testStart")}</button>
+    <p class="muted">${left ? ctf("tries", { a:used, m:mx }) : ctf("triesEnd", { m:mx })}</p>
+    ${left ? `<button class="btn" onclick="startTest()">${t("testStart")}</button>` : ""}${st ? retakeHtml(st) : ""}
     ${att && att.length ? `<div style="margin-top:22px"><p class="muted">${t("testPrev")}</p>${att.map(a => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line-soft);padding:6px 0"><span>${new Date(a.completed_at).toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" })}</span><b style="color:var(--gold)">${a.score} ${t("testOf")} ${a.total}</b></div>`).join("")}</div>` : ""}</div>`;
 }
 async function startTest(){
@@ -968,11 +978,15 @@ async function finishTest(){
   const { qs, ans } = KT, miss = qs.filter(q => !ans[q.id]).length;
   if (miss && !confirm(t("testMiss").replace("{n}", miss))) return;
   const score = qs.filter(q => ans[q.id] === q.correct).length;
-  try { await sb.from(P + "_test_attempts").insert({ score, total:qs.length, answers:ans }); } catch(e){}
+  const { error:ie } = await sb.from(P + "_test_attempts").insert({ score, total:qs.length, answers:ans });
+  if (ie && /test_limit/.test(ie.message)) { KT = null; toast(ct("triesEnd")); return renderMain(); }
+  const { data:st2 } = await sb.rpc(P + "_cert_status", { p_lang:S.lang });
+  const usedN = st2 ? st2.tries : 0, mxN = st2 ? st2.max_tries : 4;
   const pc = Math.round(score / qs.length * 100);
   $("matBox").innerHTML = `<div class="card" style="max-width:720px;text-align:center"><div style="font-size:46px">${pc >= 70 ? "🎉" : "📝"}</div><h2>${t("testDone")}</h2>
     <p style="font-size:22px">${t("testRight")}: <b style="color:var(--gold)">${score} ${t("testOf")} ${qs.length}</b></p>
-    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" onclick="reviewTest()">${t("testReview")}</button><button class="btn" onclick="startTest()">${t("testAgain")}</button><button class="btn ghost" onclick="KT=null;renderMain()">${t("back")}</button></div></div>`;
+    <p class="muted">${ctf("tries", { a:usedN, m:mxN })}</p>${st2 && usedN >= mxN ? retakeHtml(st2) : ""}
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" onclick="reviewTest()">${t("testReview")}</button>${usedN < mxN && score < 20 ? `<button class="btn" onclick="startTest()">${t("testAgain")}</button>` : ""}<button class="btn" onclick="go('cert')">🎓 ${ct("menu")}</button><button class="btn ghost" onclick="KT=null;renderMain()">${t("back")}</button></div></div>`;
 }
 function reviewTest(){
   const { qs, ans } = KT;
@@ -1050,6 +1064,245 @@ async function delMat(id, sec){
   if (!confirm(t("delMatAsk"))) return;
   const { error } = await sb.from(P + "_materials").delete().eq("id", id); if (error) return toast(t("error"));
   go("s/" + sec);
+}
+
+/* ========= Сертификаты: выдаются автоматически после всех видеоуроков и теста (от 20 из 30, 4 попытки) ========= */
+const CT = {
+ ru:{ menu:"Мои сертификаты", condT:"Условия получения сертификата", c1:"Просмотреть все видеоуроки", c1s:"Просмотрено {a} из {b}", c1none:"Видеоуроки скоро появятся", c2:"Сдать тест: не меньше {n} правильных ответов из 30", c2s:"Попыток использовано: {a} из {m} · лучший результат {b} из 30", c2end:"Все попытки использованы", rtBtn:"Отправить преподавателю запрос на пересдачу", rtAsk:"Все попытки использованы. Отправьте запрос преподавателю — он получит уведомление и сможет разрешить пересдачу", rtSent:"Запрос на пересдачу отправлен преподавателю. Как только он ответит, здесь появится результат", rtNo:"Преподаватель пока не разрешил пересдачу. Можно отправить запрос ещё раз", rtYes:"Преподаватель разрешил пересдачу 🎉 Можно снова проходить тест", rqT:"Запросы на пересдачу теста", rqS:"Лучший результат {b} из 30 · попыток {a}", rqOk:"Разрешить", rqNo:"Отказать", rqNoAsk:"Отказать в пересдаче?", auto:"Сертификат появится здесь, когда будут выполнены оба условия", readyT:"Условия выполнены 🎉", readyS:"Проверьте имя и фамилию — так они будут написаны в сертификате. Изменить их потом будет нельзя", fn:"Имя", ln:"Фамилия", get:"Получить сертификат", yours:"Ваш сертификат", open:"Открыть", dl:"Скачать PDF", busy:"Готовлю файл…", mailed:"Сертификат также отправлен на вашу почту",
+   tplT:"Шаблон сертификата для ваших учеников", myCode:"Ваш код учителя: {c} — он стоит в номере сертификата каждого вашего ученика, например {n}", tplP:"Шаблон платформы", tplO:"Свой шаблон", tplFile:"Картинка вашего шаблона (JPG или PNG, формат A4)", tplHint:"Оставьте на картинке свободное место по центру — туда автоматически впишутся имя и фамилия ученика, а внизу — дата выдачи и номер сертификата. Остальной текст и подпись вы делаете на своём шаблоне сами", tplNow:"Загружен", tName:"Имя и фамилия преподавателя (пишется на шаблоне платформы)", mail:"Отправлять сертификат ученику на почту", save:"Сохранить", sample:"Посмотреть образец", needTpl:"Загрузите картинку шаблона", issuedT:"Выданные сертификаты", noIssued:"Сертификатов пока нет", sampleName:"Имя Фамилия", watched:"✓ Урок просмотрен", markBtn:"Отметить урок просмотренным", tries:"Попыток: {a} из {m}", triesEnd:"Все попытки использованы",
+   cTitle:"СЕРТИФИКАТ", cL1:"Настоящим подтверждается, что", cL2:"успешно прослушал(а) уроки по методу", cCourse:"«Кармическая Звезда»", cTeacher:"Преподаватель", cDate:"Дата выдачи" },
+ kz:{ menu:"Менің сертификаттарым", condT:"Сертификат алу шарттары", c1:"Барлық бейнесабақтарды көру", c1s:"Көрілді: {a} / {b}", c1none:"Бейнесабақтар жақында қосылады", c2:"Тест тапсыру: 30 сұрақтың кемінде {n}-сына дұрыс жауап беру", c2s:"Пайдаланылған мүмкіндік: {a} / {m} · ең жақсы нәтиже {b} / 30", c2end:"Барлық мүмкіндік пайдаланылды", rtBtn:"Ұстазға қайта тапсыруға сұраныс жіберу", rtAsk:"Барлық мүмкіндік пайдаланылды. Ұстазға сұраныс жіберіңіз — оған хабарлама келеді және ол қайта тапсыруға рұқсат бере алады", rtSent:"Қайта тапсыруға сұраныс ұстазға жіберілді. Ол жауап бергенде нәтиже осында шығады", rtNo:"Ұстаз әзірге қайта тапсыруға рұқсат бермеді. Сұранысты қайта жіберуге болады", rtYes:"Ұстаз қайта тапсыруға рұқсат берді 🎉 Тестті қайта өтуге болады", rqT:"Тестті қайта тапсыруға сұраныстар", rqS:"Ең жақсы нәтиже {b} / 30 · мүмкіндік {a}", rqOk:"Рұқсат беру", rqNo:"Бас тарту", rqNoAsk:"Қайта тапсырудан бас тартасыз ба?", auto:"Екі шарт орындалғанда сертификат осында пайда болады", readyT:"Шарттар орындалды 🎉", readyS:"Аты-жөніңізді тексеріңіз — сертификатта дәл осылай жазылады. Кейін өзгерту мүмкін болмайды", fn:"Аты", ln:"Тегі", get:"Сертификатты алу", yours:"Сіздің сертификатыңыз", open:"Ашу", dl:"PDF жүктеу", busy:"Файл дайындалуда…", mailed:"Сертификат поштаңызға да жіберілді",
+   tplT:"Шәкірттеріңізге арналған сертификат үлгісі", myCode:"Сіздің ұстаз кодыңыз: {c} — ол әр шәкіртіңіздің сертификат нөмірінде тұрады, мысалы {n}", tplP:"Платформа үлгісі", tplO:"Өз үлгім", tplFile:"Үлгіңіздің суреті (JPG немесе PNG, A4 форматы)", tplHint:"Суреттің ортасында бос орын қалдырыңыз — оған шәкірттің аты-жөні, ал төменіне берілген күні мен сертификат нөмірі автоматты түрде жазылады. Қалған мәтін мен қолтаңбаны өз үлгіңізге өзіңіз жазасыз", tplNow:"Жүктелген", tName:"Оқытушының аты-жөні (платформа үлгісінде жазылады)", mail:"Сертификатты шәкірттің поштасына жіберу", save:"Сақтау", sample:"Үлгіні көру", needTpl:"Үлгі суретін жүктеңіз", issuedT:"Берілген сертификаттар", noIssued:"Әзірге сертификаттар жоқ", sampleName:"Аты Тегі", watched:"✓ Сабақ көрілді", markBtn:"Сабақты көрілді деп белгілеу", tries:"Мүмкіндік: {a} / {m}", triesEnd:"Барлық мүмкіндік пайдаланылды",
+   cTitle:"СЕРТИФИКАТ", cL1:"Осы сертификат", cL2:"әдісі бойынша сабақтарды сәтті тыңдап шыққанын растайды", cCourse:"«Кармалық жұлдыз»", cTeacher:"Оқытушы", cDate:"Берілген күні" },
+ uz:{ menu:"Сертификатларим", condT:"Сертификат олиш шартлари", c1:"Барча видеодарсларни кўриш", c1s:"Кўрилди: {a} / {b}", c1none:"Видеодарслар тез орада қўшилади", c2:"Тест топшириш: 30 тадан камида {n} та тўғри жавоб", c2s:"Ишлатилган уриниш: {a} / {m} · энг яхши натижа {b} / 30", c2end:"Барча уринишлар ишлатилди", rtBtn:"Устозга қайта топширишга сўров юбориш", rtAsk:"Барча уринишлар ишлатилди. Устозга сўров юборинг — унга хабарнома келади ва у қайта топширишга рухсат бериши мумкин", rtSent:"Қайта топширишга сўров устозга юборилди. У жавоб берганда натижа шу ерда чиқади", rtNo:"Устоз ҳозирча қайта топширишга рухсат бермади. Сўровни яна юбориш мумкин", rtYes:"Устоз қайта топширишга рухсат берди 🎉 Тестни яна топшириш мумкин", rqT:"Тестни қайта топширишга сўровлар", rqS:"Энг яхши натижа {b} / 30 · уриниш {a}", rqOk:"Рухсат бериш", rqNo:"Рад этиш", rqNoAsk:"Қайта топширишни рад этасизми?", auto:"Иккала шарт бажарилганда сертификат шу ерда пайдо бўлади", readyT:"Шартлар бажарилди 🎉", readyS:"Исм ва фамилиянгизни текширинг — сертификатда айнан шундай ёзилади. Кейин ўзгартириб бўлмайди", fn:"Исм", ln:"Фамилия", get:"Сертификатни олиш", yours:"Сизнинг сертификатингиз", open:"Очиш", dl:"PDF юклаб олиш", busy:"Файл тайёрланмоқда…", mailed:"Сертификат почтангизга ҳам юборилди",
+   tplT:"Шогирдларингиз учун сертификат шаблони", myCode:"Устоз кодингиз: {c} — у ҳар бир шогирдингиз сертификати рақамида туради, масалан {n}", tplP:"Платформа шаблони", tplO:"Ўз шаблоним", tplFile:"Шаблонингиз расми (JPG ёки PNG, A4 формат)", tplHint:"Расм ўртасида бўш жой қолдиринг — у ерга шогирднинг исми ва фамилияси, пастига эса берилган сана ва сертификат рақами автоматик ёзилади. Қолган матн ва имзони ўз шаблонингизда ўзингиз ёзасиз", tplNow:"Юкланган", tName:"Ўқитувчининг исми ва фамилияси (платформа шаблонида ёзилади)", mail:"Сертификатни шогирд почтасига юбориш", save:"Сақлаш", sample:"Намунани кўриш", needTpl:"Шаблон расмини юкланг", issuedT:"Берилган сертификатлар", noIssued:"Ҳозирча сертификатлар йўқ", sampleName:"Исм Фамилия", watched:"✓ Дарс кўрилди", markBtn:"Дарсни кўрилди деб белгилаш", tries:"Уриниш: {a} / {m}", triesEnd:"Барча уринишлар ишлатилди",
+   cTitle:"СЕРТИФИКАТ", cL1:"Ушбу сертификат", cL2:"услуби бўйича дарсларни муваффақиятли тинглаганини тасдиқлайди", cCourse:"«Кармик юлдуз»", cTeacher:"Ўқитувчи", cDate:"Берилган сана" } };
+const ct = (k, lg) => (CT[lg || S.lang] || CT.ru)[k] || CT.ru[k] || k;
+const ctf = (k, o, lg) => ct(k, lg).replace(/\{(\w)\}/g, (_, x) => o[x]);
+const isTeach = () => S.isAdmin || S.member?.role === "teacher";
+const fmtD = d => { const x = new Date(d); return String(x.getDate()).padStart(2, "0") + "." + String(x.getMonth() + 1).padStart(2, "0") + "." + x.getFullYear(); };
+
+/* --- отметка просмотра урока --- */
+async function lessonMark(x){
+  const box = $("lessonMark"); if (!box || !S.user) return;
+  const { data } = await sb.from(P + "_lesson_views").select("material_id").eq("user_id", S.user.id).eq("material_id", x.id).maybeSingle();
+  const done = () => { if ($("lessonMark")) $("lessonMark").innerHTML = `<div class="ks-watched">${ct("watched")}</div>`; };
+  if (data) return done();
+  const mark = async () => { if (mark.on) return; mark.on = true; const { error } = await sb.from(P + "_lesson_views").insert({ user_id:S.user.id, material_id:x.id }); if (!error || /duplicate/i.test(error.message)) done(); else mark.on = false; };
+  const v = document.querySelector("#vidBox video");
+  if (v) { v.addEventListener("timeupdate", () => { if (v.duration && v.currentTime / v.duration >= 0.9) mark(); }); v.addEventListener("ended", mark); box.innerHTML = ""; }
+  else { box.innerHTML = `<button class="btn ghost" id="markBtn">${ct("markBtn")}</button>`; $("markBtn").onclick = mark; }
+}
+
+/* --- рисуем сертификат на холсте --- */
+function loadImg(src){ return new Promise((ok, bad) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = bad; i.src = src; }); }
+function fitFont(cx, text, font, size, maxW){ let s = size; do { cx.font = font.replace("{s}", s); s -= 2; } while (cx.measureText(text).width > maxW && s > 20); }
+function drawStar(cx, x, y, r){
+  const pts = []; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; pts.push([x + r * Math.cos(a), y + r * Math.sin(a)]); }
+  cx.save(); cx.strokeStyle = "#d6ae5c"; cx.lineWidth = 3; cx.beginPath();
+  [0, 2, 4, 1, 3, 0].forEach((k, j) => j ? cx.lineTo(pts[k][0], pts[k][1]) : cx.moveTo(pts[k][0], pts[k][1])); cx.stroke();
+  const col = ["#a35cff", "#3fb8ff", "#ffd23f", "#ff4b4b", "#4caf50"];
+  pts.forEach((p, k) => { cx.fillStyle = col[k]; cx.beginPath(); cx.arc(p[0], p[1], 7, 0, 7); cx.fill(); });
+  cx.restore();
+}
+async function drawCert(c){
+  const lg = c.lang || "ru", L = k => ct(k, lg);
+  let img = null;
+  if (c.template_path) { try { const u = await fileUrl("kf:" + c.template_path); if (u) img = await loadImg(u); } catch(e){ img = null; } }
+  const port = img && img.naturalHeight > img.naturalWidth;
+  const W = port ? 1240 : 1754, H = port ? 1754 : 1240, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const cx = cv.getContext("2d"); cx.textAlign = "center"; cx.textBaseline = "middle";
+  const serif = "Georgia, 'Times New Roman', serif", sans = "Arial, sans-serif";
+  if (img) {
+    const k = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+    cx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
+    // цвет текста — по яркости центра шаблона
+    let lum = 255; try { const d = cx.getImageData(W * .25, H * .42, W * .5, H * .16).data; let s = 0; for (let i = 0; i < d.length; i += 16) s += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; lum = s / (d.length / 16); } catch(e){}
+    const col = lum < 128 ? "#ffffff" : "#1d1d1f";
+    cx.fillStyle = col; fitFont(cx, c.full_name, "italic bold {s}px " + serif, port ? 84 : 92, W * .8); cx.fillText(c.full_name, W / 2, H * .5);
+    cx.font = "26px " + sans; cx.fillText(L("cDate") + ": " + fmtD(c.issued_at) + "     № " + c.number, W / 2, H * .9);
+    return cv;
+  }
+  // шаблон платформы
+  const g = cx.createRadialGradient(W / 2, H * .45, 100, W / 2, H / 2, W * .7); g.addColorStop(0, "#1c2d4d"); g.addColorStop(1, "#0b1424");
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  cx.strokeStyle = "#d6ae5c"; cx.lineWidth = 6; cx.strokeRect(48, 48, W - 96, H - 96);
+  cx.strokeStyle = "rgba(214,174,92,.55)"; cx.lineWidth = 2; cx.strokeRect(68, 68, W - 136, H - 136);
+  [[68, 68], [W - 68, 68], [68, H - 68], [W - 68, H - 68]].forEach(([x, y]) => { cx.fillStyle = "#d6ae5c"; cx.beginPath(); cx.moveTo(x, y - 16); cx.lineTo(x + 16, y); cx.lineTo(x, y + 16); cx.lineTo(x - 16, y); cx.fill(); });
+  drawStar(cx, W / 2, 190, 62);
+  cx.fillStyle = "#b9a46e"; cx.font = "600 26px " + sans; cx.fillText("K A R M A   S T A R", W / 2, 292);
+  cx.fillStyle = "#f3d58e"; cx.font = "bold 112px " + serif; cx.fillText(L("cTitle"), W / 2, 400);
+  cx.fillStyle = "#d9e1ee"; cx.font = "34px " + serif; cx.fillText(L("cL1"), W / 2, 500);
+  cx.fillStyle = "#ffffff"; fitFont(cx, c.full_name, "italic bold {s}px " + serif, 96, W - 360); cx.fillText(c.full_name, W / 2, 610);
+  cx.strokeStyle = "rgba(214,174,92,.7)"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(W / 2 - 520, 680); cx.lineTo(W / 2 + 520, 680); cx.stroke();
+  cx.fillStyle = "#d9e1ee"; cx.font = "36px " + serif;
+  if (lg === "ru") { cx.fillText(L("cL2"), W / 2, 760); cx.fillStyle = "#f3d58e"; cx.font = "bold 48px " + serif; cx.fillText(L("cCourse"), W / 2, 830); }
+  else { cx.fillStyle = "#f3d58e"; cx.font = "bold 48px " + serif; cx.fillText(L("cCourse"), W / 2, 760); cx.fillStyle = "#d9e1ee"; cx.font = "36px " + serif; cx.fillText(L("cL2"), W / 2, 830); }
+  if (c.teacher_name) { cx.fillStyle = "#d9e1ee"; cx.font = "32px " + serif; cx.fillText(L("cTeacher") + ": " + c.teacher_name, W / 2, 950); }
+  cx.fillStyle = "#b9a46e"; cx.font = "26px " + sans;
+  cx.textAlign = "left"; cx.fillText(L("cDate") + ": " + fmtD(c.issued_at), 130, H - 130);
+  cx.textAlign = "right"; cx.fillText("№ " + c.number, W - 130, H - 130);
+  return cv;
+}
+async function certPdf(c){
+  await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  const cv = await drawCert(c), port = cv.height > cv.width, { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ orientation:port ? "portrait" : "landscape", unit:"mm", format:"a4" });
+  pdf.addImage(cv.toDataURL("image/jpeg", 0.93), "JPEG", 0, 0, port ? 210 : 297, port ? 297 : 210);
+  return pdf.output("blob");
+}
+async function certOpen(c){
+  const cv = await drawCert(c);
+  modal(`<img src="${cv.toDataURL("image/jpeg", 0.9)}" style="width:100%;border-radius:8px;display:block" alt="">
+    <div class="row" style="margin-top:14px"><button class="btn ghost" onclick="closeModal()">${t("back")}</button></div>`);
+  $("modalRoot").querySelector(".modal").style.maxWidth = "980px";
+}
+async function certDl(c, btn){
+  const name = ("Сертификат Karma Star - " + c.full_name).replace(/[\\/:*?"<>|]+/g, " ") + ".pdf", label = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = ct("busy");
+  try {
+    const blob = await certPdf(c);
+    const dl = () => { const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); };
+    if (!isPhone() && window.showSaveFilePicker) {
+      try { const h = await window.showSaveFilePicker({ suggestedName:name, types:[{ description:"PDF", accept:{ "application/pdf":[".pdf"] } }] }); const w = await h.createWritable(); await w.write(blob); await w.close(); toast(t("dlOk")); }
+      catch(e){ if (!e || e.name !== "AbortError") dl(); }
+    } else {
+      const file = new File([blob], name, { type:"application/pdf" });
+      if (isIOS() && navigator.canShare && navigator.canShare({ files:[file] })) { try { await navigator.share({ files:[file] }); } catch(e){} } else dl();
+    }
+  } catch(e){ console.error(e); toast(t("dlErr")); }
+  btn.disabled = false; btn.innerHTML = label;
+}
+
+/* --- пересдача: запрос ученика и ответ учителя --- */
+function retakeHtml(st){
+  if (st.best >= st.need) return "";
+  if (st.tries < st.max_tries) return st.retake === "approved" ? `<div class="trial-note" style="margin:12px 0 0"><span>${ct("rtYes")}</span></div>` : "";
+  if (st.retake === "pending") return `<div class="trial-note" style="margin:12px 0 0"><span>⏳ ${ct("rtSent")}</span></div>`;
+  return `<div style="margin-top:12px"><p class="muted" style="margin:0 0 10px">${ct(st.retake === "declined" ? "rtNo" : "rtAsk")}</p><button class="btn" onclick="askRetake(this)">✉️ ${ct("rtBtn")}</button></div>`;
+}
+async function askRetake(btn){
+  btn.disabled = true;
+  const { data:r, error } = await sb.rpc(P + "_request_retake");
+  if (error || !r) { btn.disabled = false; return toast(t("error")); }
+  try { await sb.functions.invoke(P + "-cert-mail", { body:{ action:"retake", request_id:r.id } }); } catch(e){}
+  toast(ct("rtSent")); renderMain();
+}
+async function retakeListHtml(){
+  const { data } = await sb.rpc(P + "_retake_list");
+  if (!data || !data.length) return "";
+  return `<div class="card" style="max-width:760px;margin-top:18px;border-color:var(--gold2)"><h2 style="margin-top:0">🔔 ${ct("rqT")} (${data.length})</h2>
+    ${data.map(r => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line-soft);padding:8px 0"><span><b>${esc((r.last_name || "") + " " + (r.first_name || ""))}</b><br><span class="muted" style="font-size:13px">${esc(r.email || "")} · ${ctf("rqS", { a:r.tries, b:r.best })} · ${fmtD(r.created_at)}</span></span>
+      <span class="row" style="flex-wrap:nowrap"><button class="btn small" onclick="decideRetake('${r.id}',true)">${ct("rqOk")}</button><button class="btn small ghost" onclick="decideRetake('${r.id}',false)">${ct("rqNo")}</button></span></div>`).join("")}</div>`;
+}
+async function decideRetake(id, ok){
+  if (!ok && !confirm(ct("rqNoAsk"))) return;
+  const { data } = await sb.rpc(P + "_decide_retake", { p_id:id, p_ok:ok });
+  toast(data === "ok" ? t("saved") : t("error")); refreshRetakeBadge(); renderMain();
+}
+async function refreshRetakeBadge(){
+  if (!isTeach()) return;
+  const { data } = await sb.rpc(P + "_retake_list"), n = (data || []).length;
+  document.querySelectorAll(".nav-item").forEach(b => { if ((b.getAttribute("onclick") || "").includes("go('cert')")) { let x = b.querySelector(".nbadge"); if (n) { if (!x) { x = document.createElement("span"); x.className = "nbadge"; b.appendChild(x); } x.textContent = n; } else if (x) x.remove(); } });
+}
+
+/* --- раздел «Мои сертификаты» --- */
+let CERT = null;
+async function renderCert(m){
+  setTitle(ct("menu"));
+  m.innerHTML = `<div id="certRq"></div><div id="certStu"></div><div id="certTeach"></div>`;
+  if (isTeach()) { retakeListHtml().then(h => { if ($("certRq")) $("certRq").innerHTML = h ? h.replace("margin-top:18px", "margin:0 0 18px") : ""; }); refreshRetakeBadge(); }
+  loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js").catch(() => {});
+  if (S.hasAccess) await renderCertStudent();
+  if (isTeach()) await renderCertTeacher();
+}
+async function renderCertStudent(){
+  const box = $("certStu"); if (!box) return;
+  const { data:st, error } = await sb.rpc(P + "_cert_status", { p_lang:S.lang });
+  if (error || !st) return box.innerHTML = `<div class="card empty">${t("error")}</div>`;
+  CERT = st.cert;
+  const lsOk = st.lessons > 0 && st.seen >= st.lessons, tsOk = st.best >= st.need, ic = ok => `<span class="ks-ci ${ok ? "ok" : ""}">${ok ? "✓" : "○"}</span>`;
+  const tsEnd = !tsOk && st.tries >= st.max_tries;
+  let tail;
+  if (st.cert) tail = `<div class="card ks-certbox" style="margin-top:18px;max-width:760px"><h2 style="margin-top:0">🎓 ${ct("yours")}</h2><img id="certPrev" alt="" style="width:100%;max-width:640px;border-radius:8px;display:block;margin:0 0 14px">
+      <div class="row"><button class="btn" onclick="certOpen(CERT)">📖 ${ct("open")}</button><button class="btn ghost" onclick="certDl(CERT,this)">⬇️ ${ct("dl")}</button></div></div>`;
+  else if (st.can) tail = `<div class="card" style="margin-top:18px"><h2 style="margin-top:0">${ct("readyT")}</h2><p class="muted">${ct("readyS")}</p>
+      <label class="f">${ct("fn")}</label><input id="cFn" value="${esc(st.first_name || "")}"><label class="f">${ct("ln")}</label><input id="cLn" value="${esc(st.last_name || "")}">
+      <div class="row" style="margin-top:16px"><button class="btn" id="cGet" onclick="issueCert()">🎓 ${ct("get")}</button></div></div>`;
+  else tail = tsEnd ? "" : `<p class="muted" style="margin-top:14px">${ct("auto")}</p>`;
+  box.innerHTML = `<div class="card" style="max-width:760px"><h2 style="margin-top:0">${ct("condT")}</h2>
+      <div class="ks-cond">${ic(lsOk)}<div><b>1. ${ct("c1")}</b><div class="muted">${st.lessons ? ctf("c1s", { a:Math.min(st.seen, st.lessons), b:st.lessons }) : ct("c1none")}</div></div></div>
+      <div class="ks-cond">${ic(tsOk)}<div><b>2. ${ctf("c2", { n:st.need })}</b><div class="muted">${ctf("c2s", { m:st.max_tries, a:st.tries, b:st.best })}</div>${st.cert ? "" : retakeHtml(st)}</div></div>
+      ${st.cert ? "" : tail}</div>${st.cert ? tail : ""}`;
+  if (st.cert) { const cv = await drawCert(st.cert); if ($("certPrev")) $("certPrev").src = cv.toDataURL("image/jpeg", 0.85); }
+}
+async function issueCert(){
+  const fn = $("cFn").value.trim(), ln = $("cLn").value.trim(), btn = $("cGet");
+  if (!fn || !ln) return toast(t("error"));
+  btn.disabled = true;
+  const { data:c, error } = await sb.rpc(P + "_issue_cert", { p_lang:S.lang, p_name:fn + " " + ln });
+  if (error || !c) { btn.disabled = false; return toast(t("error") + (error ? ": " + error.message : "")); }
+  if (c.send_email && !c.emailed_at) {
+    try {
+      const blob = await certPdf(c), b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
+      const { data:res } = await sb.functions.invoke(P + "-cert-mail", { body:{ cert_id:c.id, pdf:b64 } });
+      if (res && res.ok) toast(ct("mailed"));
+    } catch(e){ console.error(e); }
+  }
+  renderCert($("main"));
+}
+let CTPL = null;
+async function renderCertTeacher(){
+  const box = $("certTeach"); if (!box) return;
+  const { data:s } = await sb.from(P + "_cert_settings").select("*").eq("owner_id", S.user.id).maybeSingle();
+  CTPL = s || { use_own:false, template_path:null, teacher_name:"", send_email:false };
+  const { data:list } = await sb.from(P + "_certificates").select("*").order("issued_at", { ascending:false }).limit(500);
+  const own = CTPL.use_own, { data:code } = await sb.rpc(P + "_my_teacher_code");
+  window.CCODE = code ? String(code).padStart(2, "0") : "00";
+  box.innerHTML = `<div class="card" style="max-width:760px;margin-top:18px"><h2 style="margin-top:0">${ct("tplT")}</h2>
+      ${code ? `<div class="trial-note" style="margin:0 0 12px"><span>🔢 ${ct("myCode").replace("{c}", "<b>" + CCODE + "</b>").replace("{n}", "<b style='white-space:nowrap'>KS-" + new Date().getFullYear() + "-" + CCODE + "-0001</b>")}</span></div>` : ""}
+      <label class="ks-radio"><input type="radio" name="cTpl" value="p" ${own ? "" : "checked"} onchange="$('ownBox').style.display='none'"> ${ct("tplP")}</label>
+      <label class="ks-radio"><input type="radio" name="cTpl" value="o" ${own ? "checked" : ""} onchange="$('ownBox').style.display='block'"> ${ct("tplO")}</label>
+      <div id="ownBox" style="display:${own ? "block" : "none"};margin:8px 0 4px 28px">
+        <label class="f">${ct("tplFile")}</label><input id="cTplFile" type="file" accept="image/jpeg,image/png">
+        ${CTPL.template_path ? `<p class="muted" style="font-size:13px">${ct("tplNow")}: ${esc(CTPL.template_path.split("/").pop())}</p>` : ""}
+        <p class="muted" style="font-size:13px">${ct("tplHint")}</p></div>
+      <label class="f">${ct("tName")}</label><input id="cTName" value="${esc(CTPL.teacher_name || "")}">
+      <label class="ks-radio" style="margin-top:14px"><input type="checkbox" id="cMail" ${CTPL.send_email ? "checked" : ""}> ${ct("mail")}</label>
+      <div class="row" style="margin-top:16px"><button class="btn" id="cSave" onclick="saveCertTpl()">${ct("save")}</button><button class="btn ghost" onclick="certSample()">👁 ${ct("sample")}</button></div></div>
+    <div class="card" style="max-width:760px;margin-top:18px"><h2 style="margin-top:0">${ct("issuedT")}</h2>
+      ${list && list.length ? list.map((c, i) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line-soft);padding:8px 0"><span><b>${esc(c.full_name)}</b><br><span class="muted" style="font-size:13px">№ ${esc(c.number)} · ${fmtD(c.issued_at)}</span></span><button class="btn small ghost" onclick="certOpen(CLIST[${i}])">${ct("open")}</button></div>`).join("") : `<p class="muted">${ct("noIssued")}</p>`}</div>`;
+  window.CLIST = list || [];
+}
+async function saveCertTpl(){
+  const own = document.querySelector('input[name="cTpl"]:checked').value === "o", f = $("cTplFile").files[0], btn = $("cSave");
+  let path = CTPL.template_path;
+  btn.disabled = true;
+  try {
+    if (own && f) {
+      btn.textContent = t("uploading");
+      const ext = f.type === "image/png" ? ".png" : ".jpg";
+      path = "certtpl/" + S.user.id + "/" + Date.now() + ext;
+      const { error } = await sb.storage.from("karma-files").upload(path, f, { contentType:f.type, upsert:false });
+      if (error) throw error;
+    }
+    if (own && !path) { btn.disabled = false; btn.textContent = ct("save"); return toast(ct("needTpl")); }
+    const row = { owner_id:S.user.id, use_own:own, template_path:path, teacher_name:$("cTName").value.trim() || null, send_email:$("cMail").checked, updated_at:new Date().toISOString() };
+    const { error } = await sb.from(P + "_cert_settings").upsert(row, { onConflict:"owner_id" });
+    if (error) throw error;
+    toast(t("saved")); renderCertTeacher();
+  } catch(e){ btn.disabled = false; btn.textContent = ct("save"); toast(t("error") + ": " + (e.message || e)); }
+}
+async function certSample(){
+  const own = document.querySelector('input[name="cTpl"]:checked').value === "o", f = $("cTplFile") && $("cTplFile").files[0];
+  const c = { full_name:ct("sampleName"), number:"KS-" + new Date().getFullYear() + "-" + (window.CCODE || "00") + "-0001", issued_at:new Date().toISOString(), lang:S.lang, teacher_name:$("cTName").value.trim() || null, template_path:own ? CTPL.template_path : null };
+  if (own && f) {
+    // новая картинка ещё не сохранена — показываем образец прямо с неё
+    const u = URL.createObjectURL(f), fu = fileUrl; window.fileUrl = async () => u; c.template_path = "local";
+    try { await certOpen(c); } finally { window.fileUrl = fu; }
+    return;
+  }
+  certOpen(c);
 }
 
 /* ========= Чат-боты (по образцу Numera Shop): отдельный бот на каждый язык ========= */
