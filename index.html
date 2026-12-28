@@ -474,7 +474,7 @@ async function boot(){
   S.member = mem.data || { role:"student" }; S.isAdmin = !!adm.data; S.hasAccess = !!acc.data;
   if (S.lang === "uz" && !canUz()) { S.lang = "ru"; try { localStorage.setItem(LS_LANG, "ru"); } catch(e){} }
   applyLang();
-  await loadSections();
+  await Promise.all([loadSections(), loadHidden()]);
   route();
 }
 async function loadSections(){
@@ -499,6 +499,23 @@ function route(){
   else S.view = { t:"calc", calc:h[0] === "c" ? h.slice(1) : null };
   renderApp(); window.scrollTo(0, 0);
 }
+const HIDE_T = { ru:{ title:"Видимость разделов", hint:"Отмеченные разделы скрыты у всех учеников и учителей. Вы их видите со значком 🙈", cert:"Скрыть «Мои сертификаты»", bot:"Скрыть «Чат-бот»", hidden:"скрыт" },
+  kz:{ title:"Бөлімдердің көрінуі", hint:"Белгіленген бөлімдер барлық оқушылар мен ұстаздардан жасырылады. Сіз оларды 🙈 белгісімен көресіз", cert:"«Менің сертификаттарым» бөлімін жасыру", bot:"«Чат-бот» бөлімін жасыру", hidden:"жасырын" },
+  uz:{ title:"Бўлимлар кўриниши", hint:"Белгиланган бўлимлар барча ўқувчи ва ўқитувчилардан яширилади. Сиз уларни 🙈 белгиси билан кўрасиз", cert:"«Менинг сертификатларим»ни яшириш", bot:"«Чат-бот»ни яшириш", hidden:"яширин" } };
+const ht = k => (HIDE_T[S.lang] || HIDE_T.ru)[k];
+async function loadHidden(){ try { const { data } = await sb.from(P + "_settings").select("value").eq("key", "hidden").maybeSingle(); S.hidden = (data && data.value) || {}; } catch(e) { S.hidden = {}; } }
+const hid = k => !!(S.hidden && S.hidden[k]) && !S.isAdmin;
+async function setHidden(k, on){
+  const v = Object.assign({}, S.hidden || {}, { [k]: !!on });
+  const { error } = await sb.from(P + "_settings").upsert({ key:"hidden", value:v, updated_at:new Date().toISOString() });
+  if (error) { toast(t("error")); return; }
+  S.hidden = v; toast(t("saved")); renderApp();
+}
+function hideCardHtml(){
+  if (!S.isAdmin) return "";
+  const cb = k => `<label class="ks-radio" style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" ${S.hidden && S.hidden[k] ? "checked" : ""} onchange="setHidden('${k}', this.checked)"> ${ht(k)}</label>`;
+  return `<div class="card" style="max-width:640px;margin-bottom:16px"><h3 style="margin-top:0">${ht("title")}</h3><p class="muted" style="margin-top:0">${ht("hint")}</p>${cb("cert")}${cb("bot")}</div>`;
+}
 function canSeeAccess(){ return S.isAdmin || S.member?.role === "teacher" || S.hasAccess; }
 function activeRoot(){ if (S.view.t === "sec") return trail(S.view.id)[0]?.id; if (S.view.t === "mat") return S.view.root; return null; }
 function renderApp(){
@@ -510,7 +527,7 @@ function renderApp(){
       <div class="nav">
         ${item(v==="calc", "✦", t("calc"), "")}
         ${kids(null).map(s => item(root===s.id, esc(s.icon || "•"), L(s,"title"), "s/" + s.id)).join("")}
-        ${item(v==="bot", "💬", t("bot"), "bot")}${item(v==="my", "🗂", t("myCalcs"), "my")}${item(v==="cert", "🎓", ct("menu"), "cert")}
+        ${hid("bot") ? "" : item(v==="bot", "💬", t("bot") + (S.isAdmin && S.hidden && S.hidden.bot ? " 🙈" : ""), "bot")}${item(v==="my", "🗂", t("myCalcs"), "my")}${hid("cert") ? "" : item(v==="cert", "🎓", ct("menu") + (S.isAdmin && S.hidden && S.hidden.cert ? " 🙈" : ""), "cert")}
         ${canSeeAccess() ? item(v==="access", "🔑", t("access"), "access") : ""}<div class="nav-sep"></div>
         <button class="nav-item" onclick="installApp()"><span class="nav-icon">📲</span> ${t("installApp")}</button>
         <button class="nav-item logout" onclick="doLogout()"><span class="nav-icon">🚪</span> ${t("logout")}</button></div></aside>
@@ -524,6 +541,7 @@ function renderMain(){
   const m = $("main"); if (!m) return;
   const v = S.view;
   if (v.t === "access") { setTitle(t("access")); return renderAccess(m); }
+  if ((v.t === "bot" && hid("bot")) || (v.t === "cert" && hid("cert"))) return go("");
   if (v.t === "bot") { if (!S.hasAccess && !S.isAdmin && S.member?.role !== "teacher") { setTitle(t("bot")); return m.innerHTML = noAccessHtml(); } return renderBot(m); }
   if (v.t === "cert") { if (!S.hasAccess && !isTeach()) { setTitle(ct("menu")); return m.innerHTML = noAccessHtml(); } return renderCert(m); }
   if (!S.hasAccess) { setTitle(v.t === "sec" ? L(S.byId[v.id],"title") : t({ calc:"calc", my:"myCalcs" }[v.t] || "calc")); return m.innerHTML = noAccessHtml(); }
@@ -723,12 +741,12 @@ let trialLast = null;
 async function renderTrial(){
   if (S.lang === "uz") { S.lang = "ru"; applyLang(); }
   rerender = renderTrial;
-  await loadRefContact();
+  await loadRefContact(); await loadHidden();
   const lock = (icon, k) => `<button class="nav-item locked" onclick="ksLocked();$('sidebar').classList.remove('open')"><span class="nav-icon">${icon}</span> ${t(k)}<span class="lk">🔒</span></button>`;
   $("app").innerHTML = `<div class="platform">
     <aside class="sidebar" id="sidebar"><div class="side-head">${logoHtml()}<button class="burger" onclick="$('sidebar').classList.toggle('open')">☰</button></div>
       <div class="nav"><button class="nav-item active"><span class="nav-icon">✦</span> ${t("calc")}</button>
-        ${lock("📘","t_manuals")}${lock("🎬","t_videos")}${lock("📝","t_tests")}${lock("📚","t_library")}${lock("💬","bot")}${lock("🗂","myCalcs")}<button class="nav-item locked" onclick="ksLocked();$('sidebar').classList.remove('open')"><span class="nav-icon">🎓</span> ${ct("menu")}<span class="lk">🔒</span></button>
+        ${lock("📘","t_manuals")}${lock("🎬","t_videos")}${lock("📝","t_tests")}${lock("📚","t_library")}${S.hidden && S.hidden.bot ? "" : lock("💬","bot")}${lock("🗂","myCalcs")}${S.hidden && S.hidden.cert ? "" : `<button class="nav-item locked" onclick="ksLocked();$('sidebar').classList.remove('open')"><span class="nav-icon">🎓</span> ${ct("menu")}<span class="lk">🔒</span></button>`}
         <div class="nav-sep"></div><button class="nav-item" onclick="authView='login';renderAuth()"><span class="nav-icon">🚪</span> ${t("enterNav")}</button></div></aside>
     <section class="main"><div class="topbar"><h1>${t("trialTitle")}</h1><div class="account">${langDrop()}</div></div>
       <div id="main"><div class="trial-note">🔒 ${t("trialNote")}</div>
@@ -986,7 +1004,7 @@ async function finishTest(){
   $("matBox").innerHTML = `<div class="card" style="max-width:720px;text-align:center"><div style="font-size:46px">${pc >= 70 ? "🎉" : "📝"}</div><h2>${t("testDone")}</h2>
     <p style="font-size:22px">${t("testRight")}: <b style="color:var(--gold)">${score} ${t("testOf")} ${qs.length}</b></p>
     <p class="muted">${ctf("tries", { a:usedN, m:mxN })}</p>${st2 && usedN >= mxN ? retakeHtml(st2) : ""}
-    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" onclick="reviewTest()">${t("testReview")}</button>${usedN < mxN && score < 20 ? `<button class="btn" onclick="startTest()">${t("testAgain")}</button>` : ""}<button class="btn" onclick="go('cert')">🎓 ${ct("menu")}</button><button class="btn ghost" onclick="KT=null;renderMain()">${t("back")}</button></div></div>`;
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" onclick="reviewTest()">${t("testReview")}</button>${usedN < mxN && score < 20 ? `<button class="btn" onclick="startTest()">${t("testAgain")}</button>` : ""}${hid("cert") ? "" : `<button class="btn" onclick="go('cert')">🎓 ${ct("menu")}</button>`}<button class="btn ghost" onclick="KT=null;renderMain()">${t("back")}</button></div></div>`;
 }
 function reviewTest(){
   const { qs, ans } = KT;
@@ -1201,7 +1219,7 @@ async function decideRetake(id, ok){
   toast(data === "ok" ? t("saved") : t("error")); refreshRetakeBadge(); renderMain();
 }
 async function refreshRetakeBadge(){
-  if (!isTeach()) return;
+  if (!isTeach() || hid("cert")) return;
   const { data } = await sb.rpc(P + "_retake_list"), n = (data || []).length;
   document.querySelectorAll(".nav-item").forEach(b => { if ((b.getAttribute("onclick") || "").includes("go('cert')")) { let x = b.querySelector(".nbadge"); if (n) { if (!x) { x = document.createElement("span"); x.className = "nbadge"; b.appendChild(x); } x.textContent = n; } else if (x) x.remove(); } });
 }
@@ -1433,7 +1451,7 @@ async function renderAccess(m){
   if (!canSeeAccess()) return m.innerHTML = noAccessHtml();
   const codeCard = (!S.isAdmin && S.member.role === "teacher") ? `<div class="card" style="max-width:640px;margin-bottom:16px"><p><b>${t("yourCode")}:</b></p><div class="code">${S.user.id.slice(0,8).toUpperCase()}</div><p class="muted">${t("codeHint")}</p></div>` : "";
   const staff = S.isAdmin || S.member.role === "teacher";
-  m.innerHTML = refCardHtml() + codeCard + (staff ? `<div id="usersBox"></div>` : "");
+  m.innerHTML = hideCardHtml() + refCardHtml() + codeCard + (staff ? `<div id="usersBox"></div>` : "");
   loadRef();
   if (staff) await renderUsers($("usersBox"), S.isAdmin);
 }
